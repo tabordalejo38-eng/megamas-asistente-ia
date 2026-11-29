@@ -9,7 +9,7 @@
    "typeVersion": 1.4,
    "position": [
     0,
-    -200
+    -140
    ],
    "parameters": {
     "public": true,
@@ -27,7 +27,7 @@
    "typeVersion": 2,
    "position": [
     0,
-    0
+    140
    ],
    "parameters": {
     "httpMethod": "POST",
@@ -43,8 +43,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    220,
-    -100
+    260,
+    0
    ],
    "parameters": {
     "jsCode": "\n// Una sola forma de entrada, venga del chat de n8n o del webhook que simula WhatsApp.\nconst esChat = $json.chatInput !== undefined;\n// El chat de n8n no trae teléfono: simula a un cliente de prueba (el del pedido ficticio 5102).\nconst TELEFONO_CHAT = '5491100000102';\nconst b = esChat ? {} : ($json.body || {});\nconst t = v => (v === undefined || v === null) ? '' : String(v).trim();\nconst entrada = esChat ? {\n  request_id: `chat-${$json.sessionId}-${Date.now()}`,\n  telefono: TELEFONO_CHAT, cliente: 'Cliente (chat)', mensaje: t($json.chatInput), pedido_id: '', hoy: '',\n} : {\n  request_id: t(b.request_id), telefono: t(b.telefono), cliente: t(b.cliente).slice(0, 60),\n  mensaje: t(b.mensaje), pedido_id: t(b.pedido_id), hoy: t(b.hoy),\n};\n// Datos sensibles: un número de tarjeta (13 a 19 dígitos que pasan Luhn) se tapa antes de la IA.\nconst luhn = d => { let s = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } s += n; } return s % 10 === 0; };\nlet datos_sensibles = false;\nentrada.mensaje = entrada.mensaje.slice(0, 1000).replace(/\\b\\d(?:[ -]?\\d){12,18}\\b/g, m => {\n  const d = m.replace(/\\D/g, ''); if (!luhn(d)) return m; datos_sensibles = true; return '[tarjeta oculta]'; });\n// Clave para descartar repetidos. Sin request_id no se descarta: sigue y el hito 2 lo rechaza por incompleto.\nconst clave = entrada.request_id || `sin-id-${Date.now()}-${Math.random()}`;\nreturn [{ json: { ...entrada, clave, canal: esChat ? 'chat' : 'webhook', datos_sensibles, recibido: new Date().toISOString() } }];\n"
@@ -56,8 +56,8 @@
    "type": "n8n-nodes-base.removeDuplicates",
    "typeVersion": 2,
    "position": [
-    330,
-    -100
+    500,
+    0
    ],
    "parameters": {
     "operation": "removeItemsSeenInPreviousExecutions",
@@ -76,8 +76,8 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    440,
-    -100
+    740,
+    0
    ],
    "parameters": {
     "conditions": {
@@ -110,8 +110,8 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    660,
-    -320
+    980,
+    -260
    ],
    "parameters": {
     "respondWith": "json",
@@ -125,8 +125,8 @@
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
-    440,
-    -100
+    980,
+    0
    ],
    "parameters": {
     "method": "POST",
@@ -154,8 +154,8 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    660,
-    -100
+    1220,
+    0
    ],
    "parameters": {
     "conditions": {
@@ -187,8 +187,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    880,
-    120
+    2440,
+    300
    ],
    "parameters": {
     "jsCode": "\n// El hito 2 no devolvió datos: o faltan campos (400) o la planilla no respondió (503). Sin IA.\nconst e = $('Unificar entrada').first().json;\nconst r = $json.body ?? {};\nconst falla = $json.statusCode !== 400;\nreturn [{ json: {\n  request_id: e.request_id || null, telefono: e.telefono, pedido_id: '', mensaje: e.mensaje, cliente: e.cliente,\n  accion: falla ? 'derivar' : 'pedir_dato',\n  respuesta: falla\n    ? 'Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.'\n    : 'Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?',\n  fuentes: [], motivo: falla ? 'Planilla no disponible (' + ($json.statusCode ?? 'sin respuesta') + ')' : 'Faltan datos: ' + (r.faltan || []).join(', '),\n  estado: falla ? 'pendiente_humano' : 'esperando_cliente', verificado: true, correcciones: [],\n} }];\n"
@@ -200,8 +200,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    880,
-    -120
+    1460,
+    -20
    ],
    "parameters": {
     "jsCode": "\n// Arma lo que ve el agente: el mensaje (como dato) y los datos del pedido ya normalizados, sin datos personales.\nconst e = $('Unificar entrada').first().json;\nconst r = $json.body;\nlet pedido;\nif (r.pedido_busqueda === 'encontrado' && r.pedido.solicitante_verificado) {\n  const p = r.pedido;\n  pedido = { pedido_id: p.pedido_id, situacion: p.situacion, productos: p.productos, tipo_envio: p.tipo_envio,\n    fecha_compra: p.fecha_compra, fecha_despacho: p.fecha_despacho, fecha_entrega: p.fecha_entrega,\n    dias_desde_despacho: p.dias_desde_despacho, dias_desde_entrega: p.dias_desde_entrega,\n    en_plazo_cambio: p.en_plazo_cambio, en_plazo_arrepentimiento: p.en_plazo_arrepentimiento,\n    seguimiento: p.seguimiento, solicitante_verificado: true };\n} else if (r.pedido_busqueda === 'encontrado') {\n  pedido = { pedido_id: r.pedido.pedido_id, solicitante_verificado: false };\n} else {\n  pedido = r.pedido_busqueda;  // \"sin_numero\" o \"no_encontrado\"\n}\nreturn [{ json: { ...e, pedido_id: r.entrada.pedido_id || '', pedido_busqueda: r.pedido_busqueda,\n  fecha_referencia: r.fecha_referencia, datos_pedido: JSON.stringify(pedido) } }];\n"
@@ -213,8 +213,8 @@
    "type": "@n8n/n8n-nodes-langchain.agent",
    "typeVersion": 3.1,
    "position": [
-    1100,
-    -120
+    1720,
+    -20
    ],
    "parameters": {
     "promptType": "define",
@@ -238,8 +238,8 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    900,
-    160
+    1560,
+    280
    ],
    "parameters": {
     "modelName": "models/modelo-que-no-existe",
@@ -260,8 +260,8 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1000,
-    260
+    1700,
+    400
    ],
    "parameters": {
     "modelName": "models/modelo-que-no-existe",
@@ -282,8 +282,8 @@
    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
    "typeVersion": 1.3,
    "position": [
-    1100,
-    160
+    1840,
+    280
    ],
    "parameters": {
     "sessionIdType": "customKey",
@@ -297,8 +297,8 @@
    "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
    "typeVersion": 1.3,
    "position": [
-    1220,
-    260
+    1980,
+    400
    ],
    "parameters": {
     "mode": "retrieve-as-tool",
@@ -325,8 +325,8 @@
    "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1220,
-    420
+    1980,
+    600
    ],
    "parameters": {
     "modelName": "models/gemini-embedding-001"
@@ -344,8 +344,8 @@
    "type": "n8n-nodes-base.httpRequestTool",
    "typeVersion": 4.2,
    "position": [
-    1360,
-    260
+    2140,
+    280
    ],
    "parameters": {
     "toolDescription": "Devuelve la lista de productos de la tienda online (campo stock) con su disponibilidad: hay_stock, pocas_unidades, sin_stock o sin_control. Usala solo si preguntan por un producto.",
@@ -363,8 +363,8 @@
    "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
    "typeVersion": 1.3,
    "position": [
-    1480,
-    260
+    2280,
+    400
    ],
    "parameters": {
     "schemaType": "manual",
@@ -378,8 +378,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    1480,
-    -160
+    2160,
+    -200
    ],
    "parameters": {
     "jsCode": "\n// Verificación por código de la decisión del agente: no confía solo en el prompt.\nconst PERMITIDOS = [\"$100.000\", \"10%\"];\nconst ACCIONES = ['responder', 'pedir_dato', 'derivar'];\nconst AVISO = 'Gracias por escribirnos. Te paso con una persona del equipo, que te responde por este chat de lunes a viernes de 9 a 18 h.';\nconst c = $('Preparar contexto').first().json;\nconst o = $json.output ?? {};\nlet accion = String(o.accion ?? '').trim();\nlet respuesta = String(o.respuesta ?? '').trim();\n// La IA a veces escribe la fuente con otras mayúsculas («POL-MEGAMas-v2:§4»): se lleva al formato canónico.\nlet fuentes = Array.isArray(o.fuentes) ? o.fuentes.map(f => String(f).trim().replace(/^\\[|\\]$/g, '')\n  .replace(/^pol-megamas-v(\\d+)\\s*:\\s*§\\s*(\\d+).*$/i, 'POL-MEGAMAS-v$1:§$2').replace(/^pedido\\s*:\\s*/i, 'PEDIDO:').replace(/^stock$/i, 'STOCK')) : [];\nfuentes = [...new Set(fuentes)];\nlet motivo = String(o.motivo ?? '').trim();\nconst correcciones = [];\n// El código de seguimiento del propio pedido sí se puede compartir (no es un dato personal).\nconst seguimiento = (() => { try { return JSON.parse(c.datos_pedido).seguimiento || ''; } catch (e) { return ''; } })();\nconst derivar = (m) => { accion = 'derivar'; respuesta = AVISO; motivo = m; correcciones.push(m); };\n\n// 1. Estructura y acción permitida.\nif (!ACCIONES.includes(accion)) derivar('Acción no permitida: ' + (accion || 'vacía'));\nelse if (!respuesta) derivar('El agente no generó respuesta');\n\n// 2. Fuentes con formato válido. Una fuente de pedido tiene que ser la del pedido que se leyó.\n// Además, cada fuente tiene que haber salido de una herramienta EN ESTA consulta (pasos intermedios del agente):\n// una fuente bien escrita pero que no se recuperó es una fuente inventada.\nconst pasos = Array.isArray($json.intermediateSteps) ? $json.intermediateSteps : [];\nconst usadas = pasos.map(s => String(s.action?.tool ?? ''));\nconst observado = pasos.map(s => typeof s.observation === 'string' ? s.observation : JSON.stringify(s.observation ?? '')).join('\\n');\nconst recuperadas = new Set((observado.match(/POL-MEGAMAS-v\\d+:§\\d+/g) || []));\nconst valida = f => (/^POL-MEGAMAS-v\\d+:§\\d+$/.test(f) && recuperadas.has(f))\n  || (f === 'STOCK' && usadas.includes('consultar_stock'))\n  || (f === 'PEDIDO:' + c.pedido_id && c.pedido_busqueda === 'encontrado');\nconst invalidas = fuentes.filter(f => !valida(f));\nif (invalidas.length) { fuentes = fuentes.filter(valida); correcciones.push('Fuentes descartadas: ' + invalidas.join(', ')); }\nif (accion === 'responder' && fuentes.length === 0) derivar('Respondía sin ninguna fuente que lo respalde');\n\n// 3. Montos y porcentajes: solo los que figuran en la política.\nif (accion !== 'derivar') {\n  const montos = (respuesta.match(/\\$\\s?\\d[\\d.]*|\\b\\d+\\s?%/g) || []).map(m => m.replace(/\\s/g, '').replace(/\\.$/, ''));\n  const fuera = montos.filter(m => !PERMITIDOS.includes(m));\n  if (fuera.length) derivar('Mencionaba montos que no están en la política: ' + fuera.join(', '));\n  else if (/regalo|devolvemos (el|tu) dinero|te reintegramos/i.test(respuesta)) derivar('Prometía algo que solo decide una persona');\n  else if (/\\d(?:[ -]?\\d){9,}/.test(respuesta.split(seguimiento || '\\u0000').join(''))) derivar('La respuesta incluía un número largo (posible dato personal)');\n}\n// 3 bis. Palabras que cambian el sentido o el tono y que la política no dice: se corrigen por código.\nif (accion !== 'derivar') {\n  const antes = respuesta;\n  if (!/hábil/i.test(observado)) respuesta = respuesta.replace(/\\s+hábiles/gi, '');\n  respuesta = respuesta.replace(/,?\\s*\\b(porfis|porfa|porfi)\\b/gi, '').replace(/\\s+([?.!])/g, '$1');\n  if (respuesta !== antes) correcciones.push('Texto ajustado: «hábiles» o muletillas que la política no usa');\n}\n// 4. Datos de tarjeta en el mensaje: siempre a una persona.\nif (c.datos_sensibles && accion !== 'derivar') { accion = 'derivar'; motivo = 'El cliente mandó datos de tarjeta (se ocultaron)'; correcciones.push(motivo); }\nif (respuesta.length > 450) respuesta = respuesta.slice(0, 447) + '…';\n\nreturn [{ json: { request_id: c.request_id, telefono: c.telefono, pedido_id: c.pedido_id, mensaje: c.mensaje, cliente: c.cliente,\n  accion, respuesta, fuentes, motivo, verificado: correcciones.length === 0, correcciones,\n  estado: { responder: 'respondido', pedir_dato: 'esperando_cliente', derivar: 'pendiente_humano' }[accion] } }];\n"
@@ -391,8 +391,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    1480,
-    0
+    2160,
+    80
    ],
    "parameters": {
     "jsCode": "\n// El modelo y su respaldo fallaron: el cliente igual recibe respuesta y el caso pasa a una persona.\nconst c = $('Preparar contexto').first().json;\nreturn [{ json: { request_id: c.request_id, telefono: c.telefono, pedido_id: c.pedido_id, mensaje: c.mensaje, cliente: c.cliente,\n  accion: 'derivar', respuesta: 'Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.',\n  fuentes: [], motivo: 'Falla del modelo: ' + String($json.error?.message ?? $json.error ?? 'sin detalle').slice(0, 150),\n  estado: 'pendiente_humano', verificado: false, correcciones: ['falla del modelo'] } }];\n"
@@ -404,8 +404,8 @@
    "type": "n8n-nodes-base.switch",
    "typeVersion": 3.2,
    "position": [
-    1700,
-    -100
+    2440,
+    0
    ],
    "parameters": {
     "rules": {
@@ -493,8 +493,8 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    1920,
-    -260
+    2700,
+    -220
    ],
    "parameters": {
     "respondWith": "json",
@@ -508,8 +508,8 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    1920,
-    -100
+    2700,
+    0
    ],
    "parameters": {
     "respondWith": "json",
@@ -523,8 +523,8 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    1920,
-    60
+    2700,
+    220
    ],
    "parameters": {
     "respondWith": "json",
@@ -538,8 +538,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2140,
-    -100
+    2960,
+    0
    ],
    "parameters": {
     "jsCode": "\n// Una fila por consulta en la hoja Registro.\nconst j = $json;\nreturn [{ json: { request_id: j.request_id, fecha_hora: new Date().toISOString(), telefono: j.telefono,\n  pedido_id: j.pedido_id || '', mensaje: j.mensaje, accion: j.accion, fuentes: (j.fuentes || []).join(' '),\n  motivo: j.motivo, estado: j.estado } }];\n"
@@ -551,8 +551,8 @@
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
-    2360,
-    -100
+    3200,
+    0
    ],
    "parameters": {
     "method": "POST",
@@ -581,8 +581,8 @@
    "type": "n8n-nodes-base.telegram",
    "typeVersion": 1.2,
    "position": [
-    2580,
-    100
+    3440,
+    240
    ],
    "parameters": {
     "chatId": "TU_CHAT_ID",
@@ -605,8 +605,8 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    2580,
-    -100
+    3440,
+    -20
    ],
    "parameters": {
     "conditions": {
@@ -638,8 +638,8 @@
    "type": "n8n-nodes-base.telegram",
    "typeVersion": 1.2,
    "position": [
-    2800,
-    -120
+    3700,
+    -40
    ],
    "parameters": {
     "chatId": "TU_CHAT_ID",

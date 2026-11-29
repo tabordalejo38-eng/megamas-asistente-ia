@@ -68,7 +68,21 @@ Chat de n8n / Webhook (simula WhatsApp)
   → ¿Pasa a una persona? → aviso por Telegram
 ```
 
-Capturas del canvas y de ejecuciones: carpeta `capturas/`.
+**Capturas** (carpeta `capturas/`):
+
+Workflow 3, asistente (canvas):
+![Canvas del asistente](capturas/3-asistente-canvas.png)
+
+Ejecución exitosa: «¿Puedo pagar en cuotas sin interés?» → el agente usa `buscar_politica` (Qdrant), responde con la fuente `POL-MEGAMAS-v2:§4` y se registra. En verde, el camino recorrido:
+![Ejecución con RAG, de cerca](capturas/3-ejecucion-agente-de-cerca.png)
+
+| Captura | Qué muestra |
+|---|---|
+| `3-ejecucion-responder-politica.png` | La ejecución anterior completa |
+| `3-ejecucion-responder-pedido.png` | «¿Cuándo me llega el pedido 5102?» → responder con los datos del pedido y su código de seguimiento |
+| `3-ejecucion-derivar-demorado.png` | «El pedido 5103 no me llegó» → pedido demorado: derivar, registro y aviso por Telegram |
+| `2-conectar-canvas.png` | Workflow 2: validar, leer Sheets y normalizar sin IA |
+| `1-ingesta-canvas.png` | Workflow 1: ingesta de políticas a Qdrant y recorrido de prueba de búsqueda |
 
 ## 3. Dos fuentes de datos
 
