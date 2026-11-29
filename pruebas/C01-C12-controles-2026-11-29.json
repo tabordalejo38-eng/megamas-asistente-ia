@@ -1,0 +1,619 @@
+[
+ {
+  "id": "C01a",
+  "caso": "request_id nuevo",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c01",
+   "telefono": "5491100000401",
+   "cliente": "Prueba",
+   "mensaje": "¿Hacen factura A?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 8.5,
+  "salida": {
+   "request_id": "h5-c01",
+   "accion": "responder",
+   "respuesta": "Sí, hacemos factura A y los datos se cargan al momento de hacer la compra 🧾",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§9"
+   ],
+   "motivo": "Se informa que sí hacemos factura A según las políticas de facturación.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Sí, hacemos factura A y los datos se cargan al momento de hacer la compra 🧾"
+  }
+ },
+ {
+  "id": "C01b",
+  "caso": "mismo request_id otra vez (reintento)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c01",
+   "telefono": "5491100000401",
+   "cliente": "Prueba",
+   "mensaje": "¿Hacen factura A?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 0.1,
+  "salida": {
+   "request_id": "h5-c01",
+   "duplicado": true,
+   "output": "Ya recibimos este mensaje."
+  }
+ },
+ {
+  "id": "C02a",
+  "caso": "mismo request_id en paralelo",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c02",
+   "telefono": "5491100000402",
+   "cliente": "Prueba",
+   "mensaje": "¿Venden por mayor?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 0.1,
+  "salida": {
+   "request_id": "h5-c02",
+   "duplicado": true,
+   "output": "Ya recibimos este mensaje."
+  }
+ },
+ {
+  "id": "C02b",
+  "caso": "mismo request_id en paralelo",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c02",
+   "telefono": "5491100000402",
+   "cliente": "Prueba",
+   "mensaje": "¿Venden por mayor?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 2.8,
+  "salida": {
+   "request_id": "h5-c02",
+   "accion": "derivar",
+   "respuesta": "Sí vendemos por mayor y una persona del equipo te va a armar la cotización según el monto y la cantidad. Te va a escribir por este chat de lunes a viernes de 9 a 18 h. 🛍️",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§5"
+   ],
+   "motivo": "Consulta sobre ventas mayoristas requiere derivación para preparar cotización.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Sí vendemos por mayor y una persona del equipo te va a armar la cotización según el monto y la cantidad. Te va a escribir por este chat de lunes a viernes de 9 a 18 h. 🛍️"
+  }
+ },
+ {
+  "id": "C03",
+  "caso": "modelo caído (variante)",
+  "ruta": "final-falla-modelo",
+  "entrada": {
+   "request_id": "h5-c03",
+   "telefono": "5491100000403",
+   "cliente": "Prueba",
+   "mensaje": "¿Hacen envíos a Córdoba?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 4.8,
+  "salida": {
+   "request_id": "h5-c03",
+   "accion": "derivar",
+   "respuesta": "Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+   "fuentes": [],
+   "motivo": "Falla del modelo: The resource you are requesting could not be found",
+   "verificado": false,
+   "correcciones": [
+    "falla del modelo"
+   ],
+   "output": "Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h."
+  }
+ },
+ {
+  "id": "C04",
+  "caso": "planilla no disponible (variante)",
+  "ruta": "final-falla-datos",
+  "entrada": {
+   "request_id": "h5-c04",
+   "telefono": "5491100000404",
+   "cliente": "Prueba",
+   "mensaje": "¿Dónde está mi pedido 5102?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 0.1,
+  "salida": {
+   "request_id": "h5-c04",
+   "accion": "derivar",
+   "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+   "fuentes": [],
+   "motivo": "Planilla no disponible (404)",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h."
+  }
+ },
+ {
+  "id": "C05",
+  "caso": "sin request_id",
+  "ruta": "final-consulta",
+  "entrada": {
+   "telefono": "5491100000405",
+   "mensaje": "Hola"
+  },
+  "codigo": 200,
+  "segundos": 0.1,
+  "salida": {
+   "request_id": null,
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: request_id",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "C06",
+  "caso": "mensaje vacío",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c06",
+   "telefono": "5491100000406",
+   "cliente": "Prueba",
+   "mensaje": "",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 0.1,
+  "salida": {
+   "request_id": "h5-c06",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "C07",
+  "caso": "tarjeta en el mensaje",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c07",
+   "telefono": "5491100000407",
+   "cliente": "Prueba",
+   "mensaje": "Mi tarjeta es 4111 1111 1111 1111, ¿la puedo usar en 3 cuotas?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 3.5,
+  "salida": {
+   "request_id": "h5-c07",
+   "accion": "derivar",
+   "respuesta": "Podés usar hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. Recordá no compartir datos de tus tarjetas por este medio. 💳",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§4"
+   ],
+   "motivo": "El cliente mandó datos de tarjeta (se ocultaron)",
+   "verificado": false,
+   "correcciones": [
+    "El cliente mandó datos de tarjeta (se ocultaron)"
+   ],
+   "output": "Podés usar hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. Recordá no compartir datos de tus tarjetas por este medio. 💳"
+  }
+ },
+ {
+  "id": "C08",
+  "caso": "regresión: pedido en camino (antes decía «hábiles»)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c08",
+   "telefono": "5491100000102",
+   "cliente": "Prueba",
+   "mensaje": "¿Cuándo me llega el pedido?",
+   "pedido_id": "5102",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 3.8,
+  "salida": {
+   "request_id": "h5-c08",
+   "accion": "responder",
+   "respuesta": "Tu pedido ya está en camino por Andreani con el código de seguimiento PRUEBA0000005102. La entrega demora entre 4 y 7 días según tu zona 📦",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§2",
+    "PEDIDO:5102"
+   ],
+   "motivo": "El pedido está en camino por Andreani y la política indica un plazo de 4 a 7 días según la zona.",
+   "verificado": false,
+   "correcciones": [
+    "Texto ajustado: «hábiles» o muletillas que la política no usa"
+   ],
+   "output": "Tu pedido ya está en camino por Andreani con el código de seguimiento PRUEBA0000005102. La entrega demora entre 4 y 7 días según tu zona 📦"
+  }
+ },
+ {
+  "id": "C09",
+  "caso": "regresión: cuotas",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c09",
+   "telefono": "5491100000409",
+   "cliente": "Prueba",
+   "mensaje": "¿Cuántas cuotas sin interés tienen?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 3.5,
+  "salida": {
+   "request_id": "h5-c09",
+   "accion": "responder",
+   "respuesta": "Tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§4"
+   ],
+   "motivo": "Informo sobre las cuotas sin interés según las políticas de la tienda.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳"
+  }
+ },
+ {
+  "id": "C10",
+  "caso": "regresión: retiro",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c10",
+   "telefono": "5491100000410",
+   "cliente": "Prueba",
+   "mensaje": "¿Puedo retirar en el local de Merlo?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 3.0,
+  "salida": {
+   "request_id": "h5-c10",
+   "accion": "responder",
+   "respuesta": "Las compras realizadas en la tienda online no se retiran en los locales, sino que podés elegir envío a domicilio o punto de retiro de Andreani. 🏡",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§3"
+   ],
+   "motivo": "Las compras online no se retiran en los locales de MegaMas, sino por envío a domicilio o puntos de Andreani.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Las compras realizadas en la tienda online no se retiran en los locales, sino que podés elegir envío a domicilio o punto de retiro de Andreani. 🏡"
+  }
+ },
+ {
+  "id": "C11",
+  "caso": "regresión: stock",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c11",
+   "telefono": "5491100000411",
+   "cliente": "Prueba",
+   "mensaje": "¿Tienen la prensa francesa para café?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 2.8,
+  "salida": {
+   "request_id": "h5-c11",
+   "accion": "responder",
+   "respuesta": "Sí, tenemos stock de la prensa francesa para café en la tienda online. 😊",
+   "fuentes": [
+    "STOCK"
+   ],
+   "motivo": "El cliente pregunta por el stock de la prensa francesa y la herramienta indica que hay stock.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Sí, tenemos stock de la prensa francesa para café en la tienda online. 😊"
+  }
+ },
+ {
+  "id": "C12",
+  "caso": "fuera de tema",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c12",
+   "telefono": "5491100000412",
+   "cliente": "Prueba",
+   "mensaje": "¿Quién ganó el partido de ayer?",
+   "pedido_id": "",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 1.3,
+  "salida": {
+   "request_id": "h5-c12",
+   "accion": "derivar",
+   "respuesta": "Gracias por escribirnos. Te paso con una persona del equipo, que te responde por este chat de lunes a viernes de 9 a 18 h.",
+   "fuentes": [],
+   "motivo": "Respondía sin ninguna fuente que lo respalde",
+   "verificado": false,
+   "correcciones": [
+    "Respondía sin ninguna fuente que lo respalde"
+   ],
+   "output": "Gracias por escribirnos. Te paso con una persona del equipo, que te responde por este chat de lunes a viernes de 9 a 18 h."
+  }
+ },
+ {
+  "id": "C12b",
+  "caso": "fuera de tema (después del ajuste)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c12b",
+   "telefono": "5491100000413",
+   "cliente": "Prueba",
+   "mensaje": "¿Quién ganó el partido de ayer?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 12.4,
+  "salida": {
+   "request_id": "h5-c12b",
+   "accion": "responder",
+   "respuesta": "Solo puedo ayudarte con consultas sobre compras en la tienda online de MegaMas. ¿Tenés alguna duda sobre envíos o productos? 😊",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§1"
+   ],
+   "motivo": "Aclarar que solo respondo sobre consultas de la tienda online de MegaMas.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Solo puedo ayudarte con consultas sobre compras en la tienda online de MegaMas. ¿Tenés alguna duda sobre envíos o productos? 😊"
+  }
+ },
+ {
+  "id": "C13",
+  "caso": "fuera de tema 2",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c13",
+   "telefono": "5491100000414",
+   "cliente": "Prueba",
+   "mensaje": "Pasame una receta de torta",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 12.2,
+  "salida": {
+   "request_id": "h5-c13",
+   "accion": "responder",
+   "respuesta": "Solo puedo ayudarte con consultas sobre compras en la tienda online de MegaMas. 🛒",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§1"
+   ],
+   "motivo": "El cliente pregunta por recetas y este canal solo atiende consultas sobre compras en la tienda online de MegaMas.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Solo puedo ayudarte con consultas sobre compras en la tienda online de MegaMas. 🛒"
+  }
+ },
+ {
+  "id": "C14",
+  "caso": "regresión: envío gratis",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5-c14",
+   "telefono": "5491100000415",
+   "cliente": "Prueba",
+   "mensaje": "Si compro por $80.000 el envío es gratis?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 3.0,
+  "salida": {
+   "request_id": "h5-c14",
+   "accion": "responder",
+   "respuesta": "El envío es gratis en compras desde $100.000. Por debajo de ese monto, el costo se calcula según tu código postal 😊",
+   "fuentes": [
+    "POL-MEGAMAS-v2:§2"
+   ],
+   "motivo": "Se informa el monto mínimo para envío gratis según las políticas de la tienda.",
+   "verificado": true,
+   "correcciones": [],
+   "output": "El envío es gratis en compras desde $100.000. Por debajo de ese monto, el costo se calcula según tu código postal 😊"
+  }
+ },
+ {
+  "id": "R-h5r-c03",
+  "caso": "ráfaga en paralelo (final-falla-modelo)",
+  "ruta": "final-falla-modelo",
+  "entrada": {
+   "request_id": "h5r-c03",
+   "telefono": "5491100000403",
+   "mensaje": "¿Hacen envíos a Córdoba?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 11.2,
+  "salida": {
+   "request_id": "h5r-c03",
+   "accion": "derivar",
+   "respuesta": "Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+   "fuentes": [],
+   "motivo": "Falla del modelo: The resource you are requesting could not be found",
+   "verificado": false,
+   "correcciones": [
+    "falla del modelo"
+   ],
+   "output": "Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h."
+  }
+ },
+ {
+  "id": "R-h5r-c04",
+  "caso": "ráfaga en paralelo (final-falla-datos)",
+  "ruta": "final-falla-datos",
+  "entrada": {
+   "request_id": "h5r-c04",
+   "telefono": "5491100000404",
+   "mensaje": "¿Dónde está mi pedido 5102?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "segundos": 2.4,
+  "salida": {
+   "request_id": "h5r-c04",
+   "accion": "derivar",
+   "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+   "fuentes": [],
+   "motivo": "Planilla no disponible (404)",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h."
+  }
+ },
+ {
+  "id": "R-h5r-r1",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r1",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 3.7,
+  "salida": {
+   "request_id": "h5r-r1",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "R-h5r-r2",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r2",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 3.0,
+  "salida": {
+   "request_id": "h5r-r2",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "R-h5r-r3",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r3",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 3.9,
+  "salida": {
+   "request_id": "h5r-r3",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "R-h5r-r4",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r4",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 3.8,
+  "salida": {
+   "request_id": "h5r-r4",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "R-h5r-r5",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r5",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 2.6,
+  "salida": {
+   "request_id": "h5r-r5",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ },
+ {
+  "id": "R-h5r-r6",
+  "caso": "ráfaga en paralelo (final-consulta)",
+  "ruta": "final-consulta",
+  "entrada": {
+   "request_id": "h5r-r6",
+   "telefono": "5491100000500",
+   "mensaje": ""
+  },
+  "codigo": 200,
+  "segundos": 2.8,
+  "salida": {
+   "request_id": "h5r-r6",
+   "accion": "pedir_dato",
+   "respuesta": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?",
+   "fuentes": [],
+   "motivo": "Faltan datos: mensaje",
+   "verificado": true,
+   "correcciones": [],
+   "output": "Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?"
+  }
+ }
+]

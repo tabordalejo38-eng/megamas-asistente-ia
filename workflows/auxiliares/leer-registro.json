@@ -1,0 +1,63 @@
+{
+ "id": "finalLeerRegistr",
+ "name": "FINAL · (auxiliar) leer Registro",
+ "nodes": [
+  {
+   "id": "b1",
+   "name": "Inicio",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "b2",
+   "name": "Leer",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "https://docs.google.com/spreadsheets/d/TU_ID_DE_PLANILLA/edit"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Registro"
+    },
+    "options": {}
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "REEMPLAZAR",
+     "name": "Google Sheets (PE3)"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Inicio": {
+   "main": [
+    [
+     {
+      "node": "Leer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "active": false
+}

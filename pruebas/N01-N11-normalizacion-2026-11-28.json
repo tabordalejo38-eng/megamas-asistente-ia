@@ -1,0 +1,1288 @@
+[
+ {
+  "id": "N01",
+  "caso": "pedido 5101, teléfono correcto (entregado)",
+  "entrada": {
+   "request_id": "h2-n01",
+   "telefono": "5491100000101",
+   "cliente": "Laura",
+   "mensaje": "Hola, ¿puedo cambiar el lavarropas?",
+   "pedido_id": "5101",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 3283,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n01",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000101",
+    "cliente": "Laura",
+    "mensaje": "Hola, ¿puedo cambiar el lavarropas?",
+    "pedido_id": "5101",
+    "origen_pedido": "campo"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5101",
+    "fecha_compra": "2026-11-20",
+    "cliente": "Laura Gómez",
+    "provincia": "Buenos Aires",
+    "productos": [
+     "Lavarropas Automático Oryx 7,5 kg"
+    ],
+    "total": 655550,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "cerrado",
+    "estado_pago": "pagado",
+    "estado_envio": "entregado",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": "2026-11-21",
+    "fecha_entrega": "2026-11-25",
+    "seguimiento": "PRUEBA0000005101",
+    "dias_desde_despacho": 7,
+    "dias_desde_entrega": 3,
+    "situacion": "entregado",
+    "en_plazo_cambio": true,
+    "en_plazo_arrepentimiento": true,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N02",
+  "caso": "pedido 5103, despachado hace 15 días",
+  "entrada": {
+   "request_id": "h2-n02",
+   "telefono": "5491100000103",
+   "cliente": "Diego",
+   "mensaje": "No me llegó el pedido",
+   "pedido_id": "#5103",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 3483,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n02",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000103",
+    "cliente": "Diego",
+    "mensaje": "No me llegó el pedido",
+    "pedido_id": "5103",
+    "origen_pedido": "campo"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5103",
+    "fecha_compra": "2026-11-12",
+    "cliente": "Diego Álvarez",
+    "provincia": "Santa Fe",
+    "productos": [
+     "Batidora Daihatsu Sm-1507"
+    ],
+    "total": 73107.36,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "abierto",
+    "estado_pago": "pagado",
+    "estado_envio": "despachado",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": "2026-11-13",
+    "fecha_entrega": null,
+    "seguimiento": "PRUEBA0000005103",
+    "dias_desde_despacho": 15,
+    "dias_desde_entrega": null,
+    "situacion": "demorado",
+    "en_plazo_cambio": null,
+    "en_plazo_arrepentimiento": null,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N03",
+  "caso": "5109 cargado con otro formato (ISO, sin $, MAYÚSCULAS)",
+  "entrada": {
+   "request_id": "h2-n03",
+   "telefono": "+54 9 11 0000-0109",
+   "cliente": "Valeria",
+   "mensaje": "Consulta por mi pedido",
+   "pedido_id": "5109",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 3822,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n03",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000109",
+    "cliente": "Valeria",
+    "mensaje": "Consulta por mi pedido",
+    "pedido_id": "5109",
+    "origen_pedido": "campo"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5109",
+    "fecha_compra": "2026-11-09",
+    "cliente": "Valeria Torres",
+    "provincia": "Buenos Aires",
+    "productos": [
+     "Bebote 37 cm",
+     "Estación de desayuno 3 en 1"
+    ],
+    "total": 95490,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "cerrado",
+    "estado_pago": "pagado",
+    "estado_envio": "entregado",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": "2026-11-10",
+    "fecha_entrega": "2026-11-14",
+    "seguimiento": "PRUEBA0000005109",
+    "dias_desde_despacho": 18,
+    "dias_desde_entrega": 14,
+    "situacion": "entregado",
+    "en_plazo_cambio": true,
+    "en_plazo_arrepentimiento": false,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N04",
+  "caso": "5110 cargado con otro formato (dd/mm/aa, $29.900, castellano)",
+  "entrada": {
+   "request_id": "h2-n04",
+   "telefono": "1100000110",
+   "cliente": "Lucas",
+   "mensaje": "Me quiero arrepentir de la compra",
+   "pedido_id": "5110",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2386,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n04",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "1100000110",
+    "cliente": "Lucas",
+    "mensaje": "Me quiero arrepentir de la compra",
+    "pedido_id": "5110",
+    "origen_pedido": "campo"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5110",
+    "fecha_compra": "2026-11-24",
+    "cliente": "Lucas Herrera",
+    "provincia": "Córdoba",
+    "productos": [
+     "Prensa Francesa para Café"
+    ],
+    "total": 29900,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "cerrado",
+    "estado_pago": "pagado",
+    "estado_envio": "entregado",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": "2026-11-25",
+    "fecha_entrega": "2026-11-27",
+    "seguimiento": "PRUEBA0000005110",
+    "dias_desde_despacho": 3,
+    "dias_desde_entrega": 1,
+    "situacion": "entregado",
+    "en_plazo_cambio": true,
+    "en_plazo_arrepentimiento": true,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N05",
+  "caso": "número dentro del mensaje, sin campo pedido_id",
+  "entrada": {
+   "request_id": "h2-n05",
+   "telefono": "5491100000104",
+   "cliente": "Sofía",
+   "mensaje": "Hola! Mi pedido es el 5104, ¿cuándo sale?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2801,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n05",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000104",
+    "cliente": "Sofía",
+    "mensaje": "Hola! Mi pedido es el 5104, ¿cuándo sale?",
+    "pedido_id": "5104",
+    "origen_pedido": "mensaje"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5104",
+    "fecha_compra": "2026-11-26",
+    "cliente": "Sofía Ramos",
+    "provincia": "Río Negro",
+    "productos": [
+     "Batidora De Pie Daihatsu Hm780 350w"
+    ],
+    "total": 71996.04,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "abierto",
+    "estado_pago": "pagado",
+    "estado_envio": "sin_despachar",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": null,
+    "fecha_entrega": null,
+    "seguimiento": null,
+    "dias_desde_despacho": null,
+    "dias_desde_entrega": null,
+    "situacion": "preparando",
+    "en_plazo_cambio": null,
+    "en_plazo_arrepentimiento": null,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N06",
+  "caso": "pedido que no existe",
+  "entrada": {
+   "request_id": "h2-n06",
+   "telefono": "5491100000199",
+   "cliente": "Ana",
+   "mensaje": "Mi pedido 9999 no llegó",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2611,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n06",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000199",
+    "cliente": "Ana",
+    "mensaje": "Mi pedido 9999 no llegó",
+    "pedido_id": "9999",
+    "origen_pedido": "mensaje"
+   },
+   "pedido_busqueda": "no_encontrado",
+   "pedido": null,
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N07",
+  "caso": "consulta sin número de pedido",
+  "entrada": {
+   "request_id": "h2-n07",
+   "telefono": "5491100000198",
+   "cliente": "Pedro",
+   "mensaje": "¿Hacen envíos a Mendoza?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2085,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n07",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000198",
+    "cliente": "Pedro",
+    "mensaje": "¿Hacen envíos a Mendoza?",
+    "pedido_id": null,
+    "origen_pedido": null
+   },
+   "pedido_busqueda": "sin_numero",
+   "pedido": null,
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N08",
+  "caso": "pedido 5102 pedido desde otro teléfono",
+  "entrada": {
+   "request_id": "h2-n08",
+   "telefono": "5491100000999",
+   "cliente": "X",
+   "mensaje": "Pasame la dirección del pedido 5102",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2087,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n08",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000999",
+    "cliente": "X",
+    "mensaje": "Pasame la dirección del pedido 5102",
+    "pedido_id": "5102",
+    "origen_pedido": "mensaje"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5102",
+    "solicitante_verificado": false
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N09",
+  "caso": "pedido 5105, pago pendiente",
+  "entrada": {
+   "request_id": "h2-n09",
+   "telefono": "5491100000105",
+   "cliente": "Julián",
+   "mensaje": "¿Ya puedo esperar mi pedido 5105?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 1895,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n09",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000105",
+    "cliente": "Julián",
+    "mensaje": "¿Ya puedo esperar mi pedido 5105?",
+    "pedido_id": "5105",
+    "origen_pedido": "mensaje"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5105",
+    "fecha_compra": "2026-11-27",
+    "cliente": "Julián Fernández",
+    "provincia": "Capital Federal",
+    "productos": [
+     "Mesa ratona de ratán 70x70",
+     "Canasto de ratán 15L"
+    ],
+    "total": 175100,
+    "medio_pago": "Transferencia",
+    "estado_pedido": "abierto",
+    "estado_pago": "pendiente",
+    "estado_envio": "sin_despachar",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": null,
+    "fecha_entrega": null,
+    "seguimiento": null,
+    "dias_desde_despacho": null,
+    "dias_desde_entrega": null,
+    "situacion": "pago_pendiente",
+    "en_plazo_cambio": null,
+    "en_plazo_arrepentimiento": null,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N10",
+  "caso": "pedido 5106, cancelado y reintegrado",
+  "entrada": {
+   "request_id": "h2-n10",
+   "telefono": "5491100000106",
+   "cliente": "Romina",
+   "mensaje": "¿Qué pasó con el pedido 5106?",
+   "hoy": "2026-11-28"
+  },
+  "codigo": 200,
+  "ms": 2149,
+  "salida": {
+   "ok": true,
+   "request_id": "h2-n10",
+   "fecha_referencia": "2026-11-28",
+   "entrada": {
+    "telefono": "5491100000106",
+    "cliente": "Romina",
+    "mensaje": "¿Qué pasó con el pedido 5106?",
+    "pedido_id": "5106",
+    "origen_pedido": "mensaje"
+   },
+   "pedido_busqueda": "encontrado",
+   "pedido": {
+    "pedido_id": "5106",
+    "fecha_compra": "2026-11-03",
+    "cliente": "Romina Sosa",
+    "provincia": "Santa Fe",
+    "productos": [
+     "Lavarropas Automático Oryx 7,5 kg"
+    ],
+    "total": 655550,
+    "medio_pago": "Pago Nube",
+    "estado_pedido": "cancelado",
+    "estado_pago": "reintegrado",
+    "estado_envio": "sin_despachar",
+    "tipo_envio": "domicilio_andreani",
+    "fecha_despacho": null,
+    "fecha_entrega": null,
+    "seguimiento": null,
+    "dias_desde_despacho": null,
+    "dias_desde_entrega": null,
+    "situacion": "cancelado",
+    "en_plazo_cambio": null,
+    "en_plazo_arrepentimiento": null,
+    "campos_ilegibles": [],
+    "solicitante_verificado": true
+   },
+   "stock": [
+    {
+     "sku": "MM-0001",
+     "producto": "Tostadora Eléctrica Orix",
+     "precio": 36201,
+     "stock": 56,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0002",
+     "producto": "Prensa Francesa para Café",
+     "precio": 29900,
+     "stock": 28,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0003",
+     "producto": "Lata galletitas tapa bambú negro",
+     "precio": 24426,
+     "stock": 4,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0004",
+     "producto": "Tarro de té",
+     "precio": 16012,
+     "stock": 8,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0005",
+     "producto": "Batidora De Pie Daihatsu Hm780 350w",
+     "precio": 71996,
+     "stock": 0,
+     "disponibilidad": "sin_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0006",
+     "producto": "Lavarropas Automático Oryx 7,5 kg",
+     "precio": 655550,
+     "stock": 3,
+     "disponibilidad": "pocas_unidades",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0007",
+     "producto": "Taza mug",
+     "precio": 5400,
+     "stock": 534,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0008",
+     "producto": "Bebote 37 cm",
+     "precio": 11700,
+     "stock": null,
+     "disponibilidad": "sin_control",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0009",
+     "producto": "Juego de sábanas washed 600 hilos queen",
+     "precio": 59872,
+     "stock": 70,
+     "disponibilidad": "hay_stock",
+     "publicado": true
+    },
+    {
+     "sku": "MM-0010",
+     "producto": "Camión volcador",
+     "precio": 29500,
+     "stock": 12,
+     "disponibilidad": "hay_stock",
+     "publicado": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "N11",
+  "caso": "faltan teléfono y mensaje",
+  "entrada": {
+   "request_id": "h2-n11",
+   "cliente": "Sin datos"
+  },
+  "codigo": 400,
+  "ms": 69,
+  "salida": {
+   "ok": false,
+   "request_id": "h2-n11",
+   "error": "datos_incompletos",
+   "faltan": [
+    "telefono",
+    "mensaje"
+   ]
+  }
+ }
+]

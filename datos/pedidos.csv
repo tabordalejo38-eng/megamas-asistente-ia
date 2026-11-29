@@ -1,0 +1,11 @@
+pedido_id,fecha_compra,cliente,telefono,provincia,productos,total,medio_pago,estado_pedido,estado_pago,estado_envio,tipo_envio,fecha_despacho,fecha_entrega,seguimiento
+5101,20/11/2026,Laura Gómez,5491100000101,Buenos Aires,"Lavarropas Automático Oryx 7,5 kg","$ 655.550,00",Pago Nube,closed,paid,delivered,Andreani a domicilio,21/11/2026,25/11/2026,PRUEBA0000005101
+5102,22/11/2026,Martín Pereyra,5491100000102,Córdoba,Tostadora Eléctrica Orix,"$ 36.201,00",Pago Nube,open,paid,shipped,Andreani a domicilio,24/11/2026,,PRUEBA0000005102
+5103,12/11/2026,Diego Álvarez,5491100000103,Santa Fe,Batidora Daihatsu Sm-1507,"$ 73.107,36",Pago Nube,open,paid,shipped,Andreani a domicilio,13/11/2026,,PRUEBA0000005103
+5104,26/11/2026,Sofía Ramos,5491100000104,Río Negro,Batidora De Pie Daihatsu Hm780 350w,"$ 71.996,04",Pago Nube,open,paid,unpacked,Andreani a domicilio,,,
+5105,27/11/2026,Julián Fernández,5491100000105,Capital Federal,Mesa ratona de ratán 70x70; Canasto de ratán 15L,"$ 175.100,00",Transferencia,open,pending,unpacked,Andreani a domicilio,,,
+5106,03/11/2026,Romina Sosa,5491100000106,Santa Fe,"Lavarropas Automático Oryx 7,5 kg","$ 655.550,00",Pago Nube,cancelled,refunded,unpacked,Andreani a domicilio,,,
+5107,18/11/2026,Carla Méndez,5491100000107,Mendoza,Juego de sábanas washed 600 hilos queen,"$ 59.872,00",Pago Nube,closed,paid,delivered,Andreani punto de retiro,19/11/2026,24/11/2026,PRUEBA0000005107
+5108,25/11/2026,Pablo Ruiz,5491100000108,San Juan,Set matero; Mate Matero,"$ 22.797,00",Pago Nube,open,paid,shipped,Andreani punto de retiro,26/11/2026,,PRUEBA0000005108
+5109,2026-11-09,Valeria Torres,+54 9 11 0000-0109,Buenos Aires,Bebote 37 cm; Estación de desayuno 3 en 1,95490,Pago Nube,CLOSED,PAID,DELIVERED,Andreani a domicilio,2026-11-10,2026-11-14,PRUEBA0000005109
+5110,24/11/26,Lucas Herrera,11 0000-0110,Córdoba,Prensa Francesa para Café,$29.900,Pago Nube,cerrado,pagado,entregado,Andreani a domicilio,25/11/26,27/11/26,PRUEBA0000005110

@@ -1,0 +1,458 @@
+{
+ "id": "finalIngestaPol1",
+ "name": "FINAL · 1 · Cargar políticas (RAG)",
+ "nodes": [
+  {
+   "id": "534030d2-5e41-4b0e-8f39-398528c9e066",
+   "name": "Recibir documento",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "final-cargar-politicas",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "c6578ee2-75a0-4be3-98f3-121af932f79d"
+  },
+  {
+   "id": "23dbeeb9-71a4-4813-ad97-019fc9c2b5cb",
+   "name": "Fragmentar por sección",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// Lee el documento de políticas y lo corta en un fragmento por sección («## §N»).\n// Cada fragmento lleva metadatos para poder citarlo: doc_id, version, seccion, titulo, fecha.\nconst item = $input.first();\nconst clave = Object.keys(item.binary ?? {})[0];\nif (!clave) throw new Error('No llegó ningún archivo: mandá el documento en el campo \"documento\"');\nconst texto = (await this.helpers.getBinaryDataBuffer(0, clave)).toString('utf8');\n\nconst fm = texto.match(/^---\\n([\\s\\S]*?)\\n---/);\nif (!fm) throw new Error('El documento no tiene encabezado (id, version, fecha)');\nconst meta = Object.fromEntries(fm[1].split('\\n').map(l => l.split(/:\\s*/)).map(([k, ...v]) => [k.trim(), v.join(': ').trim()]));\nfor (const k of ['id', 'version', 'fecha']) if (!meta[k]) throw new Error('Falta \"' + k + '\" en el encabezado');\n\nconst doc = `${meta.id}-${meta.version}`;\nconst partes = texto.slice(fm[0].length).split(/\\n(?=## §\\d+ )/).filter(p => p.startsWith('## §'));\nif (!partes.length) throw new Error('No se encontraron secciones «## §N»');\n\nreturn partes.map(p => {\n  const [, seccion, titulo] = p.match(/^## (§\\d+) (.+)/);\n  const cuerpo = p.split('\\n').slice(1).join('\\n').trim();\n  return { json: {\n    doc_id: meta.id, version: meta.version, fecha: meta.fecha, seccion, titulo,\n    fuente: `${doc}:${seccion}`,\n    texto: `[${doc}:${seccion}] ${titulo}\\n${cuerpo}`,\n    caracteres: cuerpo.length,\n  }};\n});"
+   }
+  },
+  {
+   "id": "e0a7432b-7bd9-47d5-aef9-9794f456ba66",
+   "name": "Borrar versión anterior",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://megamas-qdrant:6333/collections/politicas_megamas/points/delete?wait=true",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "qdrantApi",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ filter: { must: [ { key: \"metadata.doc_id\", match: { value: $json.doc_id } } ] } }) }}",
+    "options": {
+     "response": {
+      "response": {
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "qdrantApi": {
+     "id": "REEMPLAZAR",
+     "name": "Qdrant local"
+    }
+   },
+   "executeOnce": true
+  },
+  {
+   "id": "24c9db2e-e43a-4319-8125-40462a5c8d76",
+   "name": "Tomar fragmentos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "jsCode": "return $('Fragmentar por sección').all();"
+   }
+  },
+  {
+   "id": "7700e936-20e7-499a-bbf1-deb368dc53ec",
+   "name": "Guardar en Qdrant",
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+   "typeVersion": 1.3,
+   "position": [
+    900,
+    0
+   ],
+   "parameters": {
+    "mode": "insert",
+    "qdrantCollection": {
+     "__rl": true,
+     "value": "politicas_megamas",
+     "mode": "id"
+    },
+    "embeddingBatchSize": 50,
+    "options": {}
+   },
+   "credentials": {
+    "qdrantApi": {
+     "id": "REEMPLAZAR",
+     "name": "Qdrant local"
+    }
+   }
+  },
+  {
+   "id": "8b7b4cbe-b4d7-459a-92a3-8a785b684bdb",
+   "name": "Embeddings Gemini",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    820,
+    220
+   ],
+   "parameters": {
+    "modelName": "models/gemini-embedding-001"
+   },
+   "credentials": {
+    "googlePalmApi": {
+     "id": "REEMPLAZAR",
+     "name": "Gemini (PE3)"
+    }
+   }
+  },
+  {
+   "id": "cc675862-f097-4b52-a637-89553ab05eb0",
+   "name": "Cargar fragmento",
+   "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+   "typeVersion": 1.1,
+   "position": [
+    1000,
+    220
+   ],
+   "parameters": {
+    "jsonMode": "expressionData",
+    "jsonData": "={{ $json.texto }}",
+    "textSplittingMode": "custom",
+    "options": {
+     "metadata": {
+      "metadataValues": [
+       {
+        "name": "doc_id",
+        "value": "={{ $json.doc_id }}"
+       },
+       {
+        "name": "version",
+        "value": "={{ $json.version }}"
+       },
+       {
+        "name": "fecha",
+        "value": "={{ $json.fecha }}"
+       },
+       {
+        "name": "seccion",
+        "value": "={{ $json.seccion }}"
+       },
+       {
+        "name": "titulo",
+        "value": "={{ $json.titulo }}"
+       },
+       {
+        "name": "fuente",
+        "value": "={{ $json.fuente }}"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "aaf949c1-9b6f-4e4d-b0d4-fcf4811e84db",
+   "name": "Sin cortar más",
+   "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+   "typeVersion": 1,
+   "position": [
+    1080,
+    400
+   ],
+   "parameters": {
+    "chunkSize": 4000,
+    "chunkOverlap": 0,
+    "options": {}
+   }
+  },
+  {
+   "id": "10497f1f-4a38-45ea-8279-d80932b478ec",
+   "name": "Resumen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1140,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const f = $('Fragmentar por sección').all().map(i => i.json);\nreturn [{ json: {\n  ok: true,\n  documento: `${f[0].doc_id}-${f[0].version}`,\n  fragmentos: f.length,\n  secciones: f.map(x => `${x.seccion} ${x.titulo} (${x.caracteres} car.)`),\n  coleccion: 'politicas_megamas',\n}}];"
+   },
+   "executeOnce": true
+  },
+  {
+   "id": "330acadb-7f44-40de-b819-5d574f0c1abe",
+   "name": "Responder carga",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1360,
+    0
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {}
+   }
+  },
+  {
+   "id": "3323f157-875d-447d-ac7a-509fef254d0a",
+   "name": "Pregunta de prueba",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    620
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "final-probar-busqueda",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "f9fcfdeb-e0f4-4723-9090-8557e797e1e4"
+  },
+  {
+   "id": "886d4f85-3c4b-49be-87f6-9f693585ace7",
+   "name": "Buscar fragmentos",
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+   "typeVersion": 1.3,
+   "position": [
+    260,
+    620
+   ],
+   "parameters": {
+    "mode": "load",
+    "qdrantCollection": {
+     "__rl": true,
+     "value": "politicas_megamas",
+     "mode": "id"
+    },
+    "prompt": "={{ $json.body.pregunta }}",
+    "topK": 3,
+    "includeDocumentMetadata": true,
+    "options": {}
+   },
+   "credentials": {
+    "qdrantApi": {
+     "id": "REEMPLAZAR",
+     "name": "Qdrant local"
+    }
+   }
+  },
+  {
+   "id": "24bb3ec1-fe22-4ec7-9c11-19c99f3c28d2",
+   "name": "Embeddings Gemini (búsqueda)",
+   "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+   "typeVersion": 1,
+   "position": [
+    260,
+    820
+   ],
+   "parameters": {
+    "modelName": "models/gemini-embedding-001"
+   },
+   "credentials": {
+    "googlePalmApi": {
+     "id": "REEMPLAZAR",
+     "name": "Gemini (PE3)"
+    }
+   }
+  },
+  {
+   "id": "9a238ac4-e87a-4649-aa6d-686c0e6bcc61",
+   "name": "Ordenar resultado",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    520,
+    620
+   ],
+   "parameters": {
+    "jsCode": "return [{ json: {\n  pregunta: $('Pregunta de prueba').first().json.body.pregunta,\n  resultados: $input.all().map(i => ({\n    fuente: i.json.document?.metadata?.fuente,\n    score: Math.round((i.json.score ?? 0) * 1000) / 1000,\n    inicio: String(i.json.document?.pageContent ?? '').slice(0, 140),\n  })),\n}}];"
+   }
+  },
+  {
+   "id": "4bf775b2-4ac3-4416-b235-797db419b81b",
+   "name": "Responder búsqueda",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    760,
+    620
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "Recibir documento": {
+   "main": [
+    [
+     {
+      "node": "Fragmentar por sección",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fragmentar por sección": {
+   "main": [
+    [
+     {
+      "node": "Borrar versión anterior",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Borrar versión anterior": {
+   "main": [
+    [
+     {
+      "node": "Tomar fragmentos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tomar fragmentos": {
+   "main": [
+    [
+     {
+      "node": "Guardar en Qdrant",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Guardar en Qdrant": {
+   "main": [
+    [
+     {
+      "node": "Resumen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Resumen": {
+   "main": [
+    [
+     {
+      "node": "Responder carga",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embeddings Gemini": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Guardar en Qdrant",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cargar fragmento": {
+   "ai_document": [
+    [
+     {
+      "node": "Guardar en Qdrant",
+      "type": "ai_document",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Sin cortar más": {
+   "ai_textSplitter": [
+    [
+     {
+      "node": "Cargar fragmento",
+      "type": "ai_textSplitter",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pregunta de prueba": {
+   "main": [
+    [
+     {
+      "node": "Buscar fragmentos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Buscar fragmentos": {
+   "main": [
+    [
+     {
+      "node": "Ordenar resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ordenar resultado": {
+   "main": [
+    [
+     {
+      "node": "Responder búsqueda",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Embeddings Gemini (búsqueda)": {
+   "ai_embedding": [
+    [
+     {
+      "node": "Buscar fragmentos",
+      "type": "ai_embedding",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "pe3AvisoFallas01"
+ },
+ "active": false
+}
