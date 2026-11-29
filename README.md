@@ -23,20 +23,30 @@ Asistente que atiende consultas de clientes de la tienda online de MegaMas (cade
 
 ## 1. Caso de negocio y ROI
 
-**Proceso manual hoy.** Los clientes de megamas.com.ar escriben por WhatsApp para preguntar por envíos, pagos, cuotas, cambios, retiro y el estado de su pedido. Responde a mano [PENDIENTE: quién responde hoy], que para cada consulta busca el pedido en Tienda Nube, revisa las condiciones y escribe la respuesta. Las preguntas se repiten y muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h).
+**Proceso manual hoy.** Los clientes de megamas.com.ar escriben por WhatsApp para preguntar por envíos, pagos, cuotas, cambios, retiro y el estado de su pedido. Responde a mano el dueño de la tienda, que para cada consulta busca el pedido en Tienda Nube, revisa las condiciones y escribe la respuesta. Las preguntas se repiten y muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h).
 
-**Números** (**pendiente**: los completa el dueño con datos reales; no se inventan).
+**Números** (datos reales informados por el dueño el 29/11/2026; costo de IA medido en las ejecuciones de prueba).
 
 | Dato | Valor |
 |---|---|
-| Consultas de la tienda online por semana | [PENDIENTE] |
-| Minutos por consulta hoy (buscar + responder) | [PENDIENTE] |
-| Costo de la hora de quien responde | [PENDIENTE] |
+| Consultas de la tienda online por semana | ~7 (alrededor de 1 por día) → ~30 por mes |
+| Minutos por consulta hoy (buscar + responder) | ~10 minutos → ~5 horas por mes |
+| Costo de la hora de quien responde | Se calcula en **horas del dueño** (es quien responde); para pasarlo a pesos, multiplicar por el valor de su hora |
 | Consultas que el asistente resuelve solo (pruebas: 50 % responde, 15 % pide un dato, 35 % deriva) | ~50–65 % |
-| Costo de la IA por consulta (Gemini Flash-Lite, ~2–3 llamadas) | [PENDIENTE: calcular con el precio vigente de Gemini] |
+| Costo de la IA por consulta (Gemini Flash-Lite, ~2–3 llamadas) | Medido: 1.800 a 4.700 tokens de entrada y ~100 de salida por consulta → **≈ US$ 0,002 por consulta** (US$ 0,30 / 1M de entrada y US$ 2,50 / 1M de salida, precio de lista de Gemini 3.5 Flash-Lite a nov. 2026) → ≈ US$ 0,06 por mes |
 | Infraestructura | n8n, Qdrant y Ollama opcional en Docker: sin costo de licencias; para producción, un servidor 24 h |
 
-**Cálculo**: [PENDIENTE hasta tener los números].
+**Cálculo a 6 meses** (supuestos: el asistente resuelve solo el 50 % de las consultas, cada una ahorra los 10 minutos; las derivadas no ahorran tiempo; inversión inicial estimada en ~30 horas de armado y pruebas; servidor 24 h estimado en ~US$ 8 por mes):
+
+| Escenario | Consultas por mes | Horas ahorradas en 6 meses | Costo IA + servidor en 6 meses | Resultado frente a 30 h de inversión |
+|---|---|---|---|---|
+| **Hoy** (real) | 30 | 15 h | ≈ US$ 48 | **No se recupera** en 6 meses: el valor es responder fuera de horario y no perder consultas |
+| Temporada alta (proyección) | 150 (5 por día) | 75 h | ≈ US$ 50 | Se recupera en ~2,5 meses |
+| Sumando los WhatsApp de los locales (proyección) | 600 (20 por día) | 300 h | ≈ US$ 55 | Se recupera en el primer mes |
+
+**Punto de equilibrio**: con 50 % resuelto y 10 minutos por consulta, cada consulta ahorra en promedio 5 minutos. Para recuperar las 30 horas en 6 meses hacen falta unas **60 consultas por mes (2 por día)**. El costo de la IA no cambia la cuenta (centavos de dólar); lo que pesa es el servidor y el tiempo de armado.
+
+Las filas de proyección **no son datos reales**: muestran desde qué volumen conviene.
 
 **Límites de rentabilidad.** Con pocas consultas por semana el ahorro de tiempo es chico y el valor principal es responder **fuera de horario** y no dejar consultas sin contestar. El asistente conviene cuando las consultas repetidas superan lo que se puede responder a mano sin demora; con muchísimo volumen, el costo de IA crece de forma lineal y hay que mover n8n a un servidor con modo de cola.
 
