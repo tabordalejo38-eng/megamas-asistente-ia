@@ -288,7 +288,7 @@
    "parameters": {
     "sessionIdType": "customKey",
     "sessionKey": "={{ $('Unificar entrada').first().json.telefono }}",
-    "contextWindowLength": 10
+    "contextWindowLength": 4
    }
   },
   {
@@ -309,7 +309,7 @@
      "mode": "id"
     },
     "topK": 3,
-    "includeDocumentMetadata": true,
+    "includeDocumentMetadata": false,
     "options": {}
    },
    "credentials": {

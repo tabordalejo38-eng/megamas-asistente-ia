@@ -207,6 +207,7 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | Consulta vacía o incompleta | Se rechaza antes de la IA y se pide el dato | N11, C05, C06 |
 | Pedido inexistente o de otra persona | `no_encontrado` → pide revisarlo; teléfono distinto → no da datos y deriva | A06, A07, N08 |
 | **Google Sheets / datos no disponibles** | No llama a la IA: responde que no puede consultar y deriva; reintentos (3 × 5 s) en las lecturas | C04 |
+| **Planilla con un encabezado cambiado** | Si faltan las columnas `pedido_id` o `sku`, se corta con error: deriva («no puedo consultar») y avisa por Telegram, en vez de decir «no encuentro tu pedido» | H8 §3 |
 | **Modelo caído** | Modelo de respaldo; si fallan los dos, respuesta de emergencia y derivación | C03 |
 | **Salida del agente inválida** | «Verificar decisión»: acción permitida, respuesta no vacía, fuentes que la herramienta realmente devolvió en esa consulta, montos solo si figuran en la política, sin promesas de reintegro ni de avisos, sin números largos ajenos | U01–U12, A06, A10 |
 | Mensaje repetido (WhatsApp reintenta) | «Descartar repetidos» por `request_id`, también en paralelo | C01, C02 |
@@ -217,10 +218,12 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | Promesas que el sistema no puede cumplir | El control deriva si la respuesta promete reintegros, regalos o avisar cuando ingrese stock (no hay sistema de avisos) | U05, U12, A08 |
 | Falla inesperada | Workflow de error (Error Trigger) que avisa por Telegram | — |
 
-**Tres hallazgos reales de las pruebas** (detalle en `pruebas/`):
+**Hallazgos reales de las pruebas** (detalle en `pruebas/`):
 1. **Cuota de Google Sheets** (60 lecturas por minuto): con 12 consultas seguidas, 3 no se guardaron y el error quedaba oculto. Se redujeron las lecturas (el pedido solo si hay número, el stock solo si el agente lo pide), se agregaron reintentos y un aviso si no se registra.
 2. **Filas pisadas**: con consultas que terminaban en el mismo segundo, el nodo Append de Google Sheets escribió 4 consultas en la misma fila (n8n informaba éxito). Se reemplazó por el append de la API de Google: 8 consultas en paralelo → 8 filas.
 3. **Límite de Gemini con 20 consultas simultáneas**: la mitad pasó al modelo de respaldo y una tardó 137 s. Ninguna se perdió. Para el volumen real no hace falta cambiar nada; si hubiera picos así, cola y nivel pago (ver sección 6).
+4. **Encabezado cambiado en la planilla**: con `xx` en lugar de `pedido_id`, el asistente le decía al cliente «no encuentro tu pedido» (un dato falso). El nodo de Sheets dejaba pasar una fila vacía igual que cuando el pedido no existe. Ahora se lee la hoja entera (una sola lectura) y se distinguen los dos casos (`pruebas/H8-ahorro-y-fallas-2026-11-30.md`).
+5. **Memoria cara**: la memoria guarda también las búsquedas con sus fragmentos y los reenviaba en cada mensaje (~13.700 tokens por mensaje en una charla larga). Con 4 intercambios y fragmentos sin metadatos: ~6.800 (la mitad).
 
 ## 9. Pruebas
 
@@ -230,6 +233,7 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | `pruebas/N01-N11-normalizacion-2026-11-28.md` | Conexión y normalización sin IA | 11/11 |
 | `pruebas/A01-A12-agente-2026-11-29.md` | Decisiones del agente (responder, pedir dato, derivar) | 12/12 |
 | `pruebas/A01-A12-agente-2026-11-30.md` | Las mismas 12, otra vez, después de corregir la regla de stock en cero (no prometer avisos) | 12/12 |
+| `pruebas/H8-ahorro-y-fallas-2026-11-30.md` | Ahorro de tokens, demoras de Gemini y encabezado cambiado en la planilla; A01–A12 y N01–N11 repetidas después de los cambios | 12/12 · 11/11 · conversación: la mitad de tokens por mensaje |
 | `pruebas/CARGA-concurrencia-2026-11-30.md` | 5, 10 y 20 consultas simultáneas: tiempo, costo por consulta, uso del respaldo y tasa de derivación | 35/35 respondidas y registradas |
 | `pruebas/C01-C14-controles-2026-11-29.md` | Repetidos, fallas, datos inválidos, ráfaga en paralelo | todas aprobadas (C12 tras un ajuste) |
 | `pruebas/verificar-decision.test.js` | Control de la decisión sin IA (`node pruebas/verificar-decision.test.js`) | 12/12 |
@@ -258,11 +262,11 @@ Nota: el workflow 3 llama al 2 por `http://localhost:5678/...` porque n8n corre 
 
 **Límites.** La verificación del cliente por teléfono es una simplificación (en uso real, confirmar con un dato que solo tenga el comprador, como el mail de la compra). n8n corre en una computadora personal: si se suspende, las respuestas se demoran. El canal es simulado; WhatsApp real requiere la Cloud API de Meta con una cuenta verificada. Los pedidos viven en una planilla de prueba, no en Tiendanube.
 
-La memoria de la conversación es la memoria simple de n8n (últimos 10 mensajes por teléfono): vive en el proceso y se pierde si n8n se reinicia. Google Sheets sirve para la prueba, pero tiene una cuota de 60 lecturas por minuto que ya apareció en las pruebas.
+La memoria de la conversación es la memoria simple de n8n (últimos 4 intercambios por teléfono): vive en el proceso y se pierde si n8n se reinicia. Google Sheets sirve para la prueba, pero tiene una cuota de 60 lecturas por minuto que ya apareció en las pruebas. **Demoras de Gemini**: casi todas las respuestas tardan 3 a 5 s, pero hubo llamadas de 90 a 137 s sin error, y el nodo de Gemini de n8n no permite un tiempo máximo. Se probó usar Gemini por su API compatible con OpenAI (que sí lo permite): el tope funcionó, pero Gemini 3 rechaza por esa vía los pedidos con herramientas, así que se descartó (detalle en H8 §2).
 
 **Próximos pasos para pasar a WhatsApp real**, en este orden:
 1. **Revisión de una persona en lo sensible, siempre**: reclamos, dinero (reintegros, cobros, descuentos) y datos personales siguen pasando a una persona. Solo se habilitarían más respuestas automáticas después de revisar el Registro de un mes y ver que la tasa de derivación indebida sigue baja (hoy, 1 de 35 en la prueba de carga).
 2. **Memoria persistente**: pasar la memoria a **Postgres** (nodo Postgres Chat Memory) o **Redis**, para que la conversación sobreviva a reinicios y a varias instancias de n8n.
 3. **Datos fuera de Sheets**: leer los pedidos de la API de Tiendanube y guardar el Registro en Postgres; Sheets queda solo como vista para el dueño.
-4. **n8n en un servidor 24 h con modo de cola** (Redis) y el nivel pago de Gemini, para los picos (sección 6).
+4. **n8n en un servidor 24 h con modo de cola** (Redis) y el nivel pago de Gemini, para los picos (sección 6), con un **tiempo máximo de 15 s** por llamada al modelo (proxy propio o respaldo de otro proveedor) para que ninguna respuesta tarde minutos.
 5. WhatsApp Cloud API de Meta y un panel con la tasa de derivación semanal.
