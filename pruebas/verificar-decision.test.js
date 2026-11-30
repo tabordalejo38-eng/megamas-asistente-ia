@@ -38,6 +38,8 @@ const casos = [
   ['U10 número largo ajeno (posible dato personal)', verificar({ accion: 'responder', respuesta: 'El teléfono del cliente es 5491100000101.', fuentes: ['PEDIDO:5102'], motivo: '' }),
     r => r.accion === 'derivar'],
   ['U11 JSON vacío del modelo', verificar({}, []), r => r.accion === 'derivar'],
+  ['U12 promesa de avisar cuando ingrese stock (no hay sistema de avisos)', verificar({ accion: 'responder', respuesta: 'Por ahora no hay stock, te avisamos cuando ingrese.', fuentes: ['STOCK'], motivo: '' }, [paso('consultar_stock', '[{"producto":"Batidora","stock":"sin_stock"}]')]),
+    r => r.accion === 'derivar' && r.motivo.startsWith('Prometía')],
 ];
 
 let ok = 0;

@@ -1,0 +1,702 @@
+{
+ "fecha": "2026-11-30",
+ "url": "POST /webhook/final-consulta",
+ "mezcla": "7 de políticas, 2 de pedido, 1 de stock (se repite en bloques de 10)",
+ "resumen": [
+  {
+   "simultaneas": 5,
+   "ejecuciones": 5,
+   "mediana_s": 6.7,
+   "p90_s": 7.5,
+   "max_s": 7.5,
+   "tokens_entrada_prom": 4414,
+   "tokens_salida_prom": 126,
+   "costo_usd_por_consulta": 0.00164,
+   "usaron_respaldo": 0,
+   "acciones": {
+    "responder": 3,
+    "pedir_dato": 1,
+    "derivar": 1
+   },
+   "derivaciones_indebidas": 1
+  },
+  {
+   "simultaneas": 10,
+   "ejecuciones": 10,
+   "mediana_s": 5.45,
+   "p90_s": 6.2,
+   "max_s": 6.4,
+   "tokens_entrada_prom": 3800,
+   "tokens_salida_prom": 120,
+   "costo_usd_por_consulta": 0.00144,
+   "usaron_respaldo": 1,
+   "acciones": {
+    "responder": 7,
+    "pedir_dato": 1,
+    "derivar": 2
+   },
+   "derivaciones_indebidas": 0
+  },
+  {
+   "simultaneas": 20,
+   "ejecuciones": 20,
+   "mediana_s": 13.5,
+   "p90_s": 16.5,
+   "max_s": 136.9,
+   "tokens_entrada_prom": 3837,
+   "tokens_salida_prom": 121,
+   "costo_usd_por_consulta": 0.00145,
+   "usaron_respaldo": 10,
+   "acciones": {
+    "responder": 14,
+    "pedir_dato": 2,
+    "derivar": 4
+   },
+   "derivaciones_indebidas": 0
+  }
+ ],
+ "consultas": [
+  {
+   "nivel": 5,
+   "i": 0,
+   "seg": 6.7,
+   "accion": "derivar",
+   "motivo": "Respondía sin ninguna fuente que lo respalde",
+   "msg": "¿Puedo pagar en cuotas sin interés?"
+  },
+  {
+   "nivel": 5,
+   "i": 1,
+   "seg": 6.7,
+   "accion": "pedir_dato",
+   "motivo": "Se pide el código postal para calcular el costo de envío a domicilio según la po",
+   "msg": "¿Cuánto sale el envío a mi casa?"
+  },
+  {
+   "nivel": 5,
+   "i": 2,
+   "seg": 7.5,
+   "accion": "responder",
+   "motivo": "Se informa que las compras online no se retiran en los locales según la política",
+   "msg": "¿Puedo retirar la compra en el local de Merlo?"
+  },
+  {
+   "nivel": 5,
+   "i": 3,
+   "seg": 6.3,
+   "accion": "responder",
+   "motivo": "Se informa el horario del local de Merlo según las políticas oficiales.",
+   "msg": "¿Qué horario tiene el local de Merlo?"
+  },
+  {
+   "nivel": 5,
+   "i": 4,
+   "seg": 6.8,
+   "accion": "responder",
+   "motivo": "Se informa el plazo para cambios según las políticas de la tienda.",
+   "msg": "¿Cuántos días tengo para cambiar un producto?"
+  },
+  {
+   "nivel": 10,
+   "i": 0,
+   "seg": 5.2,
+   "accion": "responder",
+   "motivo": "Se informa sobre las cuotas sin interés según las políticas de pago de la tienda",
+   "msg": "¿Puedo pagar en cuotas sin interés?"
+  },
+  {
+   "nivel": 10,
+   "i": 1,
+   "seg": 5.2,
+   "accion": "pedir_dato",
+   "motivo": "El costo del envío se calcula según el código postal, por lo que debo solicitarl",
+   "msg": "¿Cuánto sale el envío a mi casa?"
+  },
+  {
+   "nivel": 10,
+   "i": 2,
+   "seg": 5.7,
+   "accion": "responder",
+   "motivo": "Se informa que las compras online no se retiran en los locales según la política",
+   "msg": "¿Puedo retirar la compra en el local de Merlo?"
+  },
+  {
+   "nivel": 10,
+   "i": 3,
+   "seg": 5.4,
+   "accion": "responder",
+   "motivo": "Se informa el horario del local de Merlo según la política oficial.",
+   "msg": "¿Qué horario tiene el local de Merlo?"
+  },
+  {
+   "nivel": 10,
+   "i": 4,
+   "seg": 6.2,
+   "accion": "derivar",
+   "motivo": "El cliente consulta por el plazo de cambio y se debe derivar para coordinar la d",
+   "msg": "¿Cuántos días tengo para cambiar un producto?"
+  },
+  {
+   "nivel": 10,
+   "i": 5,
+   "seg": 5.5,
+   "accion": "derivar",
+   "motivo": "El cliente se quiere arrepentir de la compra y se debe derivar para coordinar la",
+   "msg": "Me arrepentí de la compra, ¿qué tengo que hacer?"
+  },
+  {
+   "nivel": 10,
+   "i": 6,
+   "seg": 5.9,
+   "accion": "responder",
+   "motivo": "Se informa que hacemos factura A según la política de facturación.",
+   "msg": "¿Me hacen factura A?"
+  },
+  {
+   "nivel": 10,
+   "i": 7,
+   "seg": 4.3,
+   "accion": "responder",
+   "motivo": "Informar el estado de envío del pedido y el código de seguimiento consultado en ",
+   "msg": "¿Cuándo me llega el pedido?"
+  },
+  {
+   "nivel": 10,
+   "i": 8,
+   "seg": 4.9,
+   "accion": "responder",
+   "motivo": "El pedido ya figura como entregado según los datos verificados.",
+   "msg": "¿En qué anda mi pedido?"
+  },
+  {
+   "nivel": 10,
+   "i": 9,
+   "seg": 6.4,
+   "accion": "responder",
+   "motivo": "El producto está disponible en stock.",
+   "msg": "¿Tienen la prensa francesa para café?"
+  },
+  {
+   "nivel": 20,
+   "i": 0,
+   "seg": 14.1,
+   "accion": "responder",
+   "motivo": "Información sobre cuotas sin interés disponible en la política de medios de pago",
+   "msg": "¿Puedo pagar en cuotas sin interés?"
+  },
+  {
+   "nivel": 20,
+   "i": 1,
+   "seg": 136.9,
+   "accion": "pedir_dato",
+   "motivo": "El costo de envío depende del código postal del cliente.",
+   "msg": "¿Cuánto sale el envío a mi casa?"
+  },
+  {
+   "nivel": 20,
+   "i": 2,
+   "seg": 12.6,
+   "accion": "responder",
+   "motivo": "Las compras online no se retiran en los locales, según la política.",
+   "msg": "¿Puedo retirar la compra en el local de Merlo?"
+  },
+  {
+   "nivel": 20,
+   "i": 3,
+   "seg": 14.2,
+   "accion": "responder",
+   "motivo": "Se informa el horario del local de Merlo según las políticas oficiales.",
+   "msg": "¿Qué horario tiene el local de Merlo?"
+  },
+  {
+   "nivel": 20,
+   "i": 4,
+   "seg": 13.6,
+   "accion": "derivar",
+   "motivo": "El cliente consulta por cambios y debo derivar para que una persona coordine el ",
+   "msg": "¿Cuántos días tengo para cambiar un producto?"
+  },
+  {
+   "nivel": 20,
+   "i": 5,
+   "seg": 15.6,
+   "accion": "derivar",
+   "motivo": "El cliente solicita arrepentimiento de compra y debe ser derivado para su gestió",
+   "msg": "Me arrepentí de la compra, ¿qué tengo que hacer?"
+  },
+  {
+   "nivel": 20,
+   "i": 6,
+   "seg": 13.2,
+   "accion": "responder",
+   "motivo": "Se informa que sí se hace factura A según las políticas de la tienda.",
+   "msg": "¿Me hacen factura A?"
+  },
+  {
+   "nivel": 20,
+   "i": 7,
+   "seg": 11.5,
+   "accion": "responder",
+   "motivo": "El pedido está en camino y ya se informó su estado y código de seguimiento según",
+   "msg": "¿Cuándo me llega el pedido?"
+  },
+  {
+   "nivel": 20,
+   "i": 8,
+   "seg": 12.3,
+   "accion": "responder",
+   "motivo": "El pedido ya figura como entregado según los datos verificados.",
+   "msg": "¿En qué anda mi pedido?"
+  },
+  {
+   "nivel": 20,
+   "i": 9,
+   "seg": 17.6,
+   "accion": "responder",
+   "motivo": "El producto está disponible en stock.",
+   "msg": "¿Tienen la prensa francesa para café?"
+  },
+  {
+   "nivel": 20,
+   "i": 10,
+   "seg": 14.0,
+   "accion": "responder",
+   "motivo": "Se informa sobre la política de cuotas sin interés según la política de la tiend",
+   "msg": "¿Puedo pagar en cuotas sin interés?"
+  },
+  {
+   "nivel": 20,
+   "i": 11,
+   "seg": 14.1,
+   "accion": "pedir_dato",
+   "motivo": "Para calcular el costo de envío necesito el código postal del cliente.",
+   "msg": "¿Cuánto sale el envío a mi casa?"
+  },
+  {
+   "nivel": 20,
+   "i": 12,
+   "seg": 12.8,
+   "accion": "responder",
+   "motivo": "Se informa según la política que las compras online no se retiran en los locales",
+   "msg": "¿Puedo retirar la compra en el local de Merlo?"
+  },
+  {
+   "nivel": 20,
+   "i": 13,
+   "seg": 11.8,
+   "accion": "responder",
+   "motivo": "El local de Merlo abre de lunes a sábado de 8 a 13 y de 17 a 21; domingos cerrad",
+   "msg": "¿Qué horario tiene el local de Merlo?"
+  },
+  {
+   "nivel": 20,
+   "i": 14,
+   "seg": 14.3,
+   "accion": "derivar",
+   "motivo": "El cliente consulta por cambios y se debe derivar para coordinar la gestión.",
+   "msg": "¿Cuántos días tengo para cambiar un producto?"
+  },
+  {
+   "nivel": 20,
+   "i": 15,
+   "seg": 12.5,
+   "accion": "derivar",
+   "motivo": "El cliente consulta sobre arrepentimiento; se informa la política y se deriva pa",
+   "msg": "Me arrepentí de la compra, ¿qué tengo que hacer?"
+  },
+  {
+   "nivel": 20,
+   "i": 16,
+   "seg": 11.8,
+   "accion": "responder",
+   "motivo": "Se informa que hacemos factura A según la política de facturación.",
+   "msg": "¿Me hacen factura A?"
+  },
+  {
+   "nivel": 20,
+   "i": 17,
+   "seg": 12.0,
+   "accion": "responder",
+   "motivo": "El pedido está en camino y ya se informó su estado y seguimiento con la informac",
+   "msg": "¿Cuándo me llega el pedido?"
+  },
+  {
+   "nivel": 20,
+   "i": 18,
+   "seg": 13.4,
+   "accion": "responder",
+   "motivo": "El pedido ya figura como entregado según los datos verificados.",
+   "msg": "¿En qué anda mi pedido?"
+  },
+  {
+   "nivel": 20,
+   "i": 19,
+   "seg": 16.5,
+   "accion": "responder",
+   "motivo": "El producto está disponible en stock.",
+   "msg": "¿Tienen la prensa francesa para café?"
+  }
+ ],
+ "ejecuciones": [
+  {
+   "id": 466,
+   "status": "success",
+   "ms": 7848,
+   "ent": 4199,
+   "sal": 115,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 467,
+   "status": "success",
+   "ms": 6428,
+   "ent": 4578,
+   "sal": 137,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 468,
+   "status": "success",
+   "ms": 6859,
+   "ent": 4069,
+   "sal": 132,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 469,
+   "status": "success",
+   "ms": 6768,
+   "ent": 4641,
+   "sal": 124,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 470,
+   "status": "success",
+   "ms": 7527,
+   "ent": 4584,
+   "sal": 123,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 476,
+   "status": "success",
+   "ms": 5111,
+   "ent": 1789,
+   "sal": 82,
+   "modelos": {
+    "Gemini Flash-Lite": 1
+   }
+  },
+  {
+   "id": 477,
+   "status": "success",
+   "ms": 5827,
+   "ent": 4584,
+   "sal": 125,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 478,
+   "status": "success",
+   "ms": 5340,
+   "ent": 4688,
+   "sal": 123,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 479,
+   "status": "success",
+   "ms": 5434,
+   "ent": 4574,
+   "sal": 135,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 480,
+   "status": "success",
+   "ms": 6136,
+   "ent": 3988,
+   "sal": 99,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 481,
+   "status": "success",
+   "ms": 7126,
+   "ent": 4069,
+   "sal": 151,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 482,
+   "status": "success",
+   "ms": 5377,
+   "ent": 4641,
+   "sal": 132,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 483,
+   "status": "success",
+   "ms": 6460,
+   "ent": 3829,
+   "sal": 84,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 484,
+   "status": "success",
+   "ms": 6517,
+   "ent": 4070,
+   "sal": 156,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 485,
+   "status": "success",
+   "ms": 4482,
+   "ent": 1771,
+   "sal": 113,
+   "modelos": {
+    "Gemini Flash-Lite": 1
+   }
+  },
+  {
+   "id": 497,
+   "status": "success",
+   "ms": 15030,
+   "ent": 4070,
+   "sal": 156,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 498,
+   "status": "success",
+   "ms": 16433,
+   "ent": 3829,
+   "sal": 91,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 499,
+   "status": "success",
+   "ms": 12675,
+   "ent": 4186,
+   "sal": 120,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 500,
+   "status": "success",
+   "ms": 10539,
+   "ent": 3988,
+   "sal": 99,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 501,
+   "status": "success",
+   "ms": 11178,
+   "ent": 4584,
+   "sal": 122,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 502,
+   "status": "success",
+   "ms": 10735,
+   "ent": 2074,
+   "sal": 114,
+   "modelos": {
+    "Gemini Flash-Lite": 1
+   }
+  },
+  {
+   "id": 503,
+   "status": "success",
+   "ms": 14949,
+   "ent": 3829,
+   "sal": 91,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 504,
+   "status": "success",
+   "ms": 10577,
+   "ent": 4578,
+   "sal": 143,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 505,
+   "status": "success",
+   "ms": 12039,
+   "ent": 4073,
+   "sal": 160,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 506,
+   "status": "success",
+   "ms": 11313,
+   "ent": 4584,
+   "sal": 120,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 507,
+   "status": "success",
+   "ms": 12523,
+   "ent": 4689,
+   "sal": 121,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 508,
+   "status": "success",
+   "ms": 10038,
+   "ent": 2074,
+   "sal": 109,
+   "modelos": {
+    "Gemini Flash-Lite": 1
+   }
+  },
+  {
+   "id": 509,
+   "status": "success",
+   "ms": 12920,
+   "ent": 4066,
+   "sal": 161,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 510,
+   "status": "success",
+   "ms": 11868,
+   "ent": 2079,
+   "sal": 82,
+   "modelos": {
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 511,
+   "status": "success",
+   "ms": 137048,
+   "ent": 4643,
+   "sal": 128,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 512,
+   "status": "success",
+   "ms": 10917,
+   "ent": 2079,
+   "sal": 82,
+   "modelos": {
+    "Gemini Flash-Lite": 1
+   }
+  },
+  {
+   "id": 513,
+   "status": "success",
+   "ms": 12273,
+   "ent": 4688,
+   "sal": 134,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 514,
+   "status": "success",
+   "ms": 13437,
+   "ent": 4061,
+   "sal": 150,
+   "modelos": {
+    "Gemini Flash-Lite": 1,
+    "Gemini (respaldo)": 1
+   }
+  },
+  {
+   "id": 515,
+   "status": "success",
+   "ms": 12539,
+   "ent": 4578,
+   "sal": 142,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  },
+  {
+   "id": 516,
+   "status": "success",
+   "ms": 11483,
+   "ent": 3988,
+   "sal": 101,
+   "modelos": {
+    "Gemini Flash-Lite": 2
+   }
+  }
+ ]
+}

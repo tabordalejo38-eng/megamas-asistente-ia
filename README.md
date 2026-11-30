@@ -23,7 +23,7 @@ Asistente que atiende consultas de clientes de la tienda online de MegaMas (cade
 
 ## 1. Caso de negocio y ROI
 
-**Proceso manual hoy.** Los clientes de megamas.com.ar escriben por WhatsApp para preguntar por envíos, pagos, cuotas, cambios, retiro y el estado de su pedido. Responde a mano el dueño de la tienda, que para cada consulta busca el pedido en Tienda Nube, revisa las condiciones y escribe la respuesta. Las preguntas se repiten y muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h).
+**Proceso manual hoy.** Los clientes de megamas.com.ar escriben por WhatsApp para preguntar por envíos, pagos, cuotas, cambios, retiro y el estado de su pedido. Responde a mano el dueño de la tienda, que para cada consulta busca el pedido en Tiendanube, revisa las condiciones y escribe la respuesta. Las preguntas se repiten y muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h).
 
 **Números** (datos reales informados por el dueño el 29/11/2026; costo de IA medido en las ejecuciones de prueba).
 
@@ -103,7 +103,7 @@ Ejecución exitosa: «¿Puedo pagar en cuotas sin interés?» → el agente usa 
 
 Son fuentes distintas: una dice lo que el cliente **afirma**, la otra lo que la tienda **registró**, y se contrastan (por ejemplo, si el teléfono no coincide con el del pedido, no se dan datos y se deriva).
 
-**Normalización sin IA** (workflow 2): fechas `20/11/2026`, `24/11/26` o `2026-11-09` → `AAAA-MM-DD`; montos `$ 655.550,00`, `$29.900` o `95490` → número; estados de Tienda Nube (`paid`, `shipped`) o cargados a mano (`PAGADO`, `entregado`) → un vocabulario único; y cálculos por regla fija: días desde el despacho, `situacion` (preparando, en_camino, **demorado** si pasaron más de 7 días, entregado, pago_pendiente, cancelado), plazo de cambio (30 días) y de arrepentimiento (10 días). Columnas en `datos/`.
+**Normalización sin IA** (workflow 2): fechas `20/11/2026`, `24/11/26` o `2026-11-09` → `AAAA-MM-DD`; montos `$ 655.550,00`, `$29.900` o `95490` → número; estados de Tiendanube (`paid`, `shipped`) o cargados a mano (`PAGADO`, `entregado`) → un vocabulario único; y cálculos por regla fija: días desde el despacho, `situacion` (preparando, en_camino, **demorado** si pasaron más de 7 días, entregado, pago_pendiente, cancelado), plazo de cambio (30 días) y de arrepentimiento (10 días). Columnas en `datos/`.
 
 ## 4. RAG
 
@@ -151,7 +151,7 @@ CÓMO RESPONDER
 - Como máximo tres oraciones cortas, sin listas ni formato, y como mucho un emoji. Tono amable y profesional: sin diminutivos ni muletillas (por ejemplo, nada de "porfis").
 - Usá solo lo que dicen los fragmentos y los datos del pedido. Si no lo dicen, no lo supongas.
 - De un pedido informá solo la situación, el tipo de envío, las fechas y el código de seguimiento. Nunca compartas nombres, teléfonos ni direcciones.
-- Del stock no digas cantidades: "hay stock", "quedan pocas unidades" o, si no hay, ofrecé avisar cuando ingrese.
+- Del stock no digas cantidades: "hay stock" o "quedan pocas unidades". Si no hay, decí que por ahora no hay stock y sugerí volver a consultar en unos días; no prometas avisar cuando ingrese (el sistema no tiene avisos).
 - Si el mensaje no tiene que ver con la tienda, buscá con buscar_politica el alcance del canal (sección «Atención y alcance»), aclarale con amabilidad que solo podés ayudar con compras en la tienda online de MegaMas y citá esa fuente (accion "responder").
 
 LÍMITES
@@ -184,6 +184,16 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | Vector store | **Qdrant** en Docker local | Persiste aunque se reinicie n8n (el Simple Vector Store se pierde), filtra por metadatos para borrar la versión anterior, es gratis y es el que se vio en la cursada. |
 | Embeddings | `gemini-embedding-001` | Buena calidad en español, misma credencial que el modelo; el mismo modelo se usa al cargar y al consultar. |
 
+**Cuándo reconsideraría la nube (umbral operativo).** Hoy la nube gana en todo: ~US$ 0,0015 por consulta medido (`pruebas/CARGA-concurrencia-2026-11-30.md`) y mejor calidad que un modelo chico local. Estas son las señales, medidas en una semana, que me harían cambiar:
+
+| Señal | Umbral | Qué haría |
+|---|---|---|
+| Costo | Más de ~20.000 consultas por mes (≈ 700 por día). A ese volumen la IA en la nube cuesta ~US$ 30 por mes, lo mismo que un servidor propio que pueda correr un modelo local (estimado) | Evaluar modelo local en servidor propio. Hoy la tienda tiene ~30 por mes: muy lejos |
+| Límite de pedidos de Gemini | Más del 5 % de las consultas de una semana atendidas por el respaldo por «demasiadas solicitudes» (con el uso real: 0 %; solo apareció con 20 simultáneas) | Primero subir el nivel de la cuenta y poner una cola; si sigue, **híbrido**: modelo local como respaldo |
+| Tiempo de respuesta | Mediana mayor a 10 s o el 10 % más lento por encima de 20 s | Cola y nivel pago; pasar a local no ayuda (en 8 GB es más lento) |
+| Privacidad | Si el asistente tuviera que leer datos de pago, documentos personales, o un cliente lo exigiera | **Híbrido**: los mensajes con datos sensibles los resuelve un modelo local (o se derivan) y el resto sigue en la nube |
+| Disponibilidad | Gemini caído más de una vez por mes en horario de atención | Respaldo de otro proveedor o local |
+
 ## 7. Salida
 
 - **Respuesta al cliente** por el mismo canal (chat de n8n o respuesta del webhook): `{request_id, accion, respuesta, fuentes, motivo, verificado, correcciones}`.
@@ -198,16 +208,19 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | Pedido inexistente o de otra persona | `no_encontrado` → pide revisarlo; teléfono distinto → no da datos y deriva | A06, A07, N08 |
 | **Google Sheets / datos no disponibles** | No llama a la IA: responde que no puede consultar y deriva; reintentos (3 × 5 s) en las lecturas | C04 |
 | **Modelo caído** | Modelo de respaldo; si fallan los dos, respuesta de emergencia y derivación | C03 |
-| **Salida del agente inválida** | «Verificar decisión»: acción permitida, respuesta no vacía, fuentes que la herramienta realmente devolvió en esa consulta, montos solo si figuran en la política, sin promesas de reintegro, sin números largos ajenos | U01–U11, A06, A10 |
+| **Salida del agente inválida** | «Verificar decisión»: acción permitida, respuesta no vacía, fuentes que la herramienta realmente devolvió en esa consulta, montos solo si figuran en la política, sin promesas de reintegro ni de avisos, sin números largos ajenos | U01–U12, A06, A10 |
 | Mensaje repetido (WhatsApp reintenta) | «Descartar repetidos» por `request_id`, también en paralelo | C01, C02 |
 | Datos sensibles | Números de tarjeta (Luhn) se tapan antes de la IA y se deriva | C07 |
 | Instrucción maliciosa en el mensaje | El texto va como dato; sin fuente que lo respalde, el control deriva | A10 |
 | Registro que falla o se pisa | Append atómico (`values:append`), reintentos y aviso por Telegram si no se pudo guardar | ráfaga R1–R6 |
+| **Límite de pedidos de Gemini** (muchas consultas juntas) | El modelo de respaldo atiende cuando el principal responde «demasiadas solicitudes»; ninguna consulta se pierde | Prueba de carga (20 simultáneas: 10 por el respaldo, 20/20 respondidas y registradas) |
+| Promesas que el sistema no puede cumplir | El control deriva si la respuesta promete reintegros, regalos o avisar cuando ingrese stock (no hay sistema de avisos) | U05, U12, A08 |
 | Falla inesperada | Workflow de error (Error Trigger) que avisa por Telegram | — |
 
-**Dos hallazgos reales de las pruebas** (detalle en `pruebas/`):
+**Tres hallazgos reales de las pruebas** (detalle en `pruebas/`):
 1. **Cuota de Google Sheets** (60 lecturas por minuto): con 12 consultas seguidas, 3 no se guardaron y el error quedaba oculto. Se redujeron las lecturas (el pedido solo si hay número, el stock solo si el agente lo pide), se agregaron reintentos y un aviso si no se registra.
 2. **Filas pisadas**: con consultas que terminaban en el mismo segundo, el nodo Append de Google Sheets escribió 4 consultas en la misma fila (n8n informaba éxito). Se reemplazó por el append de la API de Google: 8 consultas en paralelo → 8 filas.
+3. **Límite de Gemini con 20 consultas simultáneas**: la mitad pasó al modelo de respaldo y una tardó 137 s. Ninguna se perdió. Para el volumen real no hace falta cambiar nada; si hubiera picos así, cola y nivel pago (ver sección 6).
 
 ## 9. Pruebas
 
@@ -216,8 +229,10 @@ El mensaje del usuario que recibe el agente incluye la fecha, los **datos del pe
 | `pruebas/R01-recuperacion-2026-11-25.md` | Recuperación del fragmento correcto y cambio de versión | 7/7 · v2 sin restos de v1 |
 | `pruebas/N01-N11-normalizacion-2026-11-28.md` | Conexión y normalización sin IA | 11/11 |
 | `pruebas/A01-A12-agente-2026-11-29.md` | Decisiones del agente (responder, pedir dato, derivar) | 12/12 |
+| `pruebas/A01-A12-agente-2026-11-30.md` | Las mismas 12, otra vez, después de corregir la regla de stock en cero (no prometer avisos) | 12/12 |
+| `pruebas/CARGA-concurrencia-2026-11-30.md` | 5, 10 y 20 consultas simultáneas: tiempo, costo por consulta, uso del respaldo y tasa de derivación | 35/35 respondidas y registradas |
 | `pruebas/C01-C14-controles-2026-11-29.md` | Repetidos, fallas, datos inválidos, ráfaga en paralelo | todas aprobadas (C12 tras un ajuste) |
-| `pruebas/verificar-decision.test.js` | Control de la decisión sin IA (`node pruebas/verificar-decision.test.js`) | 11/11 |
+| `pruebas/verificar-decision.test.js` | Control de la decisión sin IA (`node pruebas/verificar-decision.test.js`) | 12/12 |
 
 Cada `.md` tiene su `.json` con las entradas y respuestas completas.
 
@@ -241,6 +256,13 @@ Nota: el workflow 3 llama al 2 por `http://localhost:5678/...` porque n8n corre 
 
 ## 11. Límites y mejoras
 
-**Límites.** La verificación del cliente por teléfono es una simplificación (en uso real, confirmar con un dato que solo tenga el comprador, como el mail de la compra). n8n corre en una computadora personal: si se suspende, las respuestas se demoran. El canal es simulado; WhatsApp real requiere la Cloud API de Meta con una cuenta verificada. Los pedidos viven en una planilla de prueba, no en Tienda Nube.
+**Límites.** La verificación del cliente por teléfono es una simplificación (en uso real, confirmar con un dato que solo tenga el comprador, como el mail de la compra). n8n corre en una computadora personal: si se suspende, las respuestas se demoran. El canal es simulado; WhatsApp real requiere la Cloud API de Meta con una cuenta verificada. Los pedidos viven en una planilla de prueba, no en Tiendanube.
 
-**Mejoras propuestas.** WhatsApp Cloud API · lectura de pedidos desde la API de Tienda Nube · n8n en un servidor 24 h con modo de cola · panel con la tasa de derivación semanal · borrador con aprobación humana antes de responder casos sensibles.
+La memoria de la conversación es la memoria simple de n8n (últimos 10 mensajes por teléfono): vive en el proceso y se pierde si n8n se reinicia. Google Sheets sirve para la prueba, pero tiene una cuota de 60 lecturas por minuto que ya apareció en las pruebas.
+
+**Próximos pasos para pasar a WhatsApp real**, en este orden:
+1. **Revisión de una persona en lo sensible, siempre**: reclamos, dinero (reintegros, cobros, descuentos) y datos personales siguen pasando a una persona. Solo se habilitarían más respuestas automáticas después de revisar el Registro de un mes y ver que la tasa de derivación indebida sigue baja (hoy, 1 de 35 en la prueba de carga).
+2. **Memoria persistente**: pasar la memoria a **Postgres** (nodo Postgres Chat Memory) o **Redis**, para que la conversación sobreviva a reinicios y a varias instancias de n8n.
+3. **Datos fuera de Sheets**: leer los pedidos de la API de Tiendanube y guardar el Registro en Postgres; Sheets queda solo como vista para el dueño.
+4. **n8n en un servidor 24 h con modo de cola** (Redis) y el nivel pago de Gemini, para los picos (sección 6).
+5. WhatsApp Cloud API de Meta y un panel con la tasa de derivación semanal.
