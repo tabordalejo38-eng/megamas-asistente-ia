@@ -195,7 +195,7 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Pedido que no existe | Pide revisar el número | A06, N08 |
 | Pedido de otra persona (el teléfono no coincide) | No da datos y deriva; lo exige el código, no solo el prompt | A07, U13–U15 |
 | Datos de la planilla que no se pueden validar | Fechas imposibles o futuras y stock no numérico quedan marcados y se deriva, cite el modelo la fuente que cite | D01–D09, U16, U17, U19–U21 |
-| Google Sheets no disponible | No llama a la IA: avisa que no puede consultar y deriva; reintenta 3 veces | C04 (simulado) y 01/12 (real, hallazgo 7) |
+| Google Sheets no disponible | No llama a la IA: avisa que no puede consultar y deriva; hasta 3 intentos en total (2 reintentos) | C04 (simulado) y 01/12 (real, hallazgo 7) |
 | Encabezado cambiado en la planilla | Corta con error: deriva y avisa por Telegram, en vez de decir «no encuentro tu pedido» | H8 §3 |
 | Modelo caído | Pasa al modelo de respaldo; si fallan los dos, respuesta de emergencia y derivación | C03 |
 | Salida del agente inválida | «Verificar decisión»: acción permitida, respuesta no vacía, fuentes que la herramienta devolvió en esa consulta, montos solo si están en la política, nada de promesas de reintegro ni de avisos, ningún número largo ajeno, sin citas escritas en el texto | U01–U12, U18 |

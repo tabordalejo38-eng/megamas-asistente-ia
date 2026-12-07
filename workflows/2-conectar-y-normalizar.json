@@ -20,7 +20,7 @@
   },
   {
    "parameters": {
-    "content": "## Fuente: Google Sheets\nLee el pedido (si hay número) y el stock (solo si se pide). Si la planilla no responde, reintenta 3 veces y sale por «fuente no disponible».",
+    "content": "## Fuente: Google Sheets\nLee el pedido (si hay número) y el stock (solo si se pide). Si la planilla no responde, lo intenta hasta 3 veces en total (2 reintentos) y después sale por «fuente no disponible».",
     "width": 880,
     "height": 780,
     "color": 4
