@@ -4,24 +4,26 @@ Proyecto final · AI Automation (Coderhouse, comisión 97435) · Alejo Taborda �
 
 Trabajo en MegaMas, una cadena de bazares de Argentina. Las consultas de la tienda online (megamas.com.ar) llegan por WhatsApp y las contesto yo, a mano. Casi siempre son las mismas: si el envío es gratis, cuántas cuotas hay, si se puede retirar en un local, dónde está un pedido. Este proyecto es un asistente que las contesta solo cuando puede y me las pasa cuando no.
 
-En pocas palabras: el mensaje entra por un webhook (simula WhatsApp), el asistente lee el pedido y el stock en Google Sheets, busca la regla que corresponde en las políticas de la tienda (RAG con Qdrant) y un **AI Agent** decide entre tres cosas: **responder**, **pedir un dato** o **derivar a una persona**. Antes de mandar nada, un control por código revisa esa decisión. Cada consulta queda anotada en una hoja y, si hay que derivar, me llega un aviso por Telegram.
+Funciona así: el cliente escribe (por ahora simulo WhatsApp), el asistente busca su pedido en una planilla, busca en las políticas de la tienda la regla que corresponde y decide entre tres cosas: **responder**, **pedirle un dato** o **pasarme la consulta a mí**. Antes de contestar, un control revisa que no diga nada que no corresponda. Cada consulta queda anotada en una planilla y, cuando me la pasa, me llega un aviso por Telegram.
 
-Lo que **no** hace, a propósito: no cobra, no devuelve plata, no cancela ni modifica pedidos y no ofrece descuentos. Informa y, si hace falta, deriva.
+Para los que conocen n8n: es un **AI Agent** con Gemini, RAG sobre Qdrant, Google Sheets como fuente de datos y un control por código antes de responder.
+
+Lo que **no** hace, a propósito: no cobra, no devuelve plata, no cancela ni modifica pedidos y no ofrece descuentos. Informa y, si hace falta, me pasa la consulta.
 
 Todos los pedidos, clientes y teléfonos del repositorio son **ficticios**. Las políticas son las reales de la tienda (publicadas en megamas.com.ar y revisadas por mí).
 
 ## 1. El problema y si conviene
 
-Hoy, para cada consulta busco el pedido en Tiendanube, reviso las condiciones y escribo la respuesta. Son unas **30 consultas por mes** (alrededor de una por día) y me llevan **unos 10 minutos** cada una: unas 5 horas por mes. Muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h) y esperan hasta el día siguiente.
+Hoy, para cada consulta busco el pedido en Tiendanube (la plataforma de la tienda), reviso las condiciones y escribo la respuesta. Son unas **30 consultas por mes** (alrededor de una por día) y me llevan **unos 10 minutos** cada una: unas 5 horas por mes. Muchas llegan fuera del horario de atención (lunes a viernes de 9 a 18 h) y esperan hasta el día siguiente.
 
-**Qué resuelve el asistente.** En las pruebas, de 12 consultas típicas contestó 7, pidió un dato en 2 y derivó 3 (`pruebas/A01-A12-agente-2026-12-01.md`). Pedir un dato no es resolver: la consulta sigue abierta hasta que el cliente contesta. Por eso, para la cuenta uso un supuesto conservador: **el asistente resuelve solo la mitad** de las consultas y cada una me ahorra los 10 minutos; las derivadas no ahorran nada.
+**Qué resuelve el asistente.** En las pruebas, de 12 consultas típicas contestó 7 solo, en 2 le pidió un dato al cliente y 3 me las pasó a mí. Pedir un dato todavía no es resolver, porque la consulta sigue abierta. Por eso hago la cuenta a la baja: supongo que **resuelve solo la mitad** y que cada una me ahorra los 10 minutos; las que me pasa no me ahorran nada.
 
 **Costos.**
-- IA: medí los tokens en las ejecuciones de prueba (entre 1.800 y 4.700 de entrada y unos 100 de salida por consulta). Con el precio de lista de Gemini 3.5 Flash-Lite (US$ 0,30 por millón de entrada y US$ 2,50 por millón de salida) da **unos US$ 0,002 por consulta**. Es una estimación a partir del precio, no una factura.
+- IA: medí cuánto texto procesa el modelo en cada consulta de prueba y lo multipliqué por el precio de lista de Gemini 3.5 Flash-Lite. Da **unos US$ 0,002 por consulta**, o sea, unos 2 dólares cada mil consultas. (Detalle: entre 1.800 y 4.700 tokens de entrada y unos 100 de salida; US$ 0,30 y US$ 2,50 por millón.)
 - Servidor 24 h para producción: estimo **US$ 8 por mes**.
 - Armado y pruebas: estimo **30 horas** mías.
 
-**Proyección a 6 meses** (con los supuestos de arriba):
+**Proyección a 6 meses.** Son cuentas con esos supuestos, no mediciones:
 
 | Escenario | Consultas por mes | Horas que me ahorra en 6 meses | IA + servidor en 6 meses |
 |---|---|---|---|
@@ -29,26 +31,26 @@ Hoy, para cada consulta busco el pedido en Tiendanube, reviso las condiciones y 
 | Temporada alta (proyección) | 150 | 75 h | ≈ US$ 50 |
 | Sumando los WhatsApp de los locales (proyección) | 600 | 300 h | ≈ US$ 55 |
 
-Ninguna fila es una medición: son cuentas con los supuestos de arriba.
+**Cuándo conviene.** Mirando solo horas: cada consulta me ahorra en promedio 5 minutos, así que para recuperar las 30 horas de armado en 6 meses necesito **unas 60 consultas por mes**, el doble de las que tengo hoy.
 
-**Cuándo conviene.** Si solo miro horas (sin contar plata): cada consulta me ahorra en promedio 5 minutos, así que para recuperar las 30 horas de armado en 6 meses hacen falta **unas 60 consultas por mes**. A eso lo llamo equilibrio de horas, porque no incluye el servidor ni el mantenimiento.
-
-Para el equilibrio en plata hace falta el valor de mi hora (V, en dólares), que no fijo acá. La cuenta por mes es: lo que ahorro, (consultas × V / 12), menos lo que cuesta la IA (consultas × 0,002), tiene que cubrir el servidor (8) más el armado repartido en 6 meses (30 h × V / 6 = 5V). Despejando:
+Si además cuento la plata, depende de cuánto vale mi hora (V, en dólares). Por mes, lo que ahorro (consultas × V / 12) menos lo que cuesta la IA (consultas × 0,002) tiene que cubrir el servidor (US$ 8) y el armado repartido en 6 meses (5V). Despejando:
 
 > consultas por mes = (5V + 8) / (V / 12 − 0,002)
 
-A modo de ejemplo: con V = 3 da ~93 consultas por mes; con V = 5, ~80; con V = 10, ~70. No incluye horas de mantenimiento: si las hubiera, se suman al numerador.
+Con V = 3 da unas 93 consultas por mes; con V = 5, unas 80, y con V = 10, unas 70. Si hubiera horas de mantenimiento, habría que sumarlas.
 
-**Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y no dejar consultas sin contestar. Conviene de verdad en temporada alta o si se suman las consultas de los locales. Con mucho volumen, el costo de la IA sigue siendo chico; lo que pesa es tener un servidor preparado (sección 11).
+**Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y que ninguna consulta quede sin contestar. Donde de verdad conviene es en temporada alta o si se suman los WhatsApp de los locales. Y aun con mucho volumen, la IA sigue siendo barata: lo caro es tener un servidor preparado (sección 11).
 
 ## 2. Cómo está armado
 
-Son cuatro workflows (carpeta `workflows/`):
+Son cuatro workflows de n8n (carpeta `workflows/`), cada uno con una tarea:
 
-- `0-aviso-fallas.json`: el workflow de errores. Si cualquiera de los otros se corta, me avisa por Telegram con el workflow, el nodo y el error.
-- `1-ingesta-politicas.json`: recibe el documento de políticas, lo corta por sección, genera los embeddings y lo guarda en Qdrant. Se corre cuando cambian las políticas.
-- `2-conectar-y-normalizar.json`: valida la consulta, lee el pedido y el stock en Google Sheets y deja los datos prolijos **sin IA**.
-- `3-asistente-agente.json`: el asistente con el AI Agent, el control de la decisión, el registro y los avisos.
+- `0-aviso-fallas.json`: si algo se rompe en cualquiera de los otros, me avisa por Telegram qué falló y dónde.
+- `1-ingesta-politicas.json`: carga las políticas de la tienda en la base donde el asistente las busca. Se usa solo cuando cambian.
+- `2-conectar-y-normalizar.json`: busca el pedido y el stock en la planilla y ordena los datos, **sin usar IA**.
+- `3-asistente-agente.json`: el asistente en sí: decide qué contestar, lo revisa, lo anota y me avisa si hace falta.
+
+El recorrido completo, paso a paso:
 
 ```
 Chat de n8n / Webhook (simula WhatsApp)
@@ -76,33 +78,35 @@ Una ejecución completa: «¿Puedo pagar en cuotas sin interés?». El agente us
 
 ![Ejecución con RAG, de cerca](capturas/3-ejecucion-agente-de-cerca.png)
 
-Las demás capturas: la misma ejecución entera (`3-ejecucion-responder-politica.png`), una consulta por el pedido 5102 con su código de seguimiento (`3-ejecucion-responder-pedido.png`), un pedido demorado que se deriva (`3-ejecucion-derivar-demorado.png`) y los canvas de los workflows 0, 1 y 2. Los canvas son del 07/12 y muestran la versión entregada, con las notas; las ejecuciones son del 29/11: muestran esa versión, no los cambios posteriores. En la del pedido demorado, el nodo de Telegram aparece recorrido, pero ese aviso en realidad no llegaba; lo descubrí el 01/12 (sección 8, hallazgo 6).
+En la carpeta también están la misma ejecución entera, una consulta por el pedido 5102 con su código de seguimiento, un pedido demorado que se deriva y los canvas de los workflows 0, 1 y 2. Los canvas son de la versión que entrego (07/12); las ejecuciones son del 29/11, así que muestran esa versión. Un detalle: en la del pedido demorado el nodo de Telegram aparece recorrido, pero ese aviso en realidad no llegaba. Me di cuenta el 01/12 (sección 8, punto 6).
 
 ## 3. Las dos fuentes de datos
 
-- **Lo que dice el cliente**: el mensaje que entra por el webhook o el chat de n8n (`request_id`, `telefono`, `cliente`, `mensaje` y, si lo tiene, `pedido_id`). Se valida antes de gastar nada: si falta algo, se pide el dato sin llamar a la IA.
-- **Lo que registró la tienda**: una planilla de Google Sheets de prueba, con la hoja **Pedidos** (clave `pedido_id`) y la hoja **Stock** (clave `sku`).
+- **Lo que dice el cliente**: su mensaje, su teléfono y, si lo tiene, el número de pedido. Antes de gastar nada se revisa que esté completo: si falta algo, se le pide sin llamar a la IA.
+- **Lo que registró la tienda**: una planilla de Google Sheets de prueba con dos hojas, **Pedidos** y **Stock**.
 
-Las cruzo a propósito: si el teléfono que escribe no es el de la compra, el asistente no da ningún dato del pedido y deriva.
+Las cruzo a propósito: si el teléfono que escribe no es el de la compra, el asistente no da ningún dato del pedido y me pasa la consulta.
 
-**Normalización sin IA** (workflow 2). Las fechas pueden venir como `20/11/2026`, `24/11/26` o `2026-11-09` y quedan todas `AAAA-MM-DD`; los montos (`$ 655.550,00`, `$29.900`, `95490`) pasan a número; los estados de Tiendanube (`paid`, `shipped`) o cargados a mano (`PAGADO`, `entregado`) pasan a un vocabulario único. Con eso se calculan, por regla fija, los días desde el despacho, la situación del pedido (preparando, en camino, **demorado** si pasaron más de 7 días, entregado, pago pendiente, cancelado) y si está dentro del plazo de cambio (30 días) o de arrepentimiento (10 días).
+**Ordenar los datos sin IA** (workflow 2). En la planilla, los datos vienen como los carga cada uno: fechas como `20/11/2026` o `24/11/26`, montos como `$ 655.550,00` o `95490`, estados como `paid`, `PAGADO` o `entregado`. Antes de que los vea la IA, los paso todos al mismo formato. Con eso calculo, con reglas fijas, cómo está el pedido (preparando, en camino, **demorado** si pasaron más de 7 días desde el despacho, entregado, etc.) y si todavía está en plazo de cambio (30 días) o de arrepentimiento (10 días). Prefiero que estas cuentas las haga el código y no la IA, porque así siempre dan igual.
 
-Los datos que no se pueden validar no se disfrazan de datos buenos: una fecha que no existe (31/02), una entrega en el futuro o anterior al despacho dejan el pedido en situación «revisar» y sin plazos calculados; un stock que no es un número entero (`-3`, `desconocido`) queda como `no_verificable`. En esos casos el asistente deriva. Las columnas de cada hoja están en `datos/`.
+Si un dato no tiene sentido (una fecha que no existe, como el 31/02, o un stock de `-3`), no lo tomo como bueno: el pedido queda marcado para revisar y el asistente me pasa la consulta. Las columnas de cada hoja están en `datos/`.
 
 ## 4. RAG
 
-- **Documento**: `documentos/POL-MEGAMAS-v3.md`, las políticas de la tienda con un encabezado (`id`, `version`, `fecha`) y 11 secciones numeradas, de §1 Atención y alcance a §11 Locales.
-- **Ingesta** (workflow 1): webhook con el archivo → un fragmento por sección («§»), porque cada sección es un tema completo y así la fuente citada queda exacta → se borra en Qdrant la versión anterior del mismo documento → embeddings con `gemini-embedding-001` (3072 dimensiones, coseno) → Qdrant, colección `politicas_megamas`, con `doc_id`, `version`, `seccion`, `titulo` y `fuente` como metadatos.
-- **Recuperación**: la herramienta `buscar_politica` del agente trae 3 fragmentos y cada uno empieza con su fuente, por ejemplo `[POL-MEGAMAS-v3:§2]`.
-- **Comprobado**: la búsqueda trae la sección correcta en 10 de 10 preguntas con la v3 (`pruebas/R04-recuperacion-2026-12-07.md`; el `.json` guarda, de cada fragmento traído, la fuente, la similitud y sus primeros 140 caracteres; antes: R03 con la v2 y R01, el 25/11). La v3 solo actualiza que el local de Merlo abrió el 28/11. El cambio de versión deja solo la nueva: al cargar la v2 encima de la v1 quedan 11 fragmentos, todos de la v2 (`pruebas/R1-correcciones-2026-12-01.md`).
+RAG quiere decir que la IA no contesta de memoria: primero busca en las políticas de la tienda la parte que corresponde a la pregunta y contesta con eso, diciendo de qué sección lo sacó. Así, si cambia una política, alcanza con cargar el documento nuevo.
 
-Uso RAG porque la respuesta depende de reglas escritas que cambian (montos mínimos, plazos, puntos de retiro) y que hay que poder citar. Los datos exactos, como el estado de un pedido o el stock, **no** van al RAG: se leen en la planilla.
+- **Documento**: `documentos/POL-MEGAMAS-v3.md`, las políticas de la tienda con un encabezado (`id`, `version`, `fecha`) y 11 secciones numeradas, de la 1 (Atención y alcance) a la 11 (Locales).
+- **Ingesta** (workflow 1): webhook con el archivo → un fragmento por sección (en el documento, cada una empieza con el signo «§»), porque cada sección es un tema completo y así la fuente citada queda exacta → se borra en Qdrant la versión anterior del mismo documento → embeddings con `gemini-embedding-001` (3072 dimensiones, coseno) → Qdrant, colección `politicas_megamas`, con `doc_id`, `version`, `seccion`, `titulo` y `fuente` como metadatos.
+- **Recuperación**: la herramienta `buscar_politica` del agente trae 3 fragmentos y cada uno empieza con su fuente, por ejemplo `[POL-MEGAMAS-v3:§2]`, que quiere decir «políticas de MegaMas, versión 3, sección 2».
+- **¿Funciona?** Con la v3, la búsqueda trajo la sección correcta en las 10 preguntas de prueba (`pruebas/R04-recuperacion-2026-12-07.md`). La v3 solo agrega que el local de Merlo abrió el 28/11. Y cuando cargo una versión nueva, la anterior desaparece: al subir la v2 encima de la v1 quedaron 11 fragmentos, todos de la v2.
+
+Uso RAG para las reglas escritas que cambian cada tanto (montos mínimos, plazos, puntos de retiro) y que tiene que poder citar. Los datos exactos, como el estado de un pedido o el stock, **no** se buscan así: se leen directo de la planilla.
 
 ## 5. El agente y el prompt
 
-**Por qué un AI Agent.** El asistente tiene que elegir qué usar según el mensaje (las políticas, el stock o nada), combinarlo con los datos del pedido, acordarse de la conversación y elegir una acción. Con una cadena simple (Basic LLM Chain) tendría que mandar todas las políticas y todo el stock en cada mensaje, y no podría elegir.
+**Por qué un AI Agent.** Según lo que pregunte el cliente, el asistente tiene que decidir dónde buscar (en las políticas, en el stock o en ningún lado), juntarlo con los datos del pedido, acordarse de lo que se habló antes y elegir qué hacer. Un AI Agent puede elegir sus herramientas; con una cadena simple tendría que mandarle todo en cada mensaje.
 
-**Una decisión que se puede verificar.** El agente devuelve siempre el mismo JSON (`accion` ∈ responder | pedir_dato | derivar, `respuesta`, `fuentes`, `motivo`). El nodo «Verificar decisión» lo revisa por código antes de usarlo (sección 8) y el Switch manda cada acción por su camino. Algunas reglas no las dejo solo en manos del prompt: por ejemplo, si el teléfono no es el de la compra, el código deriva aunque el modelo haya querido responder.
+**Una decisión que se puede revisar.** El asistente siempre contesta con el mismo formato: qué decidió (responder, pedir un dato o pasarme la consulta), el texto para el cliente, de qué sección de las políticas lo sacó y por qué. Antes de mandar nada, el nodo «Verificar decisión» lo revisa con reglas fijas (sección 8). Las reglas más importantes no las dejo solo en manos de la IA: por ejemplo, si el teléfono no es el de la compra, el código me pasa la consulta aunque el modelo haya querido responder.
 
 **System prompt completo** (`prompt/system-prompt.txt`):
 
@@ -157,19 +161,19 @@ Respondé solo con este JSON, sin texto adicional:
 En "motivo" escribí una frase corta que explique la decisión.
 ```
 
-El mensaje que recibe el agente incluye la fecha, los **datos del pedido ya normalizados** (sin nombre ni teléfono) y el texto del cliente entre comillas triples, aclarando que es un dato y no una instrucción.
+Junto con cada consulta, el asistente recibe la fecha y los **datos del pedido ya ordenados** (sin el nombre ni el teléfono del cliente). El mensaje del cliente va entre comillas, aclarando que es lo que escribió el cliente y no una orden, para que sea más difícil engañarlo escribiendo instrucciones.
 
 ## 6. Por qué este modelo y este vector store
 
 **Modelo: Gemini 3.5 Flash-Lite en la nube, con Gemini 3.1 Flash-Lite de respaldo.** Usa bien las herramientas y respeta el JSON (12/12 en las pruebas del agente), es barato para este volumen y ya lo conocía de la preentrega 3. En las baterías, la mayoría de las consultas tardaron entre 1 y 5 segundos; hubo excepciones (una de 27 s por un reintento, y llamadas aisladas de 90 a 137 s, sección 8).
 
-**La alternativa local** sería Ollama con un modelo chico (por ejemplo Qwen 3 de 4B). A favor: los mensajes no salen de la máquina y no hay costo por consulta. No lo elegí por una razón de hardware: tengo una Mac con 8 GB de RAM y la necesitaría prendida todo el día. Que un modelo de ese tamaño sea más lento y se equivoque más con varias herramientas y JSON estricto es lo que espero, pero **no lo medí** con estas mismas consultas: es una hipótesis, no un resultado. Lo reconsideraría si el asistente tuviera que manejar datos de pago.
+**La alternativa local** sería Ollama con un modelo chico (por ejemplo Qwen 3 de 4B). Tiene dos ventajas: los mensajes no salen de la máquina y no se paga por consulta. No lo elegí por el hardware: tengo una Mac con 8 GB de RAM y tendría que dejarla prendida todo el día. Además, espero que un modelo así sea más lento y se equivoque más con las herramientas y el JSON, aunque eso no lo medí con estas consultas. Lo pensaría de nuevo si el asistente tuviera que manejar datos de pago.
 
-**Privacidad.** Los mensajes van a Google. Por eso los números de tarjeta se tapan antes de la IA, el agente no recibe ni el nombre ni el teléfono del pedido y, con clientes reales, correspondería el plan pago de la API (los datos no se usan para entrenar).
+**Privacidad.** Los mensajes pasan por Google. Por eso, si alguien escribe un número de tarjeta, se tapa antes de llegar a la IA; el asistente no recibe ni el nombre ni el teléfono del pedido, y con clientes reales usaría el plan pago de Gemini, en el que Google no usa los datos para entrenar.
 
-**Vector store: Qdrant en Docker.** Los datos quedan aunque se reinicie n8n (el Simple Vector Store se pierde), permite borrar por metadatos la versión anterior del documento, es gratis y es el que vimos en la cursada. **Embeddings: `gemini-embedding-001`**, buena calidad en español y la misma credencial que el modelo; uso el mismo para cargar y para buscar.
+**Dónde guardo las políticas: Qdrant.** Es la base que usa el RAG para buscar. La elegí porque no se borra si se reinicia n8n (la opción simple de n8n sí se borra), me deja reemplazar la versión vieja de las políticas por la nueva, es gratis y es la que vimos en la cursada. Para convertir el texto en algo que se pueda buscar uso `gemini-embedding-001`, que anda bien en castellano y usa la misma cuenta de Gemini.
 
-**Cuándo dejaría la nube.** Estas son las señales que me harían cambiar; ninguna se mide todavía con uso real, porque el asistente no está en producción:
+**Cuándo dejaría la nube.** Como el asistente todavía no está en producción, esto es lo que vigilaría y a partir de cuándo cambiaría:
 
 | Señal | Umbral | Qué haría |
 |---|---|---|
@@ -179,15 +183,19 @@ El mensaje que recibe el agente incluye la fecha, los **datos del pedido ya norm
 | Privacidad | Si hubiera que leer datos de pago o documentos personales | Híbrido: lo sensible lo resuelve un modelo local (o se deriva) |
 | Disponibilidad | Gemini caído más de una vez por mes en horario de atención | Respaldo de otro proveedor o local |
 
-En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo atendió **0 de 5** consultas con 5 simultáneas, **1 de 10** con 10 y **10 de 20** con 20. Las medianas fueron 6,7 s, 5,5 s y 13,5 s, y el máximo con 20 simultáneas fue de 137 s. Esa prueba es del 30/11, antes de achicar la memoria (hallazgo 5). Con la versión final repetí solo la tanda de 10: mediana 4,1 s, máximo 6,6 s y 1 de 10 por el respaldo (`pruebas/RAFAGA-registro-2026-12-01.md`).
+En la prueba de carga del 30/11 mandé 5, 10 y 20 consultas al mismo tiempo. El modelo de respaldo tuvo que atender **0 de 5**, **1 de 10** y **10 de 20**; las medianas fueron 6,7 s, 5,5 s y 13,5 s, y la más lenta, con 20 juntas, tardó 137 s. Eso fue antes de achicar la memoria (punto 5 de la sección 8). Con la versión final repetí la tanda de 10: mediana de 4,1 s, la más lenta de 6,6 s y 1 de 10 por el respaldo.
 
 ## 7. Salida
 
-- **Respuesta al cliente** por el mismo canal: `{request_id, accion, respuesta, fuentes, motivo, verificado, correcciones}`.
-- **Registro** en la hoja `Registro`: una fila por consulta con `request_id, fecha_hora, telefono, pedido_id, mensaje, accion, fuentes, motivo, estado` (`respondido`, `esperando_cliente` o `pendiente_humano`).
-- **Aviso por Telegram** cuando la consulta pasa a una persona, cuando no se pudo guardar en el Registro y cuando un workflow se corta.
+- **La respuesta al cliente**, por el mismo canal por el que escribió.
+- **Una fila por consulta** en la hoja `Registro`: cuándo llegó, quién escribió, qué preguntó, qué decidió el asistente y en qué estado quedó (respondida, esperando al cliente o pendiente para mí). Así puedo revisar todo lo que contestó.
+- **Un aviso por Telegram** cuando me pasa una consulta, cuando no pudo anotarla en el Registro o cuando algo se rompe.
+
+(En la respuesta técnica viajan también `request_id`, `fuentes`, `motivo`, `verificado` y `correcciones`, que sirven para revisar cada caso.)
 
 ## 8. Qué pasa cuando algo falla
+
+La regla general: si algo no anda, el asistente no inventa. Dice que no puede consultar, me pasa la consulta y me avisa. En la tabla, la última columna dice con qué prueba lo comprobé.
 
 | Qué puede fallar | Qué hace | Probado en |
 |---|---|---|
@@ -196,7 +204,7 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Pedido de otra persona (el teléfono no coincide) | No da datos y deriva; lo exige el código, no solo el prompt | A07, U13–U15 |
 | Datos de la planilla que no se pueden validar | Fechas imposibles o futuras y stock no numérico quedan marcados y se deriva, cite el modelo la fuente que cite | D01–D09, U16, U17, U19–U21 |
 | Google Sheets no disponible | No llama a la IA: avisa que no puede consultar y deriva; hasta 3 intentos en total (2 reintentos) | C04 (simulado) y 01/12 (real, hallazgo 7) |
-| Encabezado cambiado en la planilla | Corta con error: deriva y avisa por Telegram, en vez de decir «no encuentro tu pedido» | H8 §3 |
+| Encabezado cambiado en la planilla | Corta con error: deriva y avisa por Telegram, en vez de decir «no encuentro tu pedido» | H8, sección 3 |
 | Modelo caído | Pasa al modelo de respaldo; si fallan los dos, respuesta de emergencia y derivación | C03 |
 | Salida del agente inválida | «Verificar decisión»: acción permitida, respuesta no vacía, fuentes que la herramienta devolvió en esa consulta, montos solo si están en la política, nada de promesas de reintegro ni de avisos, ningún número largo ajeno, sin citas escritas en el texto | U01–U12, U18 |
 | Mensaje repetido (WhatsApp reintenta) | «Descartar repetidos» por `request_id`, también en paralelo | C01, C02 |
@@ -207,15 +215,15 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Qdrant mal configurado al cargar políticas | La carga se corta antes de mezclar versiones; solo sigue si Qdrant responde que esa colección todavía no existe (un 404 cualquiera no alcanza) | R1-correcciones (H2), B01–B08 |
 | Cualquier otro error | Workflow de errores (`0-aviso-fallas.json`) que avisa por Telegram | R1-correcciones (H1) |
 
-**Lo que encontré probando** (detalle en `pruebas/`):
+**Lo que fui encontrando al probar** (el detalle está en `pruebas/`):
 1. **Cuota de Google Sheets** (60 lecturas por minuto): con 12 consultas seguidas, 3 no se guardaron y el error no se veía. Reduje las lecturas, agregué reintentos y un aviso si no se registra.
-2. **Filas pisadas**: con consultas que terminaban en el mismo segundo, el nodo Append de Sheets escribió 4 consultas en la misma fila y n8n igual informaba éxito. Lo cambié por el append de la API de Google: 8 consultas en paralelo, 8 filas.
-3. **Límite de Gemini con 20 consultas simultáneas**: la mitad pasó al respaldo y una tardó 137 s. Ninguna se perdió. Para el volumen real no hace falta cambiar nada.
+2. **Filas pisadas**: cuando varias consultas terminaban en el mismo segundo, se escribían una encima de la otra en la misma fila del Registro, y n8n igual decía que había salido bien. Cambié la forma de escribir en la planilla y ahora 8 consultas al mismo tiempo dejan 8 filas.
+3. **Límite de Gemini con 20 consultas simultáneas**: la mitad pasó al respaldo y una tardó 137 s. Ninguna se perdió, y para el volumen real no hace falta cambiar nada.
 4. **Encabezado cambiado**: con `xx` en lugar de `pedido_id`, el asistente le decía al cliente «no encuentro tu pedido», un dato falso. Ahora distingue «el pedido no está» de «no pude leer la planilla».
-5. **Memoria cara**: la memoria guardaba también las búsquedas con sus fragmentos y los reenviaba en cada mensaje. La achiqué a 4 intercambios y saqué los metadatos de los fragmentos. Con la misma conversación de 6 mensajes, el sexto pasó de 16.790 a 7.552 tokens de entrada (`pruebas/CHARLA-tokens-2026-12-01.md`).
-6. **Los avisos por Telegram no llegaban** (encontrado en la revisión del 01/12). Telegram leía el texto como Markdown y un guion bajo suelto, como el de `request_id`, hacía fallar el envío. Como el nodo estaba configurado para seguir aunque fallara, el error quedaba oculto: en el historial, 33 avisos de derivación nunca llegaron. Ahora el texto va como HTML, escapado, y lo probé con una derivación real (llegaron los dos avisos) y con un error forzado (llegó el aviso de fallas).
-7. **Se venció el acceso de Google** (01/12): la credencial de Google Sheets dejó de funcionar («el token fue revocado o expiró»). El asistente hizo lo correcto: no inventó datos, dijo que no podía consultar y derivó. La reconecté y todo volvió a andar. Para producción hay que usar una credencial que no venza sola (por ejemplo, una cuenta de servicio) y vigilar ese aviso.
-8. **Una regla nueva del prompt cambió otra decisión** (01/12): al agregar «si un dato no se pudo validar, derivar», el modelo empezó a derivar también los pedidos que no existen, en vez de pedir que revisen el número (3 de 4 intentos). La redacté de forma más precisa y volvió a pedir el dato (4 de 4). Por eso, después de cada cambio de prompt repito la batería completa.
+5. **Memoria cara**: el asistente se acordaba de demasiado (también de todo lo que había buscado) y lo volvía a mandar en cada mensaje, lo que encarecía cada consulta. Lo limité a los últimos 4 intercambios. En una misma charla de 6 mensajes, el sexto pasó a usar menos de la mitad de texto: de 16.790 a 7.552 tokens.
+6. **Los avisos por Telegram no llegaban** (lo encontramos en la revisión del 01/12). Un simple guion bajo en el texto (como el de `request_id`) hacía que Telegram rechazara el mensaje por el formato. Y como el nodo seguía de largo aunque fallara, no me enteraba: 33 avisos nunca llegaron. Cambié el formato del mensaje y lo probé con una consulta real que me pasó a mí (llegaron los dos avisos) y con un error a propósito (llegó el aviso de fallas).
+7. **Se venció el acceso de Google** (01/12): el permiso de n8n para leer la planilla venció solo. El asistente hizo lo correcto: no inventó datos, dijo que no podía consultar y derivó. La reconecté y todo volvió a andar. Para usarlo de verdad habría que usar un tipo de acceso que no venza (una cuenta de servicio de Google) y estar atento a ese aviso.
+8. **Cambiar una instrucción rompió otra** (01/12): cuando le agregué al asistente «si un dato no se pudo validar, pasá la consulta», empezó a pasarme también los pedidos que no existen, en vez de pedirle al cliente que revise el número (3 de 4 veces). La reescribí más precisa y volvió a pedir el dato (4 de 4). Desde ahí, cada vez que cambio las instrucciones repito todas las pruebas.
 
 ## 9. Pruebas
 
@@ -238,9 +246,9 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | `pruebas/revisar-borrado.test.js` | Control del borrado en Qdrant sin Qdrant: `node pruebas/revisar-borrado.test.js` | 8/8 |
 | `pruebas/normalizar-datos-invalidos.test.js` | Normalización con datos inválidos, sin Sheets: `node pruebas/normalizar-datos-invalidos.test.js` | 9/9 |
 
-Las respuestas completas de cada prueba están en el `.json` del mismo nombre, salvo R01 (solo tabla), R03 y R04 (fuente, similitud y los primeros 140 caracteres de cada fragmento), H8 (la batería está en `A01-A12-agente-2026-11-30-ahorro.json`; la conversación no se guardó y se reemplazó por CHARLA) y C01–C14 (en `C01-C12-controles-2026-11-29.json`).
+Casi todas las pruebas tienen al lado un `.json` con las respuestas completas. Las excepciones: R01 guarda solo la tabla; R03 y R04, la fuente, la similitud y el comienzo de cada fragmento, y H8 y C01–C14 tienen sus datos en otro `.json`, que se indica en cada archivo.
 
-Las pruebas nombran los archivos con los nombres de este repositorio. Los JSON de `workflows/` los generé con scripts de mi carpeta de trabajo (`generar-*.py`), que no se incluyen porque tienen los identificadores de mi instalación; los JSON son el resultado.
+Los JSON de `workflows/` los generé con unos scripts de mi carpeta de trabajo. No los subo porque tienen los identificadores de mi instalación; lo que importa es el resultado, que son estos JSON.
 
 ## 10. Cómo importarlo y probarlo
 
@@ -271,19 +279,22 @@ Dos detalles: el workflow 3 llama al 2 por `http://localhost:5678/...` porque n8
 
 ## 11. Límites y lo que haría después
 
-**Límites.** Verificar al cliente por el teléfono es una simplificación; en uso real habría que confirmar con algo que solo tenga el comprador, como el mail de la compra. n8n corre en mi computadora: si se suspende, las respuestas se demoran. El canal es simulado (WhatsApp real necesita la Cloud API de Meta con una cuenta verificada) y los pedidos viven en una planilla de prueba, no en Tiendanube.
+**Límites.** Hoy es un prototipo:
+- Reconocer al cliente por su teléfono es una simplificación; en serio habría que confirmar con algo que solo tenga el comprador, como el mail de la compra.
+- n8n corre en mi computadora: si se suspende, las respuestas se demoran.
+- WhatsApp está simulado (el real necesita una cuenta verificada de Meta) y los pedidos están en una planilla de prueba, no en Tiendanube.
+- La memoria de la charla se borra si n8n se reinicia, y Google Sheets tiene un límite de lecturas por minuto que ya apareció en las pruebas.
+- Casi todas las respuestas tardan pocos segundos, pero algunas tardaron de 90 a 137 s y en n8n no encontré cómo ponerle un tiempo máximo a Gemini. Probé otra forma de conectarlo que sí lo permitía, pero ahí Gemini no acepta herramientas, así que la descarté (detalle en la sección 2 de H8).
 
-La memoria de la conversación es la simple de n8n (últimos 4 intercambios por teléfono): vive en el proceso y se pierde si n8n se reinicia. Google Sheets alcanza para la prueba, pero tiene una cuota de 60 lecturas por minuto que ya apareció. **Demoras de Gemini**: casi todas las respuestas tardan pocos segundos, pero hubo llamadas de 90 a 137 s sin error, y el nodo de Gemini de n8n no deja poner un tiempo máximo. Probé usar Gemini por su API compatible con OpenAI, que sí lo permite: el tope funcionó, pero Gemini 3 rechaza por esa vía los pedidos con herramientas, así que lo descarté (detalle en H8 §2).
-
-**Próximos pasos para pasar a WhatsApp real**, en este orden:
-1. **Que una persona siga viendo lo sensible**: reclamos, plata (reintegros, cobros, descuentos) y datos personales. Solo habilitaría más respuestas automáticas después de revisar el Registro de un mes y ver que casi no deriva de más (en la prueba de carga, 1 de 35 se derivó sin necesidad).
-2. **Memoria persistente** en Postgres (nodo Postgres Chat Memory) o Redis, para que la conversación sobreviva a reinicios.
-3. **Datos fuera de Sheets**: leer los pedidos de la API de Tiendanube y guardar el Registro en Postgres; Sheets queda solo como vista.
-4. **n8n en un servidor 24 h con modo de cola** (Redis), el nivel pago de Gemini y un **tiempo máximo de 15 s** por llamada al modelo (con un proxy propio o un respaldo de otro proveedor).
-5. La Cloud API de WhatsApp y un panel con la tasa de derivación de cada semana.
+**Próximos pasos para usarlo con WhatsApp de verdad**, en este orden:
+1. **Que lo sensible lo siga viendo una persona**: reclamos, plata (reintegros, cobros, descuentos) y datos personales. Solo le dejaría contestar más cosas solo después de revisar un mes de Registro y ver que casi no me pasa consultas de más (en la prueba de carga, 1 de 35 me la pasó sin necesidad).
+2. **Que no se olvide de la charla** si n8n se reinicia, guardando la memoria en una base de datos (Postgres o Redis).
+3. **Leer los pedidos directo de Tiendanube** en vez de una planilla, y guardar el Registro en una base de datos.
+4. **Un servidor prendido las 24 h**, el plan pago de Gemini y un tiempo máximo de 15 s por respuesta.
+5. Conectar WhatsApp real y armar un tablero para ver cada semana cuántas consultas me pasa.
 
 ## 12. Cómo lo hice
 
 La idea salió de mi trabajo: las consultas de la tienda las respondo yo y muchas se repiten. Elegí el caso, definí qué tenía que hacer el asistente y, sobre todo, qué **no** tenía que hacer. Armé el recorrido del workflow (entrada, lectura del pedido, políticas, decisión, registro y aviso), cargué las políticas reales de la tienda y probé las respuestas con consultas como las que recibo.
 
-Para construirlo y pulirlo trabajé con dos asistentes de IA. Con **Claude** escribí el código de los nodos, armé las pruebas y fui encontrando las fallas que cuento en la sección 8. **Codex** hizo una revisión independiente antes de la entrega: encontró, entre otras cosas, que faltaba el workflow de errores en el paquete y que la carga en Qdrant no se podía reproducir con este README. Lo corregí, y en una segunda revisión encontró dos huecos más en los controles (un 404 cualquiera se tomaba como «colección nueva» y una regla dependía de la fuente que citaba el modelo), que también corregí. Las decisiones sobre el negocio, las políticas y qué se responde y qué se deriva fueron mías.
+Para construirlo y pulirlo trabajé con dos asistentes de IA, que es en buena parte lo que quería aprender en este curso. Con **Claude** escribí el código de los nodos, armé las pruebas y fui encontrando las fallas que cuento en la sección 8. **Codex** hizo una revisión independiente antes de la entrega: encontró, entre otras cosas, que faltaba el workflow de errores en el paquete y que la carga en Qdrant no se podía reproducir con este README. Lo corregí, y en una segunda revisión encontró dos huecos más en los controles (un 404 cualquiera se tomaba como «colección nueva» y una regla dependía de la fuente que citaba el modelo), que también corregí. Las decisiones sobre el negocio, las políticas y qué se responde y qué se deriva fueron mías.
