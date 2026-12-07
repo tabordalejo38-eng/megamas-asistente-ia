@@ -1,6 +1,6 @@
 # Asistente de consultas de la tienda online de MegaMas
 
-Proyecto final · AI Automation (Coderhouse, comisión 97435) · Alejo Taborda · diciembre de 2026
+Proyecto final · AI Automation (Coderhouse, comisión 97435) · Alejo Taborda · Versión 1.0, diciembre de 2026 (etiqueta `v1.0` del repositorio)
 
 Trabajo en MegaMas, una cadena de bazares de Argentina. Las consultas de la tienda online (megamas.com.ar) llegan por WhatsApp y las contesto yo, a mano. Casi siempre son las mismas: si el envío es gratis, cuántas cuotas hay, si se puede retirar en un local, dónde está un pedido. Este proyecto es un asistente que las contesta solo cuando puede y me las pasa cuando no.
 
@@ -38,6 +38,18 @@ Si además cuento la plata, depende de cuánto vale mi hora (V, en dólares). Po
 > consultas por mes = (5V + 8) / (V / 12 − 0,002)
 
 Con V = 3 da unas 93 consultas por mes; con V = 5, unas 80, y con V = 10, unas 70. Si hubiera horas de mantenimiento, habría que sumarlas.
+
+**ROI a 6 meses, con un ejemplo.** Para poner el resultado en porcentaje necesito darle un valor a mi hora. Solo como ejemplo, supongo **US$ 5 la hora**: el armado (30 h) vale entonces US$ 150. La cuenta es la de la guía:
+
+> ROI = [ahorro en 6 meses − (armado + costo de 6 meses)] ÷ (armado + costo de 6 meses) × 100
+
+| Escenario | Ahorro en 6 meses | Armado + costo de 6 meses | ROI a 6 meses |
+|---|---|---|---|
+| Volumen actual (30 por mes) | 15 h × 5 = US$ 75 | 150 + 48 = US$ 198 | **−62 %** |
+| Temporada alta (150 por mes) | 75 h × 5 = US$ 375 | 150 + 50 = US$ 200 | **+88 %** |
+| Sumando los locales (600 por mes) | 300 h × 5 = US$ 1.500 | 150 + 55 = US$ 205 | **+631 %** |
+
+Son estimaciones, sin impuestos ni descuento financiero, y suponen que el tiempo que libero lo uso en otra cosa. Con otro valor de hora cambian los porcentajes, pero no la conclusión.
 
 **Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y que ninguna consulta quede sin contestar. Donde de verdad conviene es en temporada alta o si se suman los WhatsApp de los locales. Y aun con mucho volumen, la IA sigue siendo barata: lo caro es tener un servidor preparado (sección 11).
 
@@ -96,7 +108,7 @@ Si un dato no tiene sentido (una fecha que no existe, como el 31/02, o un stock 
 RAG quiere decir que la IA no contesta de memoria: primero busca en las políticas de la tienda la parte que corresponde a la pregunta y contesta con eso, diciendo de qué sección lo sacó. Así, si cambia una política, alcanza con cargar el documento nuevo.
 
 - **Documento**: `documentos/POL-MEGAMAS-v3.md`, las políticas de la tienda con un encabezado (`id`, `version`, `fecha`) y 11 secciones numeradas, de la 1 (Atención y alcance) a la 11 (Locales).
-- **Ingesta** (workflow 1): webhook con el archivo → un fragmento por sección (en el documento, cada una empieza con el signo «§»), porque cada sección es un tema completo y así la fuente citada queda exacta → se borra en Qdrant la versión anterior del mismo documento → embeddings con `gemini-embedding-001` (3072 dimensiones, coseno) → Qdrant, colección `politicas_megamas`, con `doc_id`, `version`, `seccion`, `titulo` y `fuente` como metadatos.
+- **Ingesta** (workflow 1): webhook con el archivo → un fragmento por sección (en el documento, cada una empieza con el signo «§»), porque cada sección es un tema completo y así la fuente citada queda exacta. Los fragmentos miden entre unos 170 y 1.400 caracteres y **no se solapan**: cada sección se entiende sola, así que no hace falta repetir texto entre una y otra. El divisor de texto de n8n queda en 4.000 caracteres, sin solapamiento, para que no las vuelva a cortar → se borra en Qdrant la versión anterior del mismo documento → embeddings con `gemini-embedding-001` (3072 dimensiones, coseno) → Qdrant, colección `politicas_megamas`, con `doc_id`, `version`, `seccion`, `titulo` y `fuente` como metadatos.
 - **Recuperación**: la herramienta `buscar_politica` del agente trae 3 fragmentos y cada uno empieza con su fuente, por ejemplo `[POL-MEGAMAS-v3:§2]`, que quiere decir «políticas de MegaMas, versión 3, sección 2».
 - **¿Funciona?** Con la v3, la búsqueda trajo la sección correcta en las 10 preguntas de prueba (`pruebas/R04-recuperacion-2026-12-07.md`). La v3 solo agrega que el local de Merlo abrió el 28/11. Y cuando cargo una versión nueva, la anterior desaparece: al subir la v2 encima de la v1 quedaron 11 fragmentos, todos de la v2.
 
