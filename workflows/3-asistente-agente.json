@@ -318,7 +318,7 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1600,
+    1480,
     260
    ],
    "parameters": {
@@ -340,7 +340,7 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1720,
+    1600,
     260
    ],
    "parameters": {
@@ -362,7 +362,7 @@
    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
    "typeVersion": 1.3,
    "position": [
-    1860,
+    1720,
     260
    ],
    "parameters": {
@@ -377,7 +377,7 @@
    "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
    "typeVersion": 1.3,
    "position": [
-    2000,
+    1860,
     260
    ],
    "parameters": {
@@ -405,7 +405,7 @@
    "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
    "typeVersion": 1,
    "position": [
-    2000,
+    1880,
     460
    ],
    "parameters": {
@@ -424,7 +424,7 @@
    "type": "n8n-nodes-base.httpRequestTool",
    "typeVersion": 4.2,
    "position": [
-    2140,
+    2160,
     260
    ],
    "parameters": {

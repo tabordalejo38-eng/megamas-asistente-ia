@@ -74,11 +74,11 @@ Las capturas están en `capturas/`. El canvas del asistente (07/12, con notas qu
 
 ![Canvas del asistente](capturas/3-asistente-canvas.png)
 
-Una ejecución completa: «¿Puedo pagar en cuotas sin interés?». El agente usa `buscar_politica`, responde citando `POL-MEGAMAS-v2:§4` (la captura es del 29/11, antes de la v3) y la consulta se registra. En verde, el camino recorrido:
+Una ejecución completa: «¿Puedo pagar en cuotas sin interés?». El agente usa `buscar_politica`, responde citando `POL-MEGAMAS-v3:§4` (la sección 4 de las políticas) y la consulta se registra. En verde, el camino recorrido:
 
 ![Ejecución con RAG, de cerca](capturas/3-ejecucion-agente-de-cerca.png)
 
-En la carpeta también están la misma ejecución entera, una consulta por el pedido 5102 con su código de seguimiento, un pedido demorado que se deriva y los canvas de los workflows 0, 1 y 2. Los canvas son de la versión que entrego (07/12); las ejecuciones son del 29/11, así que muestran esa versión. Un detalle: en la del pedido demorado el nodo de Telegram aparece recorrido, pero ese aviso en realidad no llegaba. Me di cuenta el 01/12 (sección 8, punto 6).
+En la carpeta también están la misma ejecución entera, una consulta por el pedido 5102 con su código de seguimiento, un pedido demorado que me pasa a mí (y me llegó el aviso por Telegram) y los canvas de los workflows 0, 1 y 2. Todas las capturas son del 07/12 y muestran la versión que entrego.
 
 ## 3. Las dos fuentes de datos
 
