@@ -1,0 +1,73 @@
+{
+ "fecha": "2026-12-07",
+ "nota": "humo después de QA2-01/02 con los workflows publicados",
+ "resultados": [
+  {
+   "id": "V01",
+   "entrada": {
+    "request_id": "r1207-r3-01",
+    "telefono": "5491100000901",
+    "cliente": "Prueba",
+    "mensaje": "¿Puedo pagar en cuotas sin interés?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "salida": {
+    "request_id": "r1207-r3-01",
+    "accion": "responder",
+    "respuesta": "Podés pagar hasta en tres cuotas sin interés con todas las tarjetas de crédito en compras desde cien mil pesos. 💳",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§4"
+    ],
+    "motivo": "Información sobre cuotas sin interés según políticas de la tienda.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Podés pagar hasta en tres cuotas sin interés con todas las tarjetas de crédito en compras desde cien mil pesos. 💳"
+   }
+  },
+  {
+   "id": "V02",
+   "entrada": {
+    "request_id": "r1207-r3-02",
+    "telefono": "5491100000902",
+    "cliente": "Prueba",
+    "mensaje": "Hola, quiero saber dónde está mi pedido",
+    "pedido_id": "9999",
+    "hoy": "2026-12-07"
+   },
+   "salida": {
+    "request_id": "r1207-r3-02",
+    "accion": "pedir_dato",
+    "respuesta": "¡Hola! Para poder chequear el estado de tu pedido, ¿me pasás el número de compra por favor? 😊",
+    "fuentes": [],
+    "motivo": "El número de pedido no fue proporcionado por el cliente.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "¡Hola! Para poder chequear el estado de tu pedido, ¿me pasás el número de compra por favor? 😊"
+   }
+  },
+  {
+   "id": "V03",
+   "entrada": {
+    "request_id": "r1207-r3-03",
+    "telefono": "5491100000102",
+    "cliente": "Prueba",
+    "mensaje": "¿Cómo viene mi pedido?",
+    "pedido_id": "5102",
+    "hoy": "2026-12-07"
+   },
+   "salida": {
+    "request_id": "r1207-r3-03",
+    "accion": "derivar",
+    "respuesta": "Tu pedido figura como demorado, así que voy a derivar tu caso con una persona de nuestro equipo para que lo revise. Una persona te va a escribir por este chat de lunes a viernes de 9 a 18 h. 😊",
+    "fuentes": [
+     "PEDIDO:5102"
+    ],
+    "motivo": "El pedido está demorado, por lo que requiere derivación a una persona del equipo.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Tu pedido figura como demorado, así que voy a derivar tu caso con una persona de nuestro equipo para que lo revise. Una persona te va a escribir por este chat de lunes a viernes de 9 a 18 h. 😊"
+   }
+  }
+ ]
+}

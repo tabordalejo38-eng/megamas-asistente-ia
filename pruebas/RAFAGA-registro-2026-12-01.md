@@ -4,7 +4,7 @@ Fecha: 01/12/2026 · versión final del workflow 3 · datos completos (respuesta
 
 **Por qué esta prueba.** La prueba de carga del 30/11 afirmaba «35 de 35 registradas», pero no guardó las filas de la hoja. Además, es anterior a los cambios de memoria. Acá se repite la tanda de 10 con la misma mezcla (7 de políticas, 2 de pedido con su teléfono, 1 de stock) y se concilia cada `request_id` con su fila.
 
-**Cómo se concilió.** Después de la ráfaga se leyó la hoja Registro completa (222 filas) con el workflow auxiliar `leer-registro` y se buscó cada `request_id`: tiene que aparecer exactamente una vez y con la misma acción que recibió el cliente. También se revisó que ningún número de fila se repita.
+**Cómo se concilió.** Después de la ráfaga se leyó la hoja Registro completa (220 filas con datos; el número de fila más alto es 222) con el workflow auxiliar `leer-registro` y se buscó cada `request_id`: tiene que aparecer exactamente una vez y con la misma acción que recibió el cliente. También se revisó que ningún número de fila se repita.
 
 | Resultado | |
 |---|---|

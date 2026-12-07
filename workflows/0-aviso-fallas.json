@@ -34,7 +34,7 @@
      "appendAttribution": false,
      "parse_mode": "HTML"
     },
-    "text": "=🛑 Se cortó un workflow\nWorkflow: {{ String($json.workflow.name ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nNodo: {{ String($json.execution.lastNodeExecuted ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nError: {{ String($json.execution.error.message ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nEjecución: {{ String($json.execution.id ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }} ({{ String($json.execution.mode ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }})"
+    "text": "=🛑 Se cortó un workflow\nWorkflow: {{ String($json.workflow?.name ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nNodo: {{ String($json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nError: {{ String($json.execution?.error?.message ?? $json.trigger?.error?.message ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nEjecución: {{ String($json.execution?.id ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }} ({{ String($json.execution?.mode ?? $json.trigger?.mode ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }})"
    }
   }
  ],

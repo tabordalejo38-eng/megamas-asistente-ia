@@ -3,7 +3,7 @@
  "name": "FINAL · 1 · Cargar políticas (RAG)",
  "nodes": [
   {
-   "id": "2b04084a-d24e-41f2-be10-0c3b21a3512b",
+   "id": "e725b165-ad9a-484c-a54b-a0351158d735",
    "name": "Recibir documento",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -17,10 +17,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "567f02b2-97dd-47ed-a2d1-51c7670eb36b"
+   "webhookId": "6e93211b-696d-4c3c-91e2-165f220b3913"
   },
   {
-   "id": "7d8ecf7c-40ec-4db7-94a4-9d71cb2d2e84",
+   "id": "0babedd7-9073-4c8d-a9cb-d8f253e88740",
    "name": "Configuración",
    "type": "n8n-nodes-base.set",
    "typeVersion": 3.4,
@@ -34,13 +34,13 @@
     "assignments": {
      "assignments": [
       {
-       "id": "6cca97ed-2358-4a6e-b63d-268d359f6bba",
+       "id": "12fb6d3c-7a68-4774-83e8-2ecf4585b17a",
        "name": "qdrant_url",
        "value": "http://megamas-qdrant:6333",
        "type": "string"
       },
       {
-       "id": "b82cc444-d36c-471d-b3d8-f8ce5988ef73",
+       "id": "23c9f883-5724-44ec-b5d8-a173b9ba97f7",
        "name": "coleccion",
        "value": "politicas_megamas",
        "type": "string"
@@ -55,7 +55,7 @@
    "notesInFlow": true
   },
   {
-   "id": "c45fd885-6483-410b-a5d4-aa9100ea8d6a",
+   "id": "667b8885-9585-4f0a-8a3b-8030440ff714",
    "name": "Fragmentar por sección",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -68,7 +68,7 @@
    }
   },
   {
-   "id": "e4664131-e333-4725-883a-209c72385dca",
+   "id": "bfbb37e3-b61b-4260-9dbf-407d9718498e",
    "name": "Borrar versión anterior",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
@@ -102,7 +102,7 @@
    "executeOnce": true
   },
   {
-   "id": "ea9bcd1b-9c7f-40a6-a99b-0080c11709db",
+   "id": "7a4b105e-3fd2-4819-b63a-42ede314b8dd",
    "name": "Revisar borrado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -111,11 +111,11 @@
     0
    ],
    "parameters": {
-    "jsCode": "// Solo se tolera un caso: la colección todavía no existe (primera carga, 404).\n// Cualquier otro error (Qdrant caído, clave mal, URL equivocada) corta la carga: si no,\n// se cargaría la versión nueva SIN borrar la vieja y el asistente leería políticas mezcladas.\nconst r = $input.first().json;\nconst status = r.statusCode ?? 0;\nconst texto = JSON.stringify(r.body ?? r.error ?? '');\nif (status >= 200 && status < 300) return [{ json: { borrado: 'versión anterior borrada' } }];\nif (status === 404 && /not found|doesn.t exist|no existe/i.test(texto)) return [{ json: { borrado: 'primera carga: la colección no existía' } }];\nthrow new Error(`No se pudo borrar la versión anterior en Qdrant (HTTP ${status || 'sin respuesta'}): ${texto.slice(0, 200)}. Revisá que la URL del nodo «Configuración» sea la misma que la de la credencial de Qdrant.`);"
+    "jsCode": "// Solo se tolera un caso: la colección todavía no existe (primera carga, 404).\n// Cualquier otro error (Qdrant caído, clave mal, URL equivocada) corta la carga: si no,\n// se cargaría la versión nueva SIN borrar la vieja y el asistente leería políticas mezcladas.\n// Qdrant lo informa con un mensaje propio que nombra la colección («Not found: Collection `x` doesn't exist!»).\n// Un 404 genérico (ruta o URL equivocada, proxy) NO prueba que la colección no exista: corta.\nconst r = $input.first().json;\nconst status = r.statusCode ?? 0;\nlet cuerpo = r.body ?? r.error ?? '';\nif (typeof cuerpo === 'string') { try { cuerpo = JSON.parse(cuerpo); } catch (e) { /* queda como texto */ } }\nconst texto = typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo);\nconst coleccion = String($('Configuración').first().json.coleccion ?? '');\nconst errorQdrant = String(cuerpo?.status?.error ?? '');\nif (status >= 200 && status < 300) return [{ json: { borrado: 'versión anterior borrada' } }];\nif (status === 404 && coleccion && errorQdrant === `Not found: Collection \\`${coleccion}\\` doesn't exist!`)\n  return [{ json: { borrado: 'primera carga: la colección no existía' } }];\nthrow new Error(`No se pudo borrar la versión anterior en Qdrant (HTTP ${status || 'sin respuesta'}): ${texto.slice(0, 200)}. Revisá que la URL del nodo «Configuración» sea la misma que la de la credencial de Qdrant.`);"
    }
   },
   {
-   "id": "75532657-ddfa-433c-b334-80314782c28a",
+   "id": "7ac26d0e-0f56-410a-bdc1-fc1cfd53ccfd",
    "name": "Tomar fragmentos",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -128,7 +128,7 @@
    }
   },
   {
-   "id": "7685e2a9-d556-4feb-9ed1-1a8cb614d241",
+   "id": "f085f55a-d480-4952-ae0b-8426b01543f6",
    "name": "Guardar en Qdrant",
    "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
    "typeVersion": 1.3,
@@ -154,7 +154,7 @@
    }
   },
   {
-   "id": "12de89c1-a331-4c7e-8602-892b4c3e026c",
+   "id": "5e1b371b-52ed-47fc-bd22-15eeb4a74fc3",
    "name": "Embeddings Gemini",
    "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
    "typeVersion": 1,
@@ -173,7 +173,7 @@
    }
   },
   {
-   "id": "3980dcd2-845c-4cc3-91d8-7c2cbf9a899f",
+   "id": "d9f219cd-2365-46fe-877c-cc9939d4b44b",
    "name": "Cargar fragmento",
    "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
    "typeVersion": 1.1,
@@ -218,7 +218,7 @@
    }
   },
   {
-   "id": "97582b09-05c8-4c8a-9aa6-01b551dd7d19",
+   "id": "2a1f0c2c-8d91-45cb-8c3d-0d1ea281099e",
    "name": "Sin cortar más",
    "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
    "typeVersion": 1,
@@ -233,7 +233,7 @@
    }
   },
   {
-   "id": "d780b308-e321-4ecc-8279-a64b61edfec6",
+   "id": "cc9a3e0d-b177-46b4-a8c5-05db94c4c17a",
    "name": "Resumen",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -247,7 +247,7 @@
    "executeOnce": true
   },
   {
-   "id": "b625cbfc-9f0f-467c-a82a-3034d3c324e9",
+   "id": "473015ab-a136-4fed-9e8a-508a11dbcdfb",
    "name": "Responder carga",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
@@ -262,7 +262,7 @@
    }
   },
   {
-   "id": "75911e1c-1aba-427d-ac27-83e85f7b3863",
+   "id": "9fb2e795-658b-4856-bbf7-6f5f980a42cf",
    "name": "Pregunta de prueba",
    "type": "n8n-nodes-base.webhook",
    "typeVersion": 2,
@@ -276,10 +276,10 @@
     "responseMode": "responseNode",
     "options": {}
    },
-   "webhookId": "beb586c0-54b3-4a9e-88a3-9eff01466c50"
+   "webhookId": "22dd36bf-9e25-44c3-98ca-2445fe0d8bbe"
   },
   {
-   "id": "4c824fde-804a-4abe-b9ae-fc609b45150a",
+   "id": "0487048a-d2a4-4217-8d1c-128833e2d56f",
    "name": "Buscar fragmentos",
    "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
    "typeVersion": 1.3,
@@ -307,7 +307,7 @@
    }
   },
   {
-   "id": "e8690332-bf38-425b-bd86-12aa97c388ad",
+   "id": "879acc2d-9330-4cc9-b3c0-ff5beb820430",
    "name": "Embeddings Gemini (búsqueda)",
    "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
    "typeVersion": 1,
@@ -326,7 +326,7 @@
    }
   },
   {
-   "id": "0cc72e3e-0d30-48d6-9c48-f98979ab1036",
+   "id": "6dd0d92f-5e53-4649-bc6a-8597e9deaf14",
    "name": "Ordenar resultado",
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
@@ -339,7 +339,7 @@
    }
   },
   {
-   "id": "4526b4e0-228c-4911-a8ac-4a60b031f8f1",
+   "id": "02048208-23dc-4644-844e-32e000415e99",
    "name": "Responder búsqueda",
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,

@@ -1,7 +1,7 @@
 # R04 · Recuperación con la v3 de las políticas
 
 Fecha: 07/12/2026 · webhook `final-probar-busqueda` del workflow 1 · colección `politicas_megamas` · top 3 · embeddings `gemini-embedding-001`.
-Respuestas completas: `R04-recuperacion-2026-12-07.json`.
+En `R04-recuperacion-2026-12-07.json`: de cada fragmento traído, la fuente, la similitud y sus primeros 140 caracteres.
 
 **Por qué.** El local de Merlo abrió el 28/11/2026. La v3 cambia dos frases (§1: «once locales»; §11: Merlo «abrió el 28 de noviembre de 2026» en vez de «en apertura»). Ninguna regla cambia. Cargué la v3 con el workflow 1: «versión anterior borrada», 11 fragmentos, y en Qdrant quedaron 11 puntos, todos `POL-MEGAMAS-v3`.
 

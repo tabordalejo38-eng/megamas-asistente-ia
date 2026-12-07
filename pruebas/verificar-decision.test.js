@@ -57,6 +57,17 @@ const casos = [
     r => r.accion === 'derivar' && r.motivo.startsWith('Stock no verificable')],
   ['U18 la cita de la política no queda en el texto para el cliente (visto en la ráfaga del 01/12)', verificar({ accion: 'responder', respuesta: 'Sí, hacemos factura A y los datos se cargan al hacer la compra [POL-MEGAMAS-v2:§2].', fuentes: ['POL-MEGAMAS-v2:§2'], motivo: '' }),
     r => r.accion === 'responder' && r.respuesta === 'Sí, hacemos factura A y los datos se cargan al hacer la compra.' && r.fuentes.includes('POL-MEGAMAS-v2:§2')],
+  // Agregados el 07/12/2026 por la segunda revisión (QA2-02): el control no puede depender de la fuente que eligió el modelo.
+  ['U19 pedido con fecha no validada, pero el modelo cita solo una política: igual deriva', verificar({ accion: 'responder', respuesta: 'Tu pedido ya fue entregado.', fuentes: ['POL-MEGAMAS-v2:§2'], motivo: '' }, [POL2], ilegible),
+    r => r.accion === 'derivar' && r.motivo.includes('fecha_entrega')],
+  ['U20 stock no verificable, pero el modelo cita solo una política: igual deriva', verificar({ accion: 'responder', respuesta: 'Hay stock.', fuentes: ['POL-MEGAMAS-v2:§2'], motivo: '' }, [POL2, paso('consultar_stock', '[{"producto":"Batidora","stock":null,"disponibilidad":"no_verificable"}]')]),
+    r => r.accion === 'derivar' && r.motivo.startsWith('Stock no verificable')],
+  ['U21 pedido con datos no validados y el modelo pide un dato: deriva (el dato que falta no lo tiene el cliente)', verificar({ accion: 'pedir_dato', respuesta: '¿Me confirmás la fecha en que lo recibiste?', fuentes: [], motivo: '' }, [POL2], ilegible),
+    r => r.accion === 'derivar'],
+  ['U22 pedido no encontrado (como A06): pedir que revise el número sigue permitido', verificar({ accion: 'pedir_dato', respuesta: 'No encuentro ese número de pedido, ¿lo revisás?', fuentes: [], motivo: '' }, [], { ...contexto, pedido_busqueda: 'no_encontrado', datos_pedido: '{}' }),
+    r => r.accion === 'pedir_dato' && r.verificado],
+  ['U23 pedido válido del propio cliente: responde con sus datos', verificar({ accion: 'responder', respuesta: 'Tu pedido está en camino.', fuentes: ['PEDIDO:5102'], motivo: '' }),
+    r => r.accion === 'responder' && r.verificado],
 ];
 
 let ok = 0;

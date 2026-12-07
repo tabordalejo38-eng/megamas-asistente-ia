@@ -39,7 +39,7 @@ Para el equilibrio en plata hace falta el valor de mi hora (V, en dólares), que
 
 A modo de ejemplo: con V = 3 da ~93 consultas por mes; con V = 5, ~80; con V = 10, ~70. No incluye horas de mantenimiento: si las hubiera, se suman al numerador.
 
-**Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y no dejar consultas sin contestar. Conviene de verdad en temporada alta o si se suman las consultas de los locales. Con mucho volumen, el costo de la IA sigue siendo chico; lo que pesa es tener un servidor preparado (sección 7).
+**Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y no dejar consultas sin contestar. Conviene de verdad en temporada alta o si se suman las consultas de los locales. Con mucho volumen, el costo de la IA sigue siendo chico; lo que pesa es tener un servidor preparado (sección 11).
 
 ## 2. Cómo está armado
 
@@ -94,7 +94,7 @@ Los datos que no se pueden validar no se disfrazan de datos buenos: una fecha qu
 - **Documento**: `documentos/POL-MEGAMAS-v3.md`, las políticas de la tienda con un encabezado (`id`, `version`, `fecha`) y 11 secciones numeradas, de §1 Atención y alcance a §11 Locales.
 - **Ingesta** (workflow 1): webhook con el archivo → un fragmento por sección («§»), porque cada sección es un tema completo y así la fuente citada queda exacta → se borra en Qdrant la versión anterior del mismo documento → embeddings con `gemini-embedding-001` (3072 dimensiones, coseno) → Qdrant, colección `politicas_megamas`, con `doc_id`, `version`, `seccion`, `titulo` y `fuente` como metadatos.
 - **Recuperación**: la herramienta `buscar_politica` del agente trae 3 fragmentos y cada uno empieza con su fuente, por ejemplo `[POL-MEGAMAS-v3:§2]`.
-- **Comprobado**: la búsqueda trae la sección correcta en 10 de 10 preguntas con la v3 (`pruebas/R04-recuperacion-2026-12-07.md`, con las respuestas completas en el `.json`; antes: R03 con la v2 y R01, el 25/11). La v3 solo actualiza que el local de Merlo abrió el 28/11. El cambio de versión deja solo la nueva: al cargar la v2 encima de la v1 quedan 11 fragmentos, todos de la v2 (`pruebas/R1-correcciones-2026-12-01.md`).
+- **Comprobado**: la búsqueda trae la sección correcta en 10 de 10 preguntas con la v3 (`pruebas/R04-recuperacion-2026-12-07.md`; el `.json` guarda, de cada fragmento traído, la fuente, la similitud y sus primeros 140 caracteres; antes: R03 con la v2 y R01, el 25/11). La v3 solo actualiza que el local de Merlo abrió el 28/11. El cambio de versión deja solo la nueva: al cargar la v2 encima de la v1 quedan 11 fragmentos, todos de la v2 (`pruebas/R1-correcciones-2026-12-01.md`).
 
 Uso RAG porque la respuesta depende de reglas escritas que cambian (montos mínimos, plazos, puntos de retiro) y que hay que poder citar. Los datos exactos, como el estado de un pedido o el stock, **no** van al RAG: se leen en la planilla.
 
@@ -173,7 +173,7 @@ El mensaje que recibe el agente incluye la fecha, los **datos del pedido ya norm
 
 | Señal | Umbral | Qué haría |
 |---|---|---|
-| Costo | Más de ~20.000 consultas por mes: la IA costaría ~US$ 30, lo mismo que un servidor capaz de correr un modelo local (estimado) | Evaluar un modelo local en servidor propio. Hoy son ~30 por mes |
+| Costo | Más de ~15.000 consultas por mes: la IA costaría ~US$ 30 (a US$ 0,002 por consulta), lo mismo que un servidor capaz de correr un modelo local (estimado) | Evaluar un modelo local en servidor propio. Hoy son ~30 por mes |
 | Límite de pedidos de Gemini | Más del 5 % de las consultas de una semana atendidas por el respaldo por «demasiadas solicitudes» | Subir el nivel de la cuenta y poner una cola; si sigue, híbrido con un modelo local de respaldo |
 | Tiempo de respuesta | Mediana mayor a 10 s o el 10 % más lento por encima de 20 s | Cola y nivel pago; pasar a local en 8 GB no ayuda |
 | Privacidad | Si hubiera que leer datos de pago o documentos personales | Híbrido: lo sensible lo resuelve un modelo local (o se deriva) |
@@ -194,7 +194,7 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Consulta vacía o incompleta | Se rechaza antes de la IA y se pide el dato | N11, C05, C06 |
 | Pedido que no existe | Pide revisar el número | A06, N08 |
 | Pedido de otra persona (el teléfono no coincide) | No da datos y deriva; lo exige el código, no solo el prompt | A07, U13–U15 |
-| Datos de la planilla que no se pueden validar | Fechas imposibles o futuras y stock no numérico quedan marcados y se deriva | D01–D09, U16, U17 |
+| Datos de la planilla que no se pueden validar | Fechas imposibles o futuras y stock no numérico quedan marcados y se deriva, cite el modelo la fuente que cite | D01–D09, U16, U17, U19–U21 |
 | Google Sheets no disponible | No llama a la IA: avisa que no puede consultar y deriva; reintenta 3 veces | C04 (simulado) y 01/12 (real, hallazgo 7) |
 | Encabezado cambiado en la planilla | Corta con error: deriva y avisa por Telegram, en vez de decir «no encuentro tu pedido» | H8 §3 |
 | Modelo caído | Pasa al modelo de respaldo; si fallan los dos, respuesta de emergencia y derivación | C03 |
@@ -204,7 +204,7 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Instrucción maliciosa en el mensaje | El texto va como dato; sin fuente que lo respalde, el control deriva | A10 |
 | Registro que falla o se pisa | Append atómico de la API de Google, reintentos y aviso si no se guardó | C12 y ráfaga del 01/12 (10/10 conciliadas) |
 | Límite de pedidos de Gemini | El respaldo atiende; ninguna consulta quedó sin respuesta | prueba de carga |
-| Qdrant mal configurado al cargar políticas | La carga se corta antes de mezclar versiones; solo sigue si la colección todavía no existe | R1-correcciones (H2) |
+| Qdrant mal configurado al cargar políticas | La carga se corta antes de mezclar versiones; solo sigue si Qdrant responde que esa colección todavía no existe (un 404 cualquiera no alcanza) | R1-correcciones (H2), B01–B08 |
 | Cualquier otro error | Workflow de errores (`0-aviso-fallas.json`) que avisa por Telegram | R1-correcciones (H1) |
 
 **Lo que encontré probando** (detalle en `pruebas/`):
@@ -222,7 +222,8 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | Archivo | Qué prueba | Resultado |
 |---|---|---|
 | `pruebas/R01-recuperacion-2026-11-25.md` | Recuperación del fragmento correcto y cambio de versión (solo tabla de resultados) | 7/7 |
-| `pruebas/R03-recuperacion-2026-12-01.md` | La misma recuperación con 2 preguntas más y las respuestas completas en el `.json` | 9/9 |
+| `pruebas/R03-recuperacion-2026-12-01.md` | La misma recuperación con 2 preguntas más; el `.json` guarda fuente, similitud y comienzo de cada fragmento | 9/9 |
+| `pruebas/R04-recuperacion-2026-12-07.md` | Recuperación con la v3 de las políticas (Merlo abierto), más una pregunta nueva; incluye 4 consultas al asistente (`MERLO-v3-agente-2026-12-07.json`) | 10/10 |
 | `pruebas/N01-N11-normalizacion-2026-11-28.md` | Conexión y normalización sin IA | 11/11 |
 | `pruebas/A01-A12-agente-2026-11-29.md` | Decisiones del agente (histórica: después se corrigió la regla de stock, ver la nota del archivo) | 12/12 en su momento |
 | `pruebas/A01-A12-agente-2026-11-30.md` | Las mismas 12 después de corregir la regla de stock | 12/12 · 7 responder, 2 pedir dato, 3 derivar |
@@ -233,10 +234,11 @@ En la prueba de carga (`pruebas/CARGA-concurrencia-2026-11-30.md`) el respaldo a
 | `pruebas/CARGA-concurrencia-2026-11-30.md` | 5, 10 y 20 consultas simultáneas (sin las filas del Registro guardadas: ver la nota) | 35/35 respondidas |
 | `pruebas/C01-C14-controles-2026-11-29.md` | Repetidos, fallas, datos inválidos, ráfaga en paralelo | todas aprobadas (C12 tras un ajuste) |
 | `pruebas/R1-correcciones-2026-12-01.md` | Correcciones de la revisión: aviso de fallas, ingesta reproducible, teléfono ajeno, datos inválidos, avisos de Telegram | ver el archivo |
-| `pruebas/verificar-decision.test.js` | Control de la decisión sin IA: `node pruebas/verificar-decision.test.js` | 18/18 |
+| `pruebas/verificar-decision.test.js` | Control de la decisión sin IA: `node pruebas/verificar-decision.test.js` | 23/23 |
+| `pruebas/revisar-borrado.test.js` | Control del borrado en Qdrant sin Qdrant: `node pruebas/revisar-borrado.test.js` | 8/8 |
 | `pruebas/normalizar-datos-invalidos.test.js` | Normalización con datos inválidos, sin Sheets: `node pruebas/normalizar-datos-invalidos.test.js` | 9/9 |
 
-Las respuestas completas de cada prueba están en el `.json` del mismo nombre, salvo R01 (solo tabla), H8 (la batería está en `A01-A12-agente-2026-11-30-ahorro.json`; la conversación no se guardó y se reemplazó por CHARLA) y C01–C14 (en `C01-C12-controles-2026-11-29.json`).
+Las respuestas completas de cada prueba están en el `.json` del mismo nombre, salvo R01 (solo tabla), R03 y R04 (fuente, similitud y los primeros 140 caracteres de cada fragmento), H8 (la batería está en `A01-A12-agente-2026-11-30-ahorro.json`; la conversación no se guardó y se reemplazó por CHARLA) y C01–C14 (en `C01-C12-controles-2026-11-29.json`).
 
 Las pruebas nombran los archivos con los nombres de este repositorio. Los JSON de `workflows/` los generé con scripts de mi carpeta de trabajo (`generar-*.py`), que no se incluyen porque tienen los identificadores de mi instalación; los JSON son el resultado.
 
@@ -253,7 +255,7 @@ Hace falta: n8n (lo probé en 2.45, en Docker), Docker para Qdrant, una clave de
    ```
    El volumen guarda los datos aunque se reinicie el contenedor. Si usás otro nombre u otro host, cambiá la URL en el paso 2 **y** en el nodo «Configuración» del workflow 1 (tiene que ser la misma).
 2. **Credenciales en n8n**: «Gemini (PE3)» (Google Gemini API), «Qdrant local» (URL `http://megamas-qdrant:6333` y la clave del paso 1), «Google Sheets (PE3)» (OAuth2) y «Telegram Elon (PE3)». En los JSON los ids de credenciales dicen `REEMPLAZAR`: al importar, elegí la credencial en cada nodo.
-3. **Workflow de errores primero**: importá `workflows/0-aviso-fallas.json` y reemplazá `TU_CHAT_ID`. Conserva su id (`pe3AvisoFallas01`), que es el que los otros workflows tienen como «Error workflow»; si n8n le asigna otro, elegilo en *Settings → Error workflow* de los workflows 1, 2 y 3.
+3. **Workflow de errores primero**: importá `workflows/0-aviso-fallas.json`, reemplazá `TU_CHAT_ID` y publicalo (sin publicar, n8n no lo dispara). Conserva su id (`pe3AvisoFallas01`), que es el que los otros workflows tienen como «Error workflow»; si n8n le asigna otro, elegilo en *Settings → Error workflow* de los workflows 1, 2 y 3.
 4. **Planilla**: importá `workflows/auxiliares/crear-planilla.json` y ejecutalo una vez (crea la planilla con los datos de `datos/`). Reemplazá `TU_ID_DE_PLANILLA` en los workflows 2 y 3.
 5. **Telegram**: reemplazá `TU_CHAT_ID` en el workflow 3 (o desactivá los nodos de aviso).
 6. **Políticas**: importá y publicá el workflow 1 y cargá el documento. La primera vez la colección no existe y la carga lo informa (`borrado_anterior: primera carga`):
@@ -284,4 +286,4 @@ La memoria de la conversación es la simple de n8n (últimos 4 intercambios por 
 
 La idea salió de mi trabajo: las consultas de la tienda las respondo yo y muchas se repiten. Elegí el caso, definí qué tenía que hacer el asistente y, sobre todo, qué **no** tenía que hacer. Armé el recorrido del workflow (entrada, lectura del pedido, políticas, decisión, registro y aviso), cargué las políticas reales de la tienda y probé las respuestas con consultas como las que recibo.
 
-Para construirlo y pulirlo trabajé con dos asistentes de IA. Con **Claude** escribí el código de los nodos, armé las pruebas y fui encontrando las fallas que cuento en la sección 8. **Codex** hizo una revisión independiente antes de la entrega: encontró, entre otras cosas, que faltaba el workflow de errores en el paquete y que la carga en Qdrant no se podía reproducir con este README. Lo corregí antes de entregar. Las decisiones sobre el negocio, las políticas y qué se responde y qué se deriva fueron mías.
+Para construirlo y pulirlo trabajé con dos asistentes de IA. Con **Claude** escribí el código de los nodos, armé las pruebas y fui encontrando las fallas que cuento en la sección 8. **Codex** hizo una revisión independiente antes de la entrega: encontró, entre otras cosas, que faltaba el workflow de errores en el paquete y que la carga en Qdrant no se podía reproducir con este README. Lo corregí, y en una segunda revisión encontró dos huecos más en los controles (un 404 cualquiera se tomaba como «colección nueva» y una regla dependía de la fuente que citaba el modelo), que también corregí. Las decisiones sobre el negocio, las políticas y qué se responde y qué se deriva fueron mías.
