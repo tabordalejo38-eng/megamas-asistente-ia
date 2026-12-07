@@ -68,7 +68,7 @@ Chat de n8n / Webhook (simula WhatsApp)
   → ¿Pasa a una persona? → aviso por Telegram
 ```
 
-Las capturas están en `capturas/`. El canvas del asistente:
+Las capturas están en `capturas/`. El canvas del asistente (07/12, con notas que explican cada tramo):
 
 ![Canvas del asistente](capturas/3-asistente-canvas.png)
 
@@ -76,7 +76,7 @@ Una ejecución completa: «¿Puedo pagar en cuotas sin interés?». El agente us
 
 ![Ejecución con RAG, de cerca](capturas/3-ejecucion-agente-de-cerca.png)
 
-Las demás capturas: la misma ejecución entera (`3-ejecucion-responder-politica.png`), una consulta por el pedido 5102 con su código de seguimiento (`3-ejecucion-responder-pedido.png`), un pedido demorado que se deriva (`3-ejecucion-derivar-demorado.png`) y los canvas de los workflows 2 y 1. Son del 29/11: muestran esa versión, no los cambios posteriores. En la del pedido demorado, el nodo de Telegram aparece recorrido, pero ese aviso en realidad no llegaba; lo descubrí el 01/12 (sección 8, hallazgo 6).
+Las demás capturas: la misma ejecución entera (`3-ejecucion-responder-politica.png`), una consulta por el pedido 5102 con su código de seguimiento (`3-ejecucion-responder-pedido.png`), un pedido demorado que se deriva (`3-ejecucion-derivar-demorado.png`) y los canvas de los workflows 0, 1 y 2. Los canvas son del 07/12 y muestran la versión entregada, con las notas; las ejecuciones son del 29/11: muestran esa versión, no los cambios posteriores. En la del pedido demorado, el nodo de Telegram aparece recorrido, pero ese aviso en realidad no llegaba; lo descubrí el 01/12 (sección 8, hallazgo 6).
 
 ## 3. Las dos fuentes de datos
 

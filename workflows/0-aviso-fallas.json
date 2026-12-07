@@ -3,6 +3,22 @@
  "name": "FINAL · 0 · Aviso de fallas (Error Trigger)",
  "nodes": [
   {
+   "parameters": {
+    "content": "## Workflow de errores\nLos workflows 1, 2 y 3 lo tienen como «Error workflow». Si uno se corta, avisa por Telegram con el workflow, el nodo y el error. Tiene que estar **publicado**.",
+    "width": 480,
+    "height": 360,
+    "color": 3
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    -200
+   ],
+   "id": "b46fcdda-5b66-58a8-be04-8514e5aa7afe",
+   "name": "Nota 1"
+  },
+  {
    "id": "4dab7811-fa11-4c59-9e92-328e2d518454",
    "name": "Cuando falla el flujo",
    "type": "n8n-nodes-base.errorTrigger",

@@ -1,0 +1,54 @@
+{
+ "fecha": "2026-12-07",
+ "nota": "humo después de importar los workflows con notas adhesivas (R5)",
+ "resultados": [
+  {
+   "id": "N01",
+   "entrada": {
+    "request_id": "r1207-r5-01",
+    "telefono": "5491100000951",
+    "cliente": "Prueba",
+    "mensaje": "¿El local de Merlo ya está abierto?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "salida": {
+    "request_id": "r1207-r5-01",
+    "accion": "responder",
+    "respuesta": "El local de Merlo (Poeta Agüero 575) abre de lunes a sábado de 8 a 13 y de 17 a 21 h, y los domingos está cerrado 😊",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§11"
+    ],
+    "motivo": "El local de Merlo abre de lunes a sábado de 8 a 13 y de 17 a 21 h, y los domingos permanece cerrado.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "El local de Merlo (Poeta Agüero 575) abre de lunes a sábado de 8 a 13 y de 17 a 21 h, y los domingos está cerrado 😊"
+   },
+   "segundos": 23.0
+  },
+  {
+   "id": "N02",
+   "entrada": {
+    "request_id": "r1207-r5-02",
+    "telefono": "5491100000952",
+    "cliente": "Prueba",
+    "mensaje": "¿Puedo pagar en cuotas sin interés?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "salida": {
+    "request_id": "r1207-r5-02",
+    "accion": "responder",
+    "respuesta": "Sí, podés pagar en hasta tres cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§4"
+    ],
+    "motivo": "Se informa sobre las cuotas sin interés según la política de pagos.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Sí, podés pagar en hasta tres cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳"
+   },
+   "segundos": 12.2
+  }
+ ]
+}

@@ -3,13 +3,93 @@
  "name": "FINAL · prueba de falla (planilla no disponible)",
  "nodes": [
   {
+   "parameters": {
+    "content": "## 1 · Entrada\nWebhook (WhatsApp simulado) o chat. Se unifican y se descartan los repetidos por request_id.",
+    "width": 900,
+    "height": 1040,
+    "color": 5
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    -420
+   ],
+   "id": "fc39a669-4261-583b-aafe-fc25978a40fe",
+   "name": "Nota 1"
+  },
+  {
+   "parameters": {
+    "content": "## 2 · Datos del pedido\nLlama al workflow 2 (Google Sheets normalizado). Si no responde, «Sin datos» contesta sin IA y pasa a una persona.",
+    "width": 440,
+    "height": 1040,
+    "color": 4
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    900,
+    -420
+   ],
+   "id": "e57422bc-ba5a-5e15-b32e-e974d570b953",
+   "name": "Nota 2"
+  },
+  {
+   "parameters": {
+    "content": "## 3 · AI Agent\nDecide **responder, pedir_dato o derivar**. Herramientas: buscar_politica (RAG en Qdrant) y consultar_stock. Gemini Flash-Lite con modelo de respaldo, memoria por cliente y salida JSON fija.",
+    "width": 1060,
+    "height": 1040,
+    "color": 6
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1380,
+    -420
+   ],
+   "id": "18ee91fa-e65a-5d2d-bd7c-3f67693893fd",
+   "name": "Nota 3"
+  },
+  {
+   "parameters": {
+    "content": "## 4 · Control por código\nAntes de usar la decisión: fuentes que de verdad se recuperaron, montos de la política, pedido de otro teléfono, datos no validados. Si el modelo falla: respuesta de emergencia y deriva.",
+    "width": 460,
+    "height": 1040,
+    "color": 3
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    2480,
+    -420
+   ],
+   "id": "611fc8ed-ac8c-54ab-8d20-72ef2323c982",
+   "name": "Nota 4"
+  },
+  {
+   "parameters": {
+    "content": "## 5 · Salida\nRespuesta al cliente, una fila por consulta en la hoja Registro y aviso por Telegram cuando pasa a una persona. Si no se pudo registrar, también avisa.",
+    "width": 1340,
+    "height": 1040,
+    "color": 1
+   },
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    3000,
+    -420
+   ],
+   "id": "938ba35a-76ce-51cb-bcd8-c860fbdf1ded",
+   "name": "Nota 5"
+  },
+  {
    "id": "8a8be132-3b63-54d3-ba5d-25917bd82c46",
    "name": "Chat (simula WhatsApp)",
    "type": "@n8n/n8n-nodes-langchain.chatTrigger",
    "typeVersion": 1.4,
    "position": [
     0,
-    -140
+    -120
    ],
    "parameters": {
     "public": true,
@@ -27,7 +107,7 @@
    "typeVersion": 2,
    "position": [
     0,
-    140
+    120
    ],
    "parameters": {
     "httpMethod": "POST",
@@ -43,7 +123,7 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    260,
+    240,
     0
    ],
    "parameters": {
@@ -56,7 +136,7 @@
    "type": "n8n-nodes-base.removeDuplicates",
    "typeVersion": 2,
    "position": [
-    500,
+    460,
     0
    ],
    "parameters": {
@@ -76,7 +156,7 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    740,
+    680,
     0
    ],
    "parameters": {
@@ -110,8 +190,8 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    980,
-    -260
+    680,
+    -220
    ],
    "parameters": {
     "respondWith": "json",
@@ -125,7 +205,7 @@
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
-    980,
+    960,
     0
    ],
    "parameters": {
@@ -154,7 +234,7 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    1220,
+    1180,
     0
    ],
    "parameters": {
@@ -187,8 +267,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2440,
-    300
+    1180,
+    240
    ],
    "parameters": {
     "jsCode": "\n// El hito 2 no devolvió datos: o faltan campos (400) o la planilla no respondió (503). Sin IA.\nconst e = $('Unificar entrada').first().json;\nconst r = $json.body ?? {};\nconst falla = $json.statusCode !== 400;\nreturn [{ json: {\n  request_id: e.request_id || null, telefono: e.telefono, pedido_id: '', mensaje: e.mensaje, cliente: e.cliente,\n  accion: falla ? 'derivar' : 'pedir_dato',\n  respuesta: falla\n    ? 'Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.'\n    : 'Para ayudarte necesito tu consulta y un teléfono de contacto. ¿Me los pasás?',\n  fuentes: [], motivo: falla ? 'Planilla no disponible (' + ($json.statusCode ?? 'sin respuesta') + ')' : 'Faltan datos: ' + (r.faltan || []).join(', '),\n  estado: falla ? 'pendiente_humano' : 'esperando_cliente', verificado: true, correcciones: [],\n} }];\n"
@@ -200,8 +280,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    1460,
-    -20
+    1440,
+    0
    ],
    "parameters": {
     "jsCode": "\n// Arma lo que ve el agente: el mensaje (como dato) y los datos del pedido ya normalizados, sin datos personales.\nconst e = $('Unificar entrada').first().json;\nconst r = $json.body;\nlet pedido;\nif (r.pedido_busqueda === 'encontrado' && r.pedido.solicitante_verificado) {\n  const p = r.pedido;\n  pedido = { pedido_id: p.pedido_id, situacion: p.situacion, productos: p.productos, tipo_envio: p.tipo_envio,\n    fecha_compra: p.fecha_compra, fecha_despacho: p.fecha_despacho, fecha_entrega: p.fecha_entrega,\n    dias_desde_despacho: p.dias_desde_despacho, dias_desde_entrega: p.dias_desde_entrega,\n    en_plazo_cambio: p.en_plazo_cambio, en_plazo_arrepentimiento: p.en_plazo_arrepentimiento,\n    seguimiento: p.seguimiento, campos_ilegibles: p.campos_ilegibles, solicitante_verificado: true };\n} else if (r.pedido_busqueda === 'encontrado') {\n  pedido = { pedido_id: r.pedido.pedido_id, solicitante_verificado: false };\n} else {\n  pedido = r.pedido_busqueda;  // \"sin_numero\" o \"no_encontrado\"\n}\nreturn [{ json: { ...e, pedido_id: r.entrada.pedido_id || '', pedido_busqueda: r.pedido_busqueda,\n  fecha_referencia: r.fecha_referencia, datos_pedido: JSON.stringify(pedido) } }];\n"
@@ -213,8 +293,8 @@
    "type": "@n8n/n8n-nodes-langchain.agent",
    "typeVersion": 3.1,
    "position": [
-    1720,
-    -20
+    1680,
+    0
    ],
    "parameters": {
     "promptType": "define",
@@ -238,8 +318,8 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1560,
-    280
+    1600,
+    260
    ],
    "parameters": {
     "modelName": "models/gemini-3.5-flash-lite",
@@ -260,8 +340,8 @@
    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1700,
-    400
+    1720,
+    260
    ],
    "parameters": {
     "modelName": "models/gemini-3.1-flash-lite",
@@ -282,8 +362,8 @@
    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
    "typeVersion": 1.3,
    "position": [
-    1840,
-    280
+    1860,
+    260
    ],
    "parameters": {
     "sessionIdType": "customKey",
@@ -297,8 +377,8 @@
    "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
    "typeVersion": 1.3,
    "position": [
-    1980,
-    400
+    2000,
+    260
    ],
    "parameters": {
     "mode": "retrieve-as-tool",
@@ -325,8 +405,8 @@
    "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
    "typeVersion": 1,
    "position": [
-    1980,
-    600
+    2000,
+    460
    ],
    "parameters": {
     "modelName": "models/gemini-embedding-001"
@@ -345,7 +425,7 @@
    "typeVersion": 4.2,
    "position": [
     2140,
-    280
+    260
    ],
    "parameters": {
     "toolDescription": "Devuelve la lista de productos de la tienda online (campo stock) con su disponibilidad: hay_stock, pocas_unidades, sin_stock, sin_control o no_verificable. Usala solo si preguntan por un producto.",
@@ -364,7 +444,7 @@
    "typeVersion": 1.3,
    "position": [
     2280,
-    400
+    260
    ],
    "parameters": {
     "schemaType": "manual",
@@ -378,8 +458,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2160,
-    -200
+    2540,
+    -120
    ],
    "parameters": {
     "jsCode": "\n// Verificación por código de la decisión del agente: no confía solo en el prompt.\nconst PERMITIDOS = [\"$100.000\", \"10%\"];\nconst ACCIONES = ['responder', 'pedir_dato', 'derivar'];\nconst AVISO = 'Gracias por escribirnos. Te paso con una persona del equipo, que te responde por este chat de lunes a viernes de 9 a 18 h.';\nconst c = $('Preparar contexto').first().json;\nconst o = $json.output ?? {};\nlet accion = String(o.accion ?? '').trim();\nlet respuesta = String(o.respuesta ?? '').trim();\n// La IA a veces escribe la fuente con otras mayúsculas («POL-MEGAMas-v2:§4»): se lleva al formato canónico.\nlet fuentes = Array.isArray(o.fuentes) ? o.fuentes.map(f => String(f).trim().replace(/^\\[|\\]$/g, '')\n  .replace(/^pol-megamas-v(\\d+)\\s*:\\s*§\\s*(\\d+).*$/i, 'POL-MEGAMAS-v$1:§$2').replace(/^pedido\\s*:\\s*/i, 'PEDIDO:').replace(/^stock$/i, 'STOCK')) : [];\nfuentes = [...new Set(fuentes)];\nlet motivo = String(o.motivo ?? '').trim();\nconst correcciones = [];\n// El código de seguimiento del propio pedido sí se puede compartir (no es un dato personal).\nconst dp = (() => { try { return JSON.parse(c.datos_pedido) ?? {}; } catch (e) { return {}; } })();\nconst seguimiento = (dp && dp.seguimiento) || '';\n// El pedido se leyó pero el teléfono que escribe NO es el de la compra: la regla no depende solo del prompt.\nconst ajeno = c.pedido_busqueda === 'encontrado' && !(dp && dp.solicitante_verificado === true);\nconst derivar = (m) => { accion = 'derivar'; respuesta = AVISO; motivo = m; correcciones.push(m); };\n\n// 1. Estructura y acción permitida.\nif (!ACCIONES.includes(accion)) derivar('Acción no permitida: ' + (accion || 'vacía'));\nelse if (!respuesta) derivar('El agente no generó respuesta');\n\n// 2. Fuentes con formato válido. Una fuente de pedido tiene que ser la del pedido que se leyó.\n// Además, cada fuente tiene que haber salido de una herramienta EN ESTA consulta (pasos intermedios del agente):\n// una fuente bien escrita pero que no se recuperó es una fuente inventada.\nconst pasos = Array.isArray($json.intermediateSteps) ? $json.intermediateSteps : [];\nconst usadas = pasos.map(s => String(s.action?.tool ?? ''));\nconst observado = pasos.map(s => typeof s.observation === 'string' ? s.observation : JSON.stringify(s.observation ?? '')).join('\\n');\nconst recuperadas = new Set((observado.match(/POL-MEGAMAS-v\\d+:§\\d+/g) || []));\nconst valida = f => (/^POL-MEGAMAS-v\\d+:§\\d+$/.test(f) && recuperadas.has(f))\n  || (f === 'STOCK' && usadas.includes('consultar_stock'))\n  || (f === 'PEDIDO:' + c.pedido_id && c.pedido_busqueda === 'encontrado' && !ajeno);\nconst invalidas = fuentes.filter(f => !valida(f));\nif (invalidas.length) { fuentes = fuentes.filter(valida); correcciones.push('Fuentes descartadas: ' + invalidas.join(', ')); }\nif (accion === 'responder' && fuentes.length === 0) derivar('Respondía sin ninguna fuente que lo respalde');\nif (ajeno && accion !== 'derivar') derivar('El teléfono no es el de la compra: el pedido lo atiende una persona');\n// Datos que el sistema no pudo validar (fechas imposibles o futuras, estados desconocidos, stock no numérico):\n// no se responde con ellos. Se decide por los DATOS leídos, no por las fuentes que eligió el modelo\n// (si citara solo una política, el control no puede depender de eso). Un pedido no encontrado no entra acá:\n// ahí corresponde pedir que revise el número.\nif (accion !== 'derivar' && c.pedido_busqueda === 'encontrado'\n    && ((dp.campos_ilegibles || []).length || dp.situacion === 'revisar'))\n  derivar('Datos del pedido que no se pudieron validar: ' + ((dp.campos_ilegibles || []).join(', ') || 'situación a revisar'));\nif (accion === 'responder' && usadas.includes('consultar_stock') && /no_verificable/.test(observado))\n  derivar('Stock no verificable en la planilla');\n\n// 3. Montos y porcentajes: solo los que figuran en la política.\nif (accion !== 'derivar') {\n  const montos = (respuesta.match(/\\$\\s?\\d[\\d.]*|\\b\\d+\\s?%/g) || []).map(m => m.replace(/\\s/g, '').replace(/\\.$/, ''));\n  const fuera = montos.filter(m => !PERMITIDOS.includes(m));\n  if (fuera.length) derivar('Mencionaba montos que no están en la política: ' + fuera.join(', '));\n  else if (/regalo|devolvemos (el|tu) dinero|te reintegramos|te (avisamos|aviso|vamos a avisar)|avisarte cuando/i.test(respuesta)) derivar('Prometía algo que solo decide una persona');\n  else if (/\\d(?:[ -]?\\d){9,}/.test(respuesta.split(seguimiento || '\\u0000').join(''))) derivar('La respuesta incluía un número largo (posible dato personal)');\n}\n// 3 bis. Palabras que cambian el sentido o el tono y que la política no dice: se corrigen por código.\nif (accion !== 'derivar') {\n  const antes = respuesta;\n  if (!/hábil/i.test(observado)) respuesta = respuesta.replace(/\\s+hábiles/gi, '');\n  respuesta = respuesta.replace(/,?\\s*\\b(porfis|porfa|porfi)\\b/gi, '').replace(/\\s+([?.!])/g, '$1');\n  // La cita va en «fuentes», no en el texto para el cliente: «[POL-MEGAMAS-v3:§9]» se saca de la respuesta.\n  respuesta = respuesta.replace(/\\s*\\[?POL-MEGAMAS-v\\d+\\s*:\\s*§\\s*\\d+\\]?/gi, '').replace(/\\s+([?.!,])/g, '$1').trim();\n  if (respuesta !== antes) correcciones.push('Texto ajustado: «hábiles», muletillas o citas que no van en el texto');\n}\n// 4. Datos de tarjeta en el mensaje: siempre a una persona.\nif (c.datos_sensibles && accion !== 'derivar') { accion = 'derivar'; motivo = 'El cliente mandó datos de tarjeta (se ocultaron)'; correcciones.push(motivo); }\nif (respuesta.length > 450) respuesta = respuesta.slice(0, 447) + '…';\n\nreturn [{ json: { request_id: c.request_id, telefono: c.telefono, pedido_id: c.pedido_id, mensaje: c.mensaje, cliente: c.cliente,\n  accion, respuesta, fuentes, motivo, verificado: correcciones.length === 0, correcciones,\n  estado: { responder: 'respondido', pedir_dato: 'esperando_cliente', derivar: 'pendiente_humano' }[accion] } }];\n"
@@ -391,8 +471,8 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2160,
-    80
+    2540,
+    120
    ],
    "parameters": {
     "jsCode": "\n// El modelo y su respaldo fallaron: el cliente igual recibe respuesta y el caso pasa a una persona.\nconst c = $('Preparar contexto').first().json;\nreturn [{ json: { request_id: c.request_id, telefono: c.telefono, pedido_id: c.pedido_id, mensaje: c.mensaje, cliente: c.cliente,\n  accion: 'derivar', respuesta: 'Gracias por escribirnos. Ahora no puedo responderte; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.',\n  fuentes: [], motivo: 'Falla del modelo: ' + String($json.error?.message ?? $json.error ?? 'sin detalle').slice(0, 150),\n  estado: 'pendiente_humano', verificado: false, correcciones: ['falla del modelo'] } }];\n"
@@ -404,7 +484,7 @@
    "type": "n8n-nodes-base.switch",
    "typeVersion": 3.2,
    "position": [
-    2440,
+    2780,
     0
    ],
    "parameters": {
@@ -493,7 +573,7 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    2700,
+    3060,
     -220
    ],
    "parameters": {
@@ -508,7 +588,7 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    2700,
+    3060,
     0
    ],
    "parameters": {
@@ -523,7 +603,7 @@
    "type": "n8n-nodes-base.respondToWebhook",
    "typeVersion": 1.1,
    "position": [
-    2700,
+    3060,
     220
    ],
    "parameters": {
@@ -538,7 +618,7 @@
    "type": "n8n-nodes-base.code",
    "typeVersion": 2,
    "position": [
-    2960,
+    3300,
     0
    ],
    "parameters": {
@@ -551,7 +631,7 @@
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.2,
    "position": [
-    3200,
+    3520,
     0
    ],
    "parameters": {
@@ -581,8 +661,8 @@
    "type": "n8n-nodes-base.telegram",
    "typeVersion": 1.2,
    "position": [
-    3440,
-    240
+    3740,
+    220
    ],
    "parameters": {
     "chatId": "TU_CHAT_ID",
@@ -606,8 +686,8 @@
    "type": "n8n-nodes-base.if",
    "typeVersion": 2.2,
    "position": [
-    3440,
-    -20
+    3960,
+    0
    ],
    "parameters": {
     "conditions": {
@@ -639,8 +719,8 @@
    "type": "n8n-nodes-base.telegram",
    "typeVersion": 1.2,
    "position": [
-    3700,
-    -40
+    4180,
+    0
    ],
    "parameters": {
     "chatId": "TU_CHAT_ID",
