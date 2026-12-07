@@ -1,6 +1,6 @@
 # Asistente de consultas de la tienda online de MegaMas
 
-Proyecto final · AI Automation (Coderhouse, comisión 97435) · Alejo Taborda · Versión 1.0, diciembre de 2026 (etiqueta `v1.0` del repositorio)
+Proyecto final · AI Automation (Coderhouse, comisión 97435) · Alejo Taborda · Versión 1.1, diciembre de 2026 (etiqueta `v1.1` del repositorio)
 
 Trabajo en MegaMas, una cadena de bazares de Argentina. Las consultas de la tienda online (megamas.com.ar) llegan por WhatsApp y las contesto yo, a mano. Casi siempre son las mismas: si el envío es gratis, cuántas cuotas hay, si se puede retirar en un local, dónde está un pedido. Este proyecto es un asistente que las contesta solo cuando puede y me las pasa cuando no.
 
@@ -49,7 +49,7 @@ Con V = 3 da unas 93 consultas por mes; con V = 5, unas 80, y con V = 10, unas 7
 | Temporada alta (150 por mes) | 75 h × 5 = US$ 375 | 150 + 50 = US$ 200 | **+88 %** |
 | Sumando los locales (600 por mes) | 300 h × 5 = US$ 1.500 | 150 + 55 = US$ 205 | **+631 %** |
 
-Son estimaciones, sin impuestos ni descuento financiero, y suponen que el tiempo que libero lo uso en otra cosa. Con otro valor de hora cambian los porcentajes, pero no la conclusión.
+Son estimaciones, sin impuestos ni descuento financiero, y suponen que el tiempo que libero lo uso en otra cosa. Probé también con US$ 3 y US$ 10 la hora: cambian los porcentajes, pero no la conclusión. Con valores mucho más bajos (menos de US$ 1,11 la hora) ni la temporada alta se pagaría.
 
 **Mi conclusión.** Con el volumen de hoy **no se paga en 6 meses**. Lo que gano es responder fuera de horario y que ninguna consulta quede sin contestar. Donde de verdad conviene es en temporada alta o si se suman los WhatsApp de los locales. Y aun con mucho volumen, la IA sigue siendo barata: lo caro es tener un servidor preparado (sección 11).
 
@@ -90,7 +90,7 @@ Una ejecución completa: «¿Puedo pagar en cuotas sin interés?». El agente us
 
 ![Ejecución con RAG, de cerca](capturas/3-ejecucion-agente-de-cerca.png)
 
-En la carpeta también están la misma ejecución entera, una consulta por el pedido 5102 con su código de seguimiento, un pedido demorado que me pasa a mí (y me llegó el aviso por Telegram) y los canvas de los workflows 0, 1 y 2. Todas las capturas son del 07/12 y muestran la versión que entrego.
+En la carpeta también están la misma ejecución entera, una consulta por el pedido 5102 con su código de seguimiento, un pedido demorado que me pasa a mí (y me llegó el aviso por Telegram) y los canvas de los workflows 0, 1 y 2. Todas las capturas son del 07/12 y muestran la versión que entrego. Para que los resultados se puedan comparar con los del 29/11, en esas tres consultas fijé la fecha de referencia en el 28/11 (el pedido demorado lo es respecto de esa fecha). Las entradas, las respuestas y el número de ejecución de cada captura están en `pruebas/CAPTURAS-ejecuciones-2026-12-07.json`.
 
 ## 3. Las dos fuentes de datos
 
@@ -101,7 +101,7 @@ Las cruzo a propósito: si el teléfono que escribe no es el de la compra, el as
 
 **Ordenar los datos sin IA** (workflow 2). En la planilla, los datos vienen como los carga cada uno: fechas como `20/11/2026` o `24/11/26`, montos como `$ 655.550,00` o `95490`, estados como `paid`, `PAGADO` o `entregado`. Antes de que los vea la IA, los paso todos al mismo formato. Con eso calculo, con reglas fijas, cómo está el pedido (preparando, en camino, **demorado** si pasaron más de 7 días desde el despacho, entregado, etc.) y si todavía está en plazo de cambio (30 días) o de arrepentimiento (10 días). Prefiero que estas cuentas las haga el código y no la IA, porque así siempre dan igual.
 
-Si un dato no tiene sentido (una fecha que no existe, como el 31/02, o un stock de `-3`), no lo tomo como bueno: el pedido queda marcado para revisar y el asistente me pasa la consulta. Las columnas de cada hoja están en `datos/`.
+Si un dato no tiene sentido, no lo tomo como bueno. Una fecha que no existe (como el 31/02) o una entrega anterior al despacho dejan el **pedido** marcado para revisar; un **stock** que no es un número válido (como `-3`) queda como «no verificable». En los dos casos el asistente me pasa la consulta. Las columnas de cada hoja están en `datos/`.
 
 ## 4. RAG
 
@@ -234,7 +234,7 @@ La regla general: si algo no anda, el asistente no inventa. Dice que no puede co
 4. **Encabezado cambiado**: con `xx` en lugar de `pedido_id`, el asistente le decía al cliente «no encuentro tu pedido», un dato falso. Ahora distingue «el pedido no está» de «no pude leer la planilla».
 5. **Memoria cara**: el asistente se acordaba de demasiado (también de todo lo que había buscado) y lo volvía a mandar en cada mensaje, lo que encarecía cada consulta. Lo limité a los últimos 4 intercambios. En una misma charla de 6 mensajes, el sexto pasó a usar menos de la mitad de texto: de 16.790 a 7.552 tokens.
 6. **Los avisos por Telegram no llegaban** (lo encontramos en la revisión del 01/12). Un simple guion bajo en el texto (como el de `request_id`) hacía que Telegram rechazara el mensaje por el formato. Y como el nodo seguía de largo aunque fallara, no me enteraba: 33 avisos nunca llegaron. Cambié el formato del mensaje y lo probé con una consulta real que me pasó a mí (llegaron los dos avisos) y con un error a propósito (llegó el aviso de fallas).
-7. **Se venció el acceso de Google** (01/12): el permiso de n8n para leer la planilla venció solo. El asistente hizo lo correcto: no inventó datos, dijo que no podía consultar y derivó. La reconecté y todo volvió a andar. Para usarlo de verdad habría que usar un tipo de acceso que no venza (una cuenta de servicio de Google) y estar atento a ese aviso.
+7. **Se cortó el acceso a Google** (01/12): el permiso de n8n para leer la planilla dejó de funcionar (Google respondió que estaba revocado o vencido, sin decir cuál de las dos). El asistente hizo lo correcto: no inventó datos, dijo que no podía consultar y derivó. La reconecté y todo volvió a andar. Para usarlo de verdad habría que usar un tipo de acceso que no venza (una cuenta de servicio de Google) y estar atento a ese aviso.
 8. **Cambiar una instrucción rompió otra** (01/12): cuando le agregué al asistente «si un dato no se pudo validar, pasá la consulta», empezó a pasarme también los pedidos que no existen, en vez de pedirle al cliente que revise el número (3 de 4 veces). La reescribí más precisa y volvió a pedir el dato (4 de 4). Desde ahí, cada vez que cambio las instrucciones repito todas las pruebas.
 
 ## 9. Pruebas
@@ -274,7 +274,11 @@ Hace falta: n8n (lo probé en 2.45, en Docker), Docker para Qdrant, una clave de
      -v "$HOME/qdrant-data:/qdrant/storage" -e QDRANT__SERVICE__API_KEY=<una-clave> qdrant/qdrant:v1.15.4
    ```
    El volumen guarda los datos aunque se reinicie el contenedor. Si usás otro nombre u otro host, cambiá la URL en el paso 2 **y** en el nodo «Configuración» del workflow 1 (tiene que ser la misma).
-2. **Credenciales en n8n**: «Gemini (PE3)» (Google Gemini API), «Qdrant local» (URL `http://megamas-qdrant:6333` y la clave del paso 1), «Google Sheets (PE3)» (OAuth2) y «Telegram Elon (PE3)». En los JSON los ids de credenciales dicen `REEMPLAZAR`: al importar, elegí la credencial en cada nodo.
+2. **Credenciales en n8n**: «Gemini (PE3)» (Google Gemini API), «Qdrant local» (URL `http://megamas-qdrant:6333` y la clave del paso 1), «Google Sheets (PE3)» (OAuth2) y «Telegram Elon (PE3)». En los JSON los ids de credenciales dicen `REEMPLAZAR`: al importar, elegí la credencial en cada nodo. Qué acceso necesita cada una (usá recursos de prueba, no los reales):
+   - **Gemini**: una clave de la API de Gemini (Google AI Studio). La usan el modelo y los embeddings.
+   - **Qdrant**: la clave del paso 1. Da acceso completo a esa instancia, por eso Qdrant escucha solo en `127.0.0.1`. La carga de políticas borra y escribe en la colección `politicas_megamas`; el asistente solo la lee.
+   - **Google Sheets**: una cuenta de Google que pueda crear una planilla y leer y escribir en ella. El auxiliar la crea, el workflow 2 lee las hojas Pedidos y Stock, y el 3 agrega filas en Registro.
+   - **Telegram**: el token de un bot creado con BotFather y tu chat id; mandale /start al bot para que pueda escribirte.
 3. **Workflow de errores primero**: importá `workflows/0-aviso-fallas.json`, reemplazá `TU_CHAT_ID` y publicalo (sin publicar, n8n no lo dispara). Conserva su id (`pe3AvisoFallas01`), que es el que los otros workflows tienen como «Error workflow»; si n8n le asigna otro, elegilo en *Settings → Error workflow* de los workflows 1, 2 y 3.
 4. **Planilla**: importá `workflows/auxiliares/crear-planilla.json` y ejecutalo una vez (crea la planilla con los datos de `datos/`). Reemplazá `TU_ID_DE_PLANILLA` en los workflows 2 y 3.
 5. **Telegram**: reemplazá `TU_CHAT_ID` en el workflow 3 (o desactivá los nodos de aviso).
