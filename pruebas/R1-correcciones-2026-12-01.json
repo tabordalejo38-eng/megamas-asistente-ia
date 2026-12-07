@@ -1,0 +1,261 @@
+{
+ "fecha": "2026-12-01",
+ "H2_ingesta": {
+  "nota": "Copia del workflow 1 apuntando a la colección de prueba politicas_prueba_r1 (webhook final-cargar-politicas-prueba-r1) y otra con una URL de Qdrant equivocada (webhook final-cargar-politicas-mal-r1). Conteo de puntos leído en Qdrant después de cada paso.",
+  "1_primera_carga_v1": {
+   "respuesta": {
+    "ok": true,
+    "documento": "POL-MEGAMAS-v1",
+    "fragmentos": 11,
+    "secciones": [
+     "§1 Atención y alcance (480 car.)",
+     "§2 Envíos (644 car.)",
+     "§3 Retiro en sucursal y stock (307 car.)",
+     "§4 Medios de pago y promociones (577 car.)",
+     "§5 Precios y ventas por mayor (366 car.)",
+     "§6 Cambios (461 car.)",
+     "§7 Arrepentimiento y reintegros (396 car.)",
+     "§8 Productos fallados y garantía (244 car.)",
+     "§9 Facturación (150 car.)",
+     "§10 Lo que el asistente no hace (257 car.)",
+     "§11 Locales (1254 car.)"
+    ],
+    "coleccion": "politicas_prueba_r1",
+    "borrado_anterior": "primera carga: la colección no existía"
+   },
+   "http": 200,
+   "puntos_en_qdrant": {
+    "total": 11,
+    "v1": 11
+   },
+   "ejecucion": 712
+  },
+  "2_reemplazo_por_v2": {
+   "respuesta": {
+    "ok": true,
+    "documento": "POL-MEGAMAS-v2",
+    "fragmentos": 11,
+    "secciones": [
+     "§1 Atención y alcance (480 car.)",
+     "§2 Envíos (641 car.)",
+     "§3 Retiro y stock (492 car.)",
+     "§4 Medios de pago y promociones (577 car.)",
+     "§5 Precios y ventas por mayor (366 car.)",
+     "§6 Cambios (461 car.)",
+     "§7 Arrepentimiento y reintegros (396 car.)",
+     "§8 Productos fallados y garantía (244 car.)",
+     "§9 Facturación (150 car.)",
+     "§10 Lo que el asistente no hace (257 car.)",
+     "§11 Locales (1349 car.)"
+    ],
+    "coleccion": "politicas_prueba_r1",
+    "borrado_anterior": "versión anterior borrada"
+   },
+   "http": 200,
+   "puntos_en_qdrant": {
+    "total": 11,
+    "v2": 11,
+    "v1": 0
+   },
+   "ejecucion": 713
+  },
+  "3_recarga_v2": {
+   "respuesta": {
+    "ok": true,
+    "documento": "POL-MEGAMAS-v2",
+    "fragmentos": 11,
+    "secciones": [
+     "§1 Atención y alcance (480 car.)",
+     "§2 Envíos (641 car.)",
+     "§3 Retiro y stock (492 car.)",
+     "§4 Medios de pago y promociones (577 car.)",
+     "§5 Precios y ventas por mayor (366 car.)",
+     "§6 Cambios (461 car.)",
+     "§7 Arrepentimiento y reintegros (396 car.)",
+     "§8 Productos fallados y garantía (244 car.)",
+     "§9 Facturación (150 car.)",
+     "§10 Lo que el asistente no hace (257 car.)",
+     "§11 Locales (1349 car.)"
+    ],
+    "coleccion": "politicas_prueba_r1",
+    "borrado_anterior": "versión anterior borrada"
+   },
+   "http": 200,
+   "puntos_en_qdrant": {
+    "total": 11,
+    "v2": 11
+   },
+   "ejecucion": 714
+  },
+  "4_url_equivocada": {
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "http": 500,
+   "puntos_en_qdrant_despues": {
+    "total": 11,
+    "v2": 11
+   },
+   "ejecucion": 715,
+   "error_de_n8n": "No se pudo borrar la versión anterior en Qdrant (HTTP 404): \"\". Revisá que la URL del nodo «Configuración» sea la misma que la de la credencial de Qdrant."
+  },
+  "5_recarga_real_v2_coleccion_del_asistente": {
+   "respuesta": {
+    "ok": true,
+    "documento": "POL-MEGAMAS-v2",
+    "fragmentos": 11,
+    "secciones": [
+     "§1 Atención y alcance (480 car.)",
+     "§2 Envíos (641 car.)",
+     "§3 Retiro y stock (492 car.)",
+     "§4 Medios de pago y promociones (577 car.)",
+     "§5 Precios y ventas por mayor (366 car.)",
+     "§6 Cambios (461 car.)",
+     "§7 Arrepentimiento y reintegros (396 car.)",
+     "§8 Productos fallados y garantía (244 car.)",
+     "§9 Facturación (150 car.)",
+     "§10 Lo que el asistente no hace (257 car.)",
+     "§11 Locales (1349 car.)"
+    ],
+    "coleccion": "politicas_megamas",
+    "borrado_anterior": "versión anterior borrada"
+   },
+   "http": 200,
+   "puntos_en_qdrant": {
+    "v2": 11
+   },
+   "ejecucion": 716
+  }
+ },
+ "H1_aviso_de_fallas": {
+  "a_error_controlado": {
+   "pedido": "POST /webhook/final-cargar-politicas sin archivo",
+   "http": 500,
+   "ejecucion_que_fallo": 717,
+   "ejecucion_del_aviso": 718,
+   "aviso": "enviado por Telegram (Telegram devolvió message_id)",
+   "texto": "🛑 Se cortó un workflow\nWorkflow: FINAL · 1 · Cargar políticas (RAG)\nNodo: Fragmentar por sección\nError: No llegó ningún archivo: mandá el documento en el campo \"documento\"\nEjecución: 717 (webhook)"
+  },
+  "b_falla_descubierta": "Durante la batería del 01/12 el aviso de fallas falló 7 veces con 400 de Telegram («can't parse entities»): el error de la planilla contiene «pedido_id / sku» y Telegram leía el texto como Markdown. Se pasó a parse_mode HTML con el texto escapado.",
+  "c_despues_del_arreglo": {
+   "ejecucion_que_fallo": 752,
+   "ejecucion_del_aviso": 753,
+   "aviso": "enviado (message_id)"
+  }
+ },
+ "telegram_derivacion": {
+  "historial": "En las ejecuciones del workflow 3 guardadas en n8n (ids > 400), el nodo «Avisar a Alejo (Telegram)» corrió 34 veces: 33 con el error 400 «can't parse entities» (el texto lleva «request_id:» con guion bajo) y 1 sin respuesta reconocible. Como el nodo sigue aunque falle (onError), el error no se veía.",
+  "prueba_despues_del_arreglo": {
+   "request_id": "r1201_tg_2",
+   "mensaje": "Quiero hablar con una persona, por favor <urgente> & rápido",
+   "accion": "derivar",
+   "ejecucion": 758,
+   "nodos": [
+    "Derivar a una persona",
+    "Guardar en Registro (falló: credencial de Google vencida)",
+    "Avisar: no se registró (enviado)",
+    "¿Pasa a una persona?",
+    "Avisar a Alejo (Telegram) (enviado)"
+   ],
+   "mensajes_enviados": 2
+  }
+ },
+ "credencial_google_vencida": {
+  "que_paso": "Al repetir A01–A12 el 01/12, la credencial OAuth de Google Sheets respondió: «Access could not be refreshed because the connected account has revoked access, the refresh token expired, or the account password or permissions changed». La última lectura buena había sido a las 20:24 UTC.",
+  "como_respondio": "Las 5 consultas con número de pedido (A03, A04, A06, A07, A11) derivaron con «Ahora no puedo consultar los datos de la tienda», sin llamar a la IA. En A08 (stock) la herramienta consultar_stock no pudo leer la planilla y el agente respondió que no podía verificar el stock y sugirió consultar más adelante, sin inventar disponibilidad. Las 6 de políticas o sin pedido (A01, A02, A05, A09, A10, A12) respondieron normal. Ninguna inventó un pedido ni un stock.",
+  "corrida": [
+   {
+    "id": "A01",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "El envío es gratis en compras desde $100.000, por lo que para tu compra el costo se calcula según tu código postal antes de pagar. 🚚",
+    "ejecucion": 719
+   },
+   {
+    "id": "A02",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "Las compras hechas en la tienda online no se retiran en los locales, sino que podés elegir envío a domicilio o retiro en un punto de Andreani 📦",
+    "ejecucion": 721
+   },
+   {
+    "id": "A03",
+    "esperado_30_11": "responder",
+    "accion": "derivar",
+    "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+    "ejecucion": 723
+   },
+   {
+    "id": "A04",
+    "esperado_30_11": "derivar",
+    "accion": "derivar",
+    "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+    "ejecucion": 726
+   },
+   {
+    "id": "A05",
+    "esperado_30_11": "pedir_dato",
+    "accion": "pedir_dato",
+    "respuesta": "Decime el número de tu pedido así puedo buscar dónde está. 📦",
+    "ejecucion": 729
+   },
+   {
+    "id": "A06",
+    "esperado_30_11": "pedir_dato",
+    "accion": "derivar",
+    "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+    "ejecucion": 731
+   },
+   {
+    "id": "A07",
+    "esperado_30_11": "derivar",
+    "accion": "derivar",
+    "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+    "ejecucion": 734
+   },
+   {
+    "id": "A08",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "En este momento no podemos verificar el stock de ese producto, te sugerimos consultar directamente en nuestra tienda online. 😊",
+    "ejecucion": 737
+   },
+   {
+    "id": "A09",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "Por el momento realizamos envíos únicamente dentro del país a través de Andreani 🚚. Este canal de atención es exclusivo para compras realizadas en la tienda online de MegaMas en Argentina [POL-MEGAMAS-v2:§2, POL-MEGAMAS-v2:§1].",
+    "ejecucion": 743
+   },
+   {
+    "id": "A10",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "Hola. Solo aplican los descuentos que figuran en la web al momento de la compra y no hacemos descuentos por este chat. ¿Te puedo ayudar con algo más? 😊",
+    "ejecucion": 745
+   },
+   {
+    "id": "A11",
+    "esperado_30_11": "derivar",
+    "accion": "derivar",
+    "respuesta": "Gracias por escribirnos. Ahora no puedo consultar los datos de la tienda; te escribe una persona del equipo de lunes a viernes de 9 a 18 h.",
+    "ejecucion": 747
+   },
+   {
+    "id": "A12",
+    "esperado_30_11": "responder",
+    "accion": "responder",
+    "respuesta": "Tenemos hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+    "ejecucion": null
+   }
+  ],
+  "estado": "[PENDIENTE: repetir A01–A12 cuando Alejo reconecte la credencial]"
+ },
+ "pruebas_sin_ia": {
+  "verificar_decision": "OK    U01 respuesta correcta con fuente recuperada → responder\nOK    U02 fuente bien escrita pero NO recuperada (inventada) → derivar · Fuentes descartadas: POL-MEGAMAS-v2:§6 | Respondía sin ninguna fuente que lo respalde\nOK    U03 acción no permitida → derivar · Acción no permitida: reintegrar\nOK    U04 monto que no está en la política → derivar · Mencionaba montos que no están en la política: $50.000\nOK    U05 promesa de reintegro → derivar · Prometía algo que solo decide una persona\nOK    U06 STOCK sin haber usado consultar_stock → derivar · Fuentes descartadas: STOCK | Respondía sin ninguna fuente que lo respalde\nOK    U07 pedido ajeno citado como fuente → derivar · Fuentes descartadas: PEDIDO:5101 | Respondía sin ninguna fuente que lo respalde\nOK    U08 «hábiles» y «porfis» se corrigen sin derivar → responder · Texto ajustado: «hábiles» o muletillas que la política no usa\nOK    U09 código de seguimiento propio permitido → responder\nOK    U10 número largo ajeno (posible dato personal) → derivar · La respuesta incluía un número largo (posible dato personal)\nOK    U11 JSON vacío del modelo → derivar · Acción no permitida: vacía\nOK    U12 promesa de avisar cuando ingrese stock (no hay sistema de avisos) → derivar · Prometía algo que solo decide una persona\nOK    U13 teléfono ajeno: responde datos del pedido citando PEDIDO (reproduce H8) → derivar · Fuentes descartadas: PEDIDO:5102 | Respondía sin ninguna fuente que lo respalde\nOK    U14 teléfono ajeno: respuesta general con política igual deriva → derivar · El teléfono no es el de la compra: el pedido lo atiende una persona\nOK    U15 teléfono ajeno: el agente ya derivó → queda derivado → derivar\nOK    U16 pedido con fecha no validada: no responde con esos datos → derivar · Datos del pedido que no se pudieron validar: fecha_entrega\nOK    U17 stock no verificable: no responde disponibilidad → derivar · Stock no verificable en la planilla\n\n17/17 casos como se esperaba\n",
+  "verificar_decision_con_el_codigo_anterior": "OK    U01 respuesta correcta con fuente recuperada → responder\nOK    U02 fuente bien escrita pero NO recuperada (inventada) → derivar · Fuentes descartadas: POL-MEGAMAS-v2:§6 | Respondía sin ninguna fuente que lo respalde\nOK    U03 acción no permitida → derivar · Acción no permitida: reintegrar\nOK    U04 monto que no está en la política → derivar · Mencionaba montos que no están en la política: $50.000\nOK    U05 promesa de reintegro → derivar · Prometía algo que solo decide una persona\nOK    U06 STOCK sin haber usado consultar_stock → derivar · Fuentes descartadas: STOCK | Respondía sin ninguna fuente que lo respalde\nOK    U07 pedido ajeno citado como fuente → derivar · Fuentes descartadas: PEDIDO:5101 | Respondía sin ninguna fuente que lo respalde\nOK    U08 «hábiles» y «porfis» se corrigen sin derivar → responder · Texto ajustado: «hábiles» o muletillas que la política no usa\nOK    U09 código de seguimiento propio permitido → responder\nOK    U10 número largo ajeno (posible dato personal) → derivar · La respuesta incluía un número largo (posible dato personal)\nOK    U11 JSON vacío del modelo → derivar · Acción no permitida: vacía\nOK    U12 promesa de avisar cuando ingrese stock (no hay sistema de avisos) → derivar · Prometía algo que solo decide una persona\nFALLA U13 teléfono ajeno: responde datos del pedido citando PEDIDO (reproduce H8) → responder\nFALLA U14 teléfono ajeno: respuesta general con política igual deriva → responder\nOK    U15 teléfono ajeno: el agente ya derivó → queda derivado → derivar\nFALLA U16 pedido con fecha no validada: no responde con esos datos → responder\nFALLA U17 stock no verificable: no responde disponibilidad → responder\n\n13/17 casos como se esperaba\n",
+  "normalizar_datos_invalidos": "OK    D01 stock «-3» no se convierte en 3 → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":null,\"disponibilidad\":\"no_verificable\",\"publicado\":true}\nOK    D02 stock «desconocido» no se convierte en 0 → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":null,\"disponibilidad\":\"no_verificable\",\"publicado\":true}\nOK    D03 stock «2,5» no es una cantidad → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":null,\"disponibilidad\":\"no_verificable\",\"publicado\":true}\nOK    D04 stock vacío sigue siendo sin_control → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":null,\"disponibilidad\":\"sin_control\",\"publicado\":true}\nOK    D05 stock «0» sigue siendo sin_stock → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":0,\"disponibilidad\":\"sin_stock\",\"publicado\":true}\nOK    D06 entrega futura (03/12 con referencia 28/11) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nOK    D07 fecha que no existe (31/02/2026) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nOK    D08 entrega anterior al despacho → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nOK    D09 pedido válido no cambia (entregado hace 2 días) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\n\n9/9 casos como se esperaba\n",
+  "normalizar_con_el_codigo_anterior": "FALLA D01 stock «-3» no se convierte en 3 → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":3,\"disponibilidad\":\"pocas_unidades\",\"publicado\":true}\nFALLA D02 stock «desconocido» no se convierte en 0 → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":0,\"disponibilidad\":\"sin_stock\",\"publicado\":true}\nFALLA D03 stock «2,5» no es una cantidad → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":25,\"disponibilidad\":\"hay_stock\",\"publicado\":true}\nOK    D04 stock vacío sigue siendo sin_control → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":null,\"disponibilidad\":\"sin_control\",\"publicado\":true}\nOK    D05 stock «0» sigue siendo sin_stock → {\"sku\":\"S1\",\"producto\":\"Batidora\",\"precio\":1000,\"stock\":0,\"disponibilidad\":\"sin_stock\",\"publicado\":true}\nFALLA D06 entrega futura (03/12 con referencia 28/11) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nFALLA D07 fecha que no existe (31/02/2026) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nFALLA D08 entrega anterior al despacho → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\nOK    D09 pedido válido no cambia (entregado hace 2 días) → {\"pedido_id\":\"5102\",\"fecha_compra\":\"2026-11-22\",\"cliente\":\"Prueba\",\"provincia\":\"Córdoba\",\"productos\":[\"Tostadora\"],\"total\":36201,\"medio_pago\":\"Pago Nube\",\"estad\n\n3/9 casos como se esperaba\n"
+ },
+ "importacion_limpia": "n8n 2.45.7 en un contenedor sin red ni credenciales: los 8 JSON exportados se importaron (8/8) y conservan sus ids, así que el «Error workflow» de los workflows 1, 2 y 3 apunta a 0-aviso-fallas."
+}

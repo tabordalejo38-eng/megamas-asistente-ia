@@ -25,6 +25,8 @@ En plata el cambio es chico (la consulta cuesta ~US$ 0,0015), pero menos tokens 
 
 **Se descartó** bajar los fragmentos de 3 a 2: ahorraría ~700 tokens por consulta, pero la prueba de recuperación R01 se aprobó con 3 y bajar la calidad de la respuesta por centavos no conviene.
 
+> **Nota agregada el 01/12/2026 (revisión independiente, hallazgo H4).** La conversación de 6 mensajes de esta tabla no quedó guardada: las cifras «~13.700» y «~6.800» no tienen respaldo en un archivo. La comparación controlada, con la misma conversación en las dos versiones y los tokens de cada llamada, está en `CHARLA-tokens-2026-12-01.md`: el 6.º mensaje pasa de 16.790 a 7.552 tokens (−55 %). Lo de «N01–N11 idénticas» vale sin comparar el stock, que desde el hito 4 se lee solo si se pide.
+
 ## 2. Demoras del modelo (sin resolver en n8n)
 
 **Qué se encontró.** La mayoría de las respuestas tardan 3 a 5 s, pero hoy hubo llamadas a Gemini de **90, 108 y 137 s**, sin error: el servicio tarda y n8n espera. Para un cliente de WhatsApp es demasiado.

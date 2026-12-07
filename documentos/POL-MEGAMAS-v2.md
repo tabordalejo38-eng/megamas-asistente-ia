@@ -2,7 +2,7 @@
 id: POL-MEGAMAS
 version: v2
 fecha: 2026-11-28
-estado: REVISADO por Alejo el 25/11/2026; v2 del 28/11/2026 con datos de Alejo (puntos de retiro de Andreani y local de Merlo)
+estado: REVISADO por Alejo el 25/11/2026; v2 del 28/11/2026 con datos de Alejo (puntos de retiro de Andreani y local de Merlo); corrección de redacción el 01/12/2026: §1 aclara que el local de Merlo es el undécimo, en apertura (no cambia ninguna regla)
 origen: páginas públicas de megamas.com.ar consultadas el 25/11/2026 (/como-comprar, /envios-y-devoluciones, /preguntas-frecuentes, /sucursales) y notas internas de la tienda online. Horario de atención, plazo de cambios y mínimo de cuotas: confirmados por Alejo el 25/11/2026 (no figuran o difieren en la web).
 uso: base de conocimiento del asistente de consultas (RAG). Cada sección «§» es un fragmento que se indexa por separado.
 ---
@@ -10,7 +10,7 @@ uso: base de conocimiento del asistente de consultas (RAG). Cada sección «§»
 # Políticas de la tienda online de MegaMas
 
 ## §1 Atención y alcance
-MegaMas es una cadena de bazares con diez locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza, y tienda online en megamas.com.ar.
+MegaMas es una cadena de bazares con diez locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza, más uno en apertura en Merlo (San Luis), y tienda online en megamas.com.ar.
 Este canal atiende consultas sobre compras en la tienda online: envíos, pagos, cambios, devoluciones y pedidos.
 Una persona del equipo responde de lunes a viernes de 9 a 18 h. Fuera de ese horario, el asistente responde lo que puede y deja registrado lo que necesita a una persona.
 Las compras hechas en un local se resuelven en ese local.

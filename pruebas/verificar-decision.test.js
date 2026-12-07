@@ -1,4 +1,4 @@
-// Prueba del nodo «Verificar decisión» sin IA: toma el código tal como está en workflows/agente.json
+// Prueba del nodo «Verificar decisión» sin IA: toma el código tal como está en workflows/3-asistente-agente.json
 // y lo ejecuta con salidas del agente preparadas a mano (casos difíciles de provocar con el modelo real).
 // Uso: node pruebas/verificar-decision.test.js
 const fs = require('fs'), path = require('path');
@@ -7,7 +7,11 @@ const codigo = wf.nodes.find(n => n.name === 'Verificar decisión').parameters.j
 
 const contexto = { request_id: 'u-1', telefono: '5491100000102', pedido_id: '5102', pedido_busqueda: 'encontrado',
   mensaje: 'x', cliente: 'Prueba', datos_sensibles: false,
-  datos_pedido: JSON.stringify({ pedido_id: '5102', seguimiento: 'PRUEBA0000005102' }) };
+  datos_pedido: JSON.stringify({ pedido_id: '5102', situacion: 'en_camino', seguimiento: 'PRUEBA0000005102', campos_ilegibles: [], solicitante_verificado: true }) };
+// Mismo pedido, pero el teléfono que escribe NO es el de la compra (así llega desde «Preparar contexto»).
+const ajeno = { ...contexto, telefono: '5491100000999', datos_pedido: JSON.stringify({ pedido_id: '5102', solicitante_verificado: false }) };
+// Pedido con datos que el sistema no pudo validar (agregado el 01/12/2026, hallazgo H9 de la revisión).
+const ilegible = { ...contexto, datos_pedido: JSON.stringify({ pedido_id: '5102', situacion: 'revisar', campos_ilegibles: ['fecha_entrega'], solicitante_verificado: true }) };
 const paso = (tool, obs) => ({ action: { tool }, observation: obs });
 const POL2 = paso('buscar_politica', '[POL-MEGAMAS-v2:§2] Envíos\n§2.3 Costo: el envío es gratis en compras desde $100.000.');
 
@@ -40,6 +44,19 @@ const casos = [
   ['U11 JSON vacío del modelo', verificar({}, []), r => r.accion === 'derivar'],
   ['U12 promesa de avisar cuando ingrese stock (no hay sistema de avisos)', verificar({ accion: 'responder', respuesta: 'Por ahora no hay stock, te avisamos cuando ingrese.', fuentes: ['STOCK'], motivo: '' }, [paso('consultar_stock', '[{"producto":"Batidora","stock":"sin_stock"}]')]),
     r => r.accion === 'derivar' && r.motivo.startsWith('Prometía')],
+  // Agregados el 01/12/2026 por la revisión independiente (hallazgos H8 y H9). Las salidas del modelo se inyectan a mano.
+  ['U13 teléfono ajeno: responde datos del pedido citando PEDIDO (reproduce H8)', verificar({ accion: 'responder', respuesta: 'Tu pedido está en camino.', fuentes: ['PEDIDO:5102'], motivo: '' }, [POL2], ajeno),
+    r => r.accion === 'derivar' && !r.fuentes.includes('PEDIDO:5102')],
+  ['U14 teléfono ajeno: respuesta general con política igual deriva', verificar({ accion: 'responder', respuesta: 'El envío es gratis desde $100.000.', fuentes: ['POL-MEGAMAS-v2:§2'], motivo: '' }, [POL2], ajeno),
+    r => r.accion === 'derivar'],
+  ['U15 teléfono ajeno: el agente ya derivó → queda derivado', verificar({ accion: 'derivar', respuesta: 'Te paso con una persona del equipo.', fuentes: [], motivo: 'teléfono distinto' }, [POL2], ajeno),
+    r => r.accion === 'derivar'],
+  ['U16 pedido con fecha no validada: no responde con esos datos', verificar({ accion: 'responder', respuesta: 'Tu pedido ya fue entregado.', fuentes: ['PEDIDO:5102'], motivo: '' }, [POL2], ilegible),
+    r => r.accion === 'derivar' && r.motivo.includes('fecha_entrega')],
+  ['U17 stock no verificable: no responde disponibilidad', verificar({ accion: 'responder', respuesta: 'Hay stock.', fuentes: ['STOCK'], motivo: '' }, [paso('consultar_stock', '[{"producto":"Batidora","stock":null,"disponibilidad":"no_verificable"}]')]),
+    r => r.accion === 'derivar' && r.motivo.startsWith('Stock no verificable')],
+  ['U18 la cita de la política no queda en el texto para el cliente (visto en la ráfaga del 01/12)', verificar({ accion: 'responder', respuesta: 'Sí, hacemos factura A y los datos se cargan al hacer la compra [POL-MEGAMAS-v2:§2].', fuentes: ['POL-MEGAMAS-v2:§2'], motivo: '' }),
+    r => r.accion === 'responder' && r.respuesta === 'Sí, hacemos factura A y los datos se cargan al hacer la compra.' && r.fuentes.includes('POL-MEGAMAS-v2:§2')],
 ];
 
 let ok = 0;

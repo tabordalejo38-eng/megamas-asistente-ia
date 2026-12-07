@@ -1,0 +1,58 @@
+{
+ "id": "pe3AvisoFallas01",
+ "name": "FINAL · 0 · Aviso de fallas (Error Trigger)",
+ "nodes": [
+  {
+   "id": "4dab7811-fa11-4c59-9e92-328e2d518454",
+   "name": "Cuando falla el flujo",
+   "type": "n8n-nodes-base.errorTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "e376baa6-c8dc-4ee8-a396-3184fd6209d6",
+   "name": "Telegram · avisar la falla",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    260,
+    0
+   ],
+   "credentials": {
+    "telegramApi": {
+     "id": "REEMPLAZAR",
+     "name": "Telegram Elon (PE3)"
+    }
+   },
+   "parameters": {
+    "chatId": "TU_CHAT_ID",
+    "additionalFields": {
+     "appendAttribution": false,
+     "parse_mode": "HTML"
+    },
+    "text": "=🛑 Se cortó un workflow\nWorkflow: {{ String($json.workflow.name ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nNodo: {{ String($json.execution.lastNodeExecuted ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nError: {{ String($json.execution.error.message ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nEjecución: {{ String($json.execution.id ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }} ({{ String($json.execution.mode ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }})"
+   }
+  }
+ ],
+ "connections": {
+  "Cuando falla el flujo": {
+   "main": [
+    [
+     {
+      "node": "Telegram · avisar la falla",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "active": false
+}

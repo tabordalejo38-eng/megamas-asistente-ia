@@ -12,7 +12,9 @@ Datos completos (cada consulta, tiempos y tokens por ejecución): `CARGA-concurr
 
 Costo calculado con el precio de lista de Gemini 3.5 Flash-Lite (US$ 0,30 por millón de tokens de entrada y US$ 2,50 por millón de salida, nov. 2026); el respaldo se calculó con el mismo precio (cota superior).
 
-**Ninguna consulta se perdió**: 35 de 35 respondieron con HTTP 200 y las 35 quedaron en la hoja Registro (leída con `workflows/leer-registro.json`), sin filas pisadas.
+**Ninguna consulta se perdió**: 35 de 35 respondieron con HTTP 200 y las 35 quedaron en la hoja Registro (leída con `workflows/auxiliares/leer-registro.json`), sin filas pisadas.
+
+> **Nota agregada el 01/12/2026 (revisión independiente, hallazgo H5).** Las filas del Registro leídas ese día no se guardaron, así que «las 35 quedaron en la hoja» no se puede auditar desde este repositorio. Se repitió una tanda de 10 con la versión final y se concilió cada consulta con su fila: `RAFAGA-registro-2026-12-01.md` (10 de 10). Esta prueba es anterior a los cambios de memoria del 30/11 por la tarde.
 
 ## Qué muestra
 

@@ -1,0 +1,232 @@
+{
+ "fecha": "2026-12-07",
+ "coleccion": "politicas_megamas",
+ "documento": "POL-MEGAMAS-v3",
+ "topK": 3,
+ "puntos_en_coleccion": 11,
+ "versiones_en_coleccion": [
+  "POL-MEGAMAS-v3"
+ ],
+ "casos": [
+  {
+   "pregunta": "Si compro por 80 mil el envío es gratis?",
+   "esperado": "§2",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§2",
+     "score": 0.726,
+     "inicio": "[POL-MEGAMAS-v3:§2] Envíos\n§2.1 Cobertura: enviamos a todo el país por Andreani, a domicilio o a un punto de retiro de Andreani (ver §3.1).\n"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§5",
+     "score": 0.638,
+     "inicio": "[POL-MEGAMAS-v3:§5] Precios y ventas por mayor\n§5.1 Cada producto muestra el precio final y, si tiene descuento, el precio anterior tachado."
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§9",
+     "score": 0.633,
+     "inicio": "[POL-MEGAMAS-v3:§9] Facturación\nHacemos factura A. Los datos de facturación se cargan al hacer la compra. Las correcciones o reenvíos de fac"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "Puedo retirar en el local de Rojas?",
+   "esperado": "§3",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§3",
+     "score": 0.741,
+     "inicio": "[POL-MEGAMAS-v3:§3] Retiro y stock\n§3.1 Retiro: las compras online no se retiran en los locales de MegaMas. Se puede elegir envío a domicili"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.699,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.645,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "A qué hora abre Río Cuarto el sábado?",
+   "esperado": "§11",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.658,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.587,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§4",
+     "score": 0.55,
+     "inicio": "[POL-MEGAMAS-v3:§4] Medios de pago y promociones\n§4.1 Medios de pago: tarjetas de crédito y débito, Mercado Pago y transferencia bancaria. E"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "Me llegó la pava rota, qué hago?",
+   "esperado": "§8",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§8",
+     "score": 0.676,
+     "inicio": "[POL-MEGAMAS-v3:§8] Productos fallados y garantía\n§8.1 Los electrodomésticos tienen la garantía del fabricante. El plazo viene indicado en l"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§6",
+     "score": 0.625,
+     "inicio": "[POL-MEGAMAS-v3:§6] Cambios\n§6.1 Dónde: lo que se compra online se resuelve online, escribiendo por WhatsApp. Las compras de la tienda onlin"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§7",
+     "score": 0.601,
+     "inicio": "[POL-MEGAMAS-v3:§7] Arrepentimiento y reintegros\n§7.1 Botón de arrepentimiento: la web tiene un botón de arrepentimiento para revocar la com"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "Me arrepentí de la compra, me devuelven la plata?",
+   "esperado": "§7",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§7",
+     "score": 0.771,
+     "inicio": "[POL-MEGAMAS-v3:§7] Arrepentimiento y reintegros\n§7.1 Botón de arrepentimiento: la web tiene un botón de arrepentimiento para revocar la com"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§6",
+     "score": 0.713,
+     "inicio": "[POL-MEGAMAS-v3:§6] Cambios\n§6.1 Dónde: lo que se compra online se resuelve online, escribiendo por WhatsApp. Las compras de la tienda onlin"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§8",
+     "score": 0.642,
+     "inicio": "[POL-MEGAMAS-v3:§8] Productos fallados y garantía\n§8.1 Los electrodomésticos tienen la garantía del fabricante. El plazo viene indicado en l"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "Hacen envíos a Chile?",
+   "esperado": "§2",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§2",
+     "score": 0.668,
+     "inicio": "[POL-MEGAMAS-v3:§2] Envíos\n§2.1 Cobertura: enviamos a todo el país por Andreani, a domicilio o a un punto de retiro de Andreani (ver §3.1).\n"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.625,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.606,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "Cuántas cuotas sin interés tengo?",
+   "esperado": "§4",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§4",
+     "score": 0.677,
+     "inicio": "[POL-MEGAMAS-v3:§4] Medios de pago y promociones\n§4.1 Medios de pago: tarjetas de crédito y débito, Mercado Pago y transferencia bancaria. E"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§2",
+     "score": 0.613,
+     "inicio": "[POL-MEGAMAS-v3:§2] Envíos\n§2.1 Cobertura: enviamos a todo el país por Andreani, a domicilio o a un punto de retiro de Andreani (ver §3.1).\n"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§5",
+     "score": 0.591,
+     "inicio": "[POL-MEGAMAS-v3:§5] Precios y ventas por mayor\n§5.1 Cada producto muestra el precio final y, si tiene descuento, el precio anterior tachado."
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "¿Dónde queda el local de Merlo y qué horario tiene?",
+   "esperado": "§11",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.773,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.662,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§3",
+     "score": 0.622,
+     "inicio": "[POL-MEGAMAS-v3:§3] Retiro y stock\n§3.1 Retiro: las compras online no se retiran en los locales de MegaMas. Se puede elegir envío a domicili"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "¿Cuántos locales tiene MegaMas?",
+   "esperado": "§1",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.757,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.732,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§3",
+     "score": 0.681,
+     "inicio": "[POL-MEGAMAS-v3:§3] Retiro y stock\n§3.1 Retiro: las compras online no se retiran en los locales de MegaMas. Se puede elegir envío a domicili"
+    }
+   ],
+   "aprobada": true
+  },
+  {
+   "pregunta": "¿El local de Merlo ya está abierto?",
+   "esperado": "§11",
+   "resultados": [
+    {
+     "fuente": "POL-MEGAMAS-v3:§11",
+     "score": 0.778,
+     "inicio": "[POL-MEGAMAS-v3:§11] Locales\nLos locales atienden aparte de la tienda online, con su propia mercadería. Direcciones y horarios publicados:\n-"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§1",
+     "score": 0.655,
+     "inicio": "[POL-MEGAMAS-v3:§1] Atención y alcance\nMegaMas es una cadena de bazares con once locales en Buenos Aires, Santa Fe, Córdoba, San Luis y Mend"
+    },
+    {
+     "fuente": "POL-MEGAMAS-v3:§3",
+     "score": 0.643,
+     "inicio": "[POL-MEGAMAS-v3:§3] Retiro y stock\n§3.1 Retiro: las compras online no se retiran en los locales de MegaMas. Se puede elegir envío a domicili"
+    }
+   ],
+   "aprobada": true
+  }
+ ]
+}

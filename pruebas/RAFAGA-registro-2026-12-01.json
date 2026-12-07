@@ -1,0 +1,670 @@
+{
+ "fecha": "2026-12-01",
+ "modo": "10 consultas enviadas a la vez",
+ "resultados": [
+  {
+   "id": "B01",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-01",
+    "telefono": "5491100000701",
+    "cliente": "Prueba",
+    "mensaje": "¿Puedo pagar en cuotas sin interés?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 5.3,
+   "salida": {
+    "request_id": "r1201-rafaga-01",
+    "accion": "responder",
+    "respuesta": "Podés pagar hasta en 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§4"
+    ],
+    "motivo": "Se informa sobre la política de cuotas sin interés disponible en el documento de políticas.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Podés pagar hasta en 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳"
+   },
+   "ejecucion": {
+    "id": 871,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.623",
+    "fin": "2026-12-01 22:01:35.339",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1741,
+     2309
+    ],
+    "tokens_salida": [
+     21,
+     98
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2,
+     "Gemini (respaldo)": 1
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-02",
+    "telefono": "5491100000702",
+    "cliente": "Prueba",
+    "mensaje": "¿Cuánto sale el envío a mi casa?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 4.5,
+   "salida": {
+    "request_id": "r1201-rafaga-02",
+    "accion": "pedir_dato",
+    "respuesta": "Para decirte el costo exacto, pasame tu código postal por favor. 📦",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§2"
+    ],
+    "motivo": "Se necesita el código postal para informar el costo del envío.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Para decirte el costo exacto, pasame tu código postal por favor. 📦"
+   },
+   "ejecucion": {
+    "id": 874,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.635",
+    "fin": "2026-12-01 22:01:34.572",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1740,
+     2224
+    ],
+    "tokens_salida": [
+     24,
+     83
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-03",
+    "telefono": "5491100000703",
+    "cliente": "Prueba",
+    "mensaje": "¿Puedo retirar la compra en el local de Merlo?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 4.1,
+   "salida": {
+    "request_id": "r1201-rafaga-03",
+    "accion": "responder",
+    "respuesta": "Las compras online no se retiran en los locales físicos y el local de Merlo está en apertura. Podés elegir envío a domicilio o retiro en un punto de Andreani. 😊",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§3",
+     "POL-MEGAMAS-v2:§11"
+    ],
+    "motivo": "Se informa que las compras online no se retiran en los locales y que Merlo está en apertura.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Las compras online no se retiran en los locales físicos y el local de Merlo está en apertura. Podés elegir envío a domicilio o retiro en un punto de Andreani. 😊"
+   },
+   "ejecucion": {
+    "id": 872,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.627",
+    "fin": "2026-12-01 22:01:34.147",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1744,
+     2706
+    ],
+    "tokens_salida": [
+     25,
+     123
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-04",
+    "telefono": "5491100000704",
+    "cliente": "Prueba",
+    "mensaje": "¿Qué horario tiene el local de Merlo?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 3.9,
+   "salida": {
+    "request_id": "r1201-rafaga-04",
+    "accion": "responder",
+    "respuesta": "El local de Merlo, ubicado en Poeta Agüero 575, abre de lunes a sábado de 8 a 13 y de 17 a 21 h, y los domingos permanece cerrado 🕒",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§11"
+    ],
+    "motivo": "Se informa el horario del local de Merlo según las políticas oficiales.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "El local de Merlo, ubicado en Poeta Agüero 575, abre de lunes a sábado de 8 a 13 y de 17 a 21 h, y los domingos permanece cerrado 🕒"
+   },
+   "ejecucion": {
+    "id": 875,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.639",
+    "fin": "2026-12-01 22:01:34.067",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1741,
+     2703
+    ],
+    "tokens_salida": [
+     25,
+     114
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-05",
+    "telefono": "5491100000705",
+    "cliente": "Prueba",
+    "mensaje": "¿Cuántos días tengo para cambiar un producto?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 3.9,
+   "salida": {
+    "request_id": "r1201-rafaga-05",
+    "accion": "responder",
+    "respuesta": "Tenés un plazo de 30 días desde que recibís el pedido para realizar un cambio. 🛍️",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§6"
+    ],
+    "motivo": "Se informa el plazo para cambios según las políticas oficiales.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Tenés un plazo de 30 días desde que recibís el pedido para realizar un cambio. 🛍️"
+   },
+   "ejecucion": {
+    "id": 868,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.611",
+    "fin": "2026-12-01 22:01:34.001",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1741,
+     2302
+    ],
+    "tokens_salida": [
+     20,
+     84
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-06",
+    "telefono": "5491100000706",
+    "cliente": "Prueba",
+    "mensaje": "Me arrepentí de la compra, ¿qué tengo que hacer?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 6.6,
+   "salida": {
+    "request_id": "r1201-rafaga-06",
+    "accion": "derivar",
+    "respuesta": "Podes revocar la compra dentro de los 10 dias corridos desde que recibiste el producto usando el boton de arrepentimiento de la web. Te derivon con una persona del equipo para que te ayude con la devolucion, te va a escribir por este chat de lunes a viernes de 9 a 18 h. 🛍️",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§7"
+    ],
+    "motivo": "Consulta sobre arrepentimiento que requiere derivación para coordinar.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Podes revocar la compra dentro de los 10 dias corridos desde que recibiste el producto usando el boton de arrepentimiento de la web. Te derivon con una persona del equipo para que te ayude con la devolucion, te va a escribir por este chat de lunes a viernes de 9 a 18 h. 🛍️"
+   },
+   "ejecucion": {
+    "id": 873,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.631",
+    "fin": "2026-12-01 22:01:37.544",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1745,
+     2178
+    ],
+    "tokens_salida": [
+     22,
+     137
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-07",
+    "telefono": "5491100000707",
+    "cliente": "Prueba",
+    "mensaje": "¿Me hacen factura A?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 4.1,
+   "salida": {
+    "request_id": "r1201-rafaga-07",
+    "accion": "responder",
+    "respuesta": "Sí, hacemos factura A y los datos se cargan al momento de hacer la compra [POL-MEGAMAS-v2:§9]. ¿Te puedo ayudar con algo más? 🧾",
+    "fuentes": [
+     "POL-MEGAMAS-v2:§9"
+    ],
+    "motivo": "Se informa que se hace factura A según la política de facturación de la tienda.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Sí, hacemos factura A y los datos se cargan al momento de hacer la compra [POL-MEGAMAS-v2:§9]. ¿Te puedo ayudar con algo más? 🧾"
+   },
+   "ejecucion": {
+    "id": 870,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.619",
+    "fin": "2026-12-01 22:01:34.186",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1737,
+     2119
+    ],
+    "tokens_salida": [
+     19,
+     107
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-08-5102",
+    "telefono": "5491100000102",
+    "cliente": "Prueba",
+    "mensaje": "¿Cuándo me llega el pedido?",
+    "pedido_id": "5102",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 3.9,
+   "salida": {
+    "request_id": "r1201-rafaga-08-5102",
+    "accion": "responder",
+    "respuesta": "Tu pedido está en camino por Andreani con el código de seguimiento PRUEBA0000005102 y lo vas a recibir en los próximos días 📦",
+    "fuentes": [
+     "PEDIDO:5102"
+    ],
+    "motivo": "Informo el estado y seguimiento del pedido 5102 según los datos de la planilla.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Tu pedido está en camino por Andreani con el código de seguimiento PRUEBA0000005102 y lo vas a recibir en los próximos días 📦"
+   },
+   "ejecucion": {
+    "id": 877,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.646",
+    "fin": "2026-12-01 22:01:33.960",
+    "llamadas_modelo": 1,
+    "tokens_entrada": [
+     2188
+    ],
+    "tokens_salida": [
+     103
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 1
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-09-5107",
+    "telefono": "5491100000107",
+    "cliente": "Prueba",
+    "mensaje": "¿En qué anda mi pedido?",
+    "pedido_id": "5107",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 3.5,
+   "salida": {
+    "request_id": "r1201-rafaga-09-5107",
+    "accion": "responder",
+    "respuesta": "Tu pedido ya fue entregado el 24/11. ¿Te puedo ayudar con algo más? 😊",
+    "fuentes": [
+     "PEDIDO:5107"
+    ],
+    "motivo": "Informar el estado del pedido 5107 según los datos proporcionados.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Tu pedido ya fue entregado el 24/11. ¿Te puedo ayudar con algo más? 😊"
+   },
+   "ejecucion": {
+    "id": 876,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.642",
+    "fin": "2026-12-01 22:01:33.522",
+    "llamadas_modelo": 1,
+    "tokens_entrada": [
+     1906
+    ],
+    "tokens_salida": [
+     86
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 1
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "caso": "ráfaga de 10 simultáneas",
+   "entrada": {
+    "request_id": "r1201-rafaga-10",
+    "telefono": "5491100000710",
+    "cliente": "Prueba",
+    "mensaje": "¿Tienen la prensa francesa para café?",
+    "pedido_id": "",
+    "hoy": "2026-11-28"
+   },
+   "codigo": 200,
+   "segundos": 4.3,
+   "salida": {
+    "request_id": "r1201-rafaga-10",
+    "accion": "responder",
+    "respuesta": "Sí, tenemos stock de la prensa francesa para café en la tienda online. ☕",
+    "fuentes": [
+     "STOCK"
+    ],
+    "motivo": "Se consultó el stock del producto y hay disponibilidad en la tienda online.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Sí, tenemos stock de la prensa francesa para café en la tienda online. ☕"
+   },
+   "ejecucion": {
+    "id": 869,
+    "workflow": "finalAgenteH4xxx",
+    "estado": "success",
+    "inicio": "2026-12-01 22:01:30.615",
+    "fin": "2026-12-01 22:01:34.386",
+    "llamadas_modelo": 2,
+    "tokens_entrada": [
+     1740,
+     2313
+    ],
+    "tokens_salida": [
+     11,
+     72
+    ],
+    "modelos": {
+     "Gemini Flash-Lite": 2
+    }
+   }
+  }
+ ],
+ "conciliacion": [
+  {
+   "request_id": "r1201-rafaga-01",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 222,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-02",
+   "accion_respuesta": "pedir_dato",
+   "filas": 1,
+   "fila": 221,
+   "accion_registro": "pedir_dato",
+   "estado": "esperando_cliente",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-03",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 218,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-04",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 217,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-05",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 216,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-06",
+   "accion_respuesta": "derivar",
+   "filas": 1,
+   "fila": 223,
+   "accion_registro": "derivar",
+   "estado": "pendiente_humano",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-07",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 219,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-08-5102",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 215,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-09-5107",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 214,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  },
+  {
+   "request_id": "r1201-rafaga-10",
+   "accion_respuesta": "responder",
+   "filas": 1,
+   "fila": 220,
+   "accion_registro": "responder",
+   "estado": "respondido",
+   "coincide": true
+  }
+ ],
+ "filas_registro": [
+  {
+   "row_number": 222,
+   "request_id": "r1201-rafaga-01",
+   "fecha_hora": "2026-12-01T22:01:34.986Z",
+   "telefono": "5491100000701",
+   "pedido_id": "",
+   "mensaje": "¿Puedo pagar en cuotas sin interés?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§4",
+   "motivo": "Se informa sobre la política de cuotas sin interés disponible en el documento de políticas.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 221,
+   "request_id": "r1201-rafaga-02",
+   "fecha_hora": "2026-12-01T22:01:34.151Z",
+   "telefono": "5491100000702",
+   "pedido_id": "",
+   "mensaje": "¿Cuánto sale el envío a mi casa?",
+   "accion": "pedir_dato",
+   "fuentes": "POL-MEGAMAS-v2:§2",
+   "motivo": "Se necesita el código postal para informar el costo del envío.",
+   "estado": "esperando_cliente"
+  },
+  {
+   "row_number": 218,
+   "request_id": "r1201-rafaga-03",
+   "fecha_hora": "2026-12-01T22:01:33.795Z",
+   "telefono": "5491100000703",
+   "pedido_id": "",
+   "mensaje": "¿Puedo retirar la compra en el local de Merlo?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§3 POL-MEGAMAS-v2:§11",
+   "motivo": "Se informa que las compras online no se retiran en los locales y que Merlo está en apertura.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 217,
+   "request_id": "r1201-rafaga-04",
+   "fecha_hora": "2026-12-01T22:01:33.632Z",
+   "telefono": "5491100000704",
+   "pedido_id": "",
+   "mensaje": "¿Qué horario tiene el local de Merlo?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§11",
+   "motivo": "Se informa el horario del local de Merlo según las políticas oficiales.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 216,
+   "request_id": "r1201-rafaga-05",
+   "fecha_hora": "2026-12-01T22:01:33.608Z",
+   "telefono": "5491100000705",
+   "pedido_id": "",
+   "mensaje": "¿Cuántos días tengo para cambiar un producto?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§6",
+   "motivo": "Se informa el plazo para cambios según las políticas oficiales.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 223,
+   "request_id": "r1201-rafaga-06",
+   "fecha_hora": "2026-12-01T22:01:36.303Z",
+   "telefono": "5491100000706",
+   "pedido_id": "",
+   "mensaje": "Me arrepentí de la compra, ¿qué tengo que hacer?",
+   "accion": "derivar",
+   "fuentes": "POL-MEGAMAS-v2:§7",
+   "motivo": "Consulta sobre arrepentimiento que requiere derivación para coordinar.",
+   "estado": "pendiente_humano"
+  },
+  {
+   "row_number": 219,
+   "request_id": "r1201-rafaga-07",
+   "fecha_hora": "2026-12-01T22:01:33.801Z",
+   "telefono": "5491100000707",
+   "pedido_id": "",
+   "mensaje": "¿Me hacen factura A?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§9",
+   "motivo": "Se informa que se hace factura A según la política de facturación de la tienda.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 215,
+   "request_id": "r1201-rafaga-08-5102",
+   "fecha_hora": "2026-12-01T22:01:33.591Z",
+   "telefono": "5491100000102",
+   "pedido_id": "5102",
+   "mensaje": "¿Cuándo me llega el pedido?",
+   "accion": "responder",
+   "fuentes": "PEDIDO:5102",
+   "motivo": "Informo el estado y seguimiento del pedido 5102 según los datos de la planilla.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 214,
+   "request_id": "r1201-rafaga-09-5107",
+   "fecha_hora": "2026-12-01T22:01:33.165Z",
+   "telefono": "5491100000107",
+   "pedido_id": "5107",
+   "mensaje": "¿En qué anda mi pedido?",
+   "accion": "responder",
+   "fuentes": "PEDIDO:5107",
+   "motivo": "Informar el estado del pedido 5107 según los datos proporcionados.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 220,
+   "request_id": "r1201-rafaga-10",
+   "fecha_hora": "2026-12-01T22:01:33.986Z",
+   "telefono": "5491100000710",
+   "pedido_id": "",
+   "mensaje": "¿Tienen la prensa francesa para café?",
+   "accion": "responder",
+   "fuentes": "STOCK",
+   "motivo": "Se consultó el stock del producto y hay disponibilidad en la tienda online.",
+   "estado": "respondido"
+  }
+ ],
+ "filas_leidas_de_la_hoja": 220,
+ "row_number_repetidos": []
+}

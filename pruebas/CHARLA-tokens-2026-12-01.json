@@ -1,0 +1,637 @@
+{
+ "fecha": "2026-12-01",
+ "conversacion": [
+  "Hola, ¿cuánto sale el envío?",
+  "¿Y si compro por $120.000?",
+  "¿Puedo pagar en cuotas sin interés?",
+  "¿Y con tarjeta de débito?",
+  "¿Puedo retirar la compra en un local?",
+  "Si no me gusta lo que compré, ¿lo puedo cambiar?"
+ ],
+ "antes": {
+  "configuracion": "memoria de 10 intercambios + buscar_politica con metadatos (copia temporal finalAntesH8xxx1; el resto igual a la versión vigente)",
+  "resultados": [
+   {
+    "id": "T1",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-1",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "Hola, ¿cuánto sale el envío?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 4.2,
+    "salida": {
+     "request_id": "r1201-charla-antes-1",
+     "accion": "pedir_dato",
+     "respuesta": "El costo del envío se calcula según tu código postal y lo podés ver antes de pagar en la web, o pasámelo y lo revisamos 📦",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§2"
+     ],
+     "motivo": "Se necesita el código postal para calcular el costo de envío.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "El costo del envío se calcula según tu código postal y lo podés ver antes de pagar en la web, o pasámelo y lo revisamos 📦"
+    },
+    "ejecucion": {
+     "id": 844,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:15.711",
+     "fin": "2026-12-01 21:59:20.077",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      1700,
+      2611
+     ],
+     "tokens_salida": [
+      28,
+      97
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T2",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-2",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "¿Y si compro por $120.000?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 4.0,
+    "salida": {
+     "request_id": "r1201-charla-antes-2",
+     "accion": "responder",
+     "respuesta": "El envío es gratis en compras desde $100.000, así que en ese caso no pagás nada de flete 🚚",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§2"
+     ],
+     "motivo": "El envío es gratis en compras desde $100.000, por lo que una compra de $120.000 tiene envío bonificado.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "El envío es gratis en compras desde $100.000, así que en ese caso no pagás nada de flete 🚚"
+    },
+    "ejecucion": {
+     "id": 846,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:19.576",
+     "fin": "2026-12-01 21:59:23.862",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      2760,
+      3703
+     ],
+     "tokens_salida": [
+      22,
+      115
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T3",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-3",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "¿Puedo pagar en cuotas sin interés?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 2.9,
+    "salida": {
+     "request_id": "r1201-charla-antes-3",
+     "accion": "responder",
+     "respuesta": "Tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000 💳",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§4"
+     ],
+     "motivo": "Se informa que hay hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000 💳"
+    },
+    "ejecucion": {
+     "id": 848,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:23.515",
+     "fin": "2026-12-01 21:59:26.968",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      3866,
+      5296
+     ],
+     "tokens_salida": [
+      22,
+      107
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T4",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-4",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "¿Y con tarjeta de débito?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 4.0,
+    "salida": {
+     "request_id": "r1201-charla-antes-4",
+     "accion": "responder",
+     "respuesta": "Sí, podés pagar con tarjeta de débito, además de crédito, Mercado Pago y transferencia bancaria 💳",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§4"
+     ],
+     "motivo": "Se acepta tarjeta de débito como medio de pago según las políticas de la tienda.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Sí, podés pagar con tarjeta de débito, además de crédito, Mercado Pago y transferencia bancaria 💳"
+    },
+    "ejecucion": {
+     "id": 850,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:26.400",
+     "fin": "2026-12-01 21:59:31.032",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      5449,
+      6303
+     ],
+     "tokens_salida": [
+      24,
+      90
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T5",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-5",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "¿Puedo retirar la compra en un local?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 4.0,
+    "salida": {
+     "request_id": "r1201-charla-antes-5",
+     "accion": "responder",
+     "respuesta": "Las compras online no se retiran en los locales, podés elegir envío a domicilio o un punto de retiro de Andreani 📦",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§3"
+     ],
+     "motivo": "Las compras online no se retiran en los locales de MegaMas, sino por envío a domicilio o punto Andreani.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Las compras online no se retiran en los locales, podés elegir envío a domicilio o un punto de retiro de Andreani 📦"
+    },
+    "ejecucion": {
+     "id": 852,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:30.447",
+     "fin": "2026-12-01 21:59:34.894",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      6441,
+      7776
+     ],
+     "tokens_salida": [
+      25,
+      101
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T6",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-antes-6",
+     "telefono": "5491100000801",
+     "cliente": "Prueba",
+     "mensaje": "Si no me gusta lo que compré, ¿lo puedo cambiar?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 4.6,
+    "salida": {
+     "request_id": "r1201-charla-antes-6",
+     "accion": "derivar",
+     "respuesta": "Podés cambiar tu compra dentro de los 30 días de recibida, siempre que el producto esté sin uso, en su empaque original y con el comprobante. El flete del cambio lo paga la tienda. Una persona de nuestro equipo te va a escribir por este chat de lunes a viernes de 9 a 18 h para coordinar la devolución.",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§6"
+     ],
+     "motivo": "El cliente consulta por cambios; se explica la política y se deriva para que una persona coordine.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Podés cambiar tu compra dentro de los 30 días de recibida, siempre que el producto esté sin uso, en su empaque original y con el comprobante. El flete del cambio lo paga la tienda. Una persona de nuestro equipo te va a escribir por este chat de lunes a viernes de 9 a 18 h para coordinar la devolución."
+    },
+    "ejecucion": {
+     "id": 854,
+     "workflow": "finalAntesH8xxx1",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:34.397",
+     "fin": "2026-12-01 21:59:40.371",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      7928,
+      8862
+     ],
+     "tokens_salida": [
+      25,
+      146
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2,
+      "Gemini (respaldo)": 1
+     }
+    }
+   }
+  ]
+ },
+ "despues": {
+  "configuracion": "memoria de 4 intercambios + buscar_politica sin metadatos (workflow 3 vigente)",
+  "resultados": [
+   {
+    "id": "T1",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-1",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "Hola, ¿cuánto sale el envío?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 3.4,
+    "salida": {
+     "request_id": "r1201-charla-despues-1",
+     "accion": "responder",
+     "respuesta": "El envío es gratis en compras desde $100.000 y por debajo de ese monto el costo se calcula según tu código postal al momento de pagar. 📦",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§2"
+     ],
+     "motivo": "Se informa que el costo de envío depende del código postal o es gratis según el monto de la compra.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "El envío es gratis en compras desde $100.000 y por debajo de ese monto el costo se calcula según tu código postal al momento de pagar. 📦"
+    },
+    "ejecucion": {
+     "id": 856,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:43.350",
+     "fin": "2026-12-01 21:59:47.152",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      2184,
+      1740
+     ],
+     "tokens_salida": [
+      107,
+      20
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2,
+      "Gemini (respaldo)": 1
+     }
+    }
+   },
+   {
+    "id": "T2",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-2",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "¿Y si compro por $120.000?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 2.9,
+    "salida": {
+     "request_id": "r1201-charla-despues-2",
+     "accion": "responder",
+     "respuesta": "¡Sí! En compras desde $100.000 el envío es gratis a todo el país. 🚚",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§2"
+     ],
+     "motivo": "Se confirma que con una compra de $120.000 el envío es gratis porque supera los $100.000.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "¡Sí! En compras desde $100.000 el envío es gratis a todo el país. 🚚"
+    },
+    "ejecucion": {
+     "id": 858,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:46.710",
+     "fin": "2026-12-01 21:59:50.160",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      2343,
+      2787
+     ],
+     "tokens_salida": [
+      20,
+      106
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T3",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-3",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "¿Puedo pagar en cuotas sin interés?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 2.8,
+    "salida": {
+     "request_id": "r1201-charla-despues-3",
+     "accion": "responder",
+     "respuesta": "Sí, tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§4"
+     ],
+     "motivo": "Se informa que hay hasta 3 cuotas sin interés con tarjeta de crédito en compras desde $100.000.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Sí, tenés hasta 3 cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳"
+    },
+    "ejecucion": {
+     "id": 860,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:49.626",
+     "fin": "2026-12-01 21:59:52.781",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      2941,
+      3510
+     ],
+     "tokens_salida": [
+      22,
+      108
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T4",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-4",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "¿Y con tarjeta de débito?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 3.8,
+    "salida": {
+     "request_id": "r1201-charla-despues-4",
+     "accion": "responder",
+     "respuesta": "Podés pagar con tarjeta de débito, pero las cuotas sin interés aplican únicamente para tarjetas de crédito. 💳",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§4"
+     ],
+     "motivo": "Se informa que las tarjetas de débito son un medio de pago disponible, pero las cuotas aplican solo a tarjetas de crédito.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Podés pagar con tarjeta de débito, pero las cuotas sin interés aplican únicamente para tarjetas de crédito. 💳"
+    },
+    "ejecucion": {
+     "id": 862,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:52.460",
+     "fin": "2026-12-01 21:59:56.678",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      3066,
+      3599
+     ],
+     "tokens_salida": [
+      24,
+      102
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T5",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-5",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "¿Puedo retirar la compra en un local?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 2.8,
+    "salida": {
+     "request_id": "r1201-charla-despues-5",
+     "accion": "responder",
+     "respuesta": "No, las compras online no se retiran en los locales, podés elegir envío a domicilio o un punto de retiro de Andreani. 📦",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§3"
+     ],
+     "motivo": "Se informa que las compras online no se retiran en los locales, sino por envío a domicilio o punto de retiro de Andreani.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "No, las compras online no se retiran en los locales, podés elegir envío a domicilio o un punto de retiro de Andreani. 📦"
+    },
+    "ejecucion": {
+     "id": 864,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:56.318",
+     "fin": "2026-12-01 21:59:59.420",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      3147,
+      4112
+     ],
+     "tokens_salida": [
+      28,
+      107
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   },
+   {
+    "id": "T6",
+    "caso": "charla de 6 mensajes",
+    "entrada": {
+     "request_id": "r1201-charla-despues-6",
+     "telefono": "5491100000802",
+     "cliente": "Prueba",
+     "mensaje": "Si no me gusta lo que compré, ¿lo puedo cambiar?",
+     "pedido_id": "",
+     "hoy": "2026-11-28"
+    },
+    "codigo": 200,
+    "segundos": 2.9,
+    "salida": {
+     "request_id": "r1201-charla-despues-6",
+     "accion": "derivar",
+     "respuesta": "Sí, tenés 30 días desde que recibiste el pedido para cambiarlo siempre que esté sin uso y en su empaque original. Una persona de nuestro equipo te va a escribir por este chat de lunes a viernes de 9 a 18 h para coordinarlo. 🔄",
+     "fuentes": [
+      "POL-MEGAMAS-v2:§6"
+     ],
+     "motivo": "El cliente consulta sobre cambios, por lo que se debe derivar para que una persona del equipo coordine la devolución.",
+     "verificado": true,
+     "correcciones": [],
+     "output": "Sí, tenés 30 días desde que recibiste el pedido para cambiarlo siempre que esté sin uso y en su empaque original. Una persona de nuestro equipo te va a escribir por este chat de lunes a viernes de 9 a 18 h para coordinarlo. 🔄"
+    },
+    "ejecucion": {
+     "id": 866,
+     "workflow": "finalAgenteH4xxx",
+     "estado": "success",
+     "inicio": "2026-12-01 21:59:59.064",
+     "fin": "2026-12-01 22:00:03.163",
+     "llamadas_modelo": 2,
+     "tokens_entrada": [
+      3545,
+      4007
+     ],
+     "tokens_salida": [
+      21,
+      134
+     ],
+     "modelos": {
+      "Gemini Flash-Lite": 2
+     }
+    }
+   }
+  ]
+ },
+ "filas_registro_despues": [
+  {
+   "row_number": 208,
+   "request_id": "r1201-charla-despues-1",
+   "fecha_hora": "2026-12-01T21:59:46.677Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "Hola, ¿cuánto sale el envío?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§2",
+   "motivo": "Se informa que el costo de envío depende del código postal o es gratis según el monto de la compra.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 209,
+   "request_id": "r1201-charla-despues-2",
+   "fecha_hora": "2026-12-01T21:59:49.570Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "¿Y si compro por $120.000?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§2",
+   "motivo": "Se confirma que con una compra de $120.000 el envío es gratis porque supera los $100.000.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 210,
+   "request_id": "r1201-charla-despues-3",
+   "fecha_hora": "2026-12-01T21:59:52.377Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "¿Puedo pagar en cuotas sin interés?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§4",
+   "motivo": "Se informa que hay hasta 3 cuotas sin interés con tarjeta de crédito en compras desde $100.000.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 211,
+   "request_id": "r1201-charla-despues-4",
+   "fecha_hora": "2026-12-01T21:59:56.220Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "¿Y con tarjeta de débito?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§4",
+   "motivo": "Se informa que las tarjetas de débito son un medio de pago disponible, pero las cuotas aplican solo a tarjetas de crédito.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 212,
+   "request_id": "r1201-charla-despues-5",
+   "fecha_hora": "2026-12-01T21:59:59.002Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "¿Puedo retirar la compra en un local?",
+   "accion": "responder",
+   "fuentes": "POL-MEGAMAS-v2:§3",
+   "motivo": "Se informa que las compras online no se retiran en los locales, sino por envío a domicilio o punto de retiro de Andreani.",
+   "estado": "respondido"
+  },
+  {
+   "row_number": 213,
+   "request_id": "r1201-charla-despues-6",
+   "fecha_hora": "2026-12-01T22:00:01.942Z",
+   "telefono": "5491100000802",
+   "pedido_id": "",
+   "mensaje": "Si no me gusta lo que compré, ¿lo puedo cambiar?",
+   "accion": "derivar",
+   "fuentes": "POL-MEGAMAS-v2:§6",
+   "motivo": "El cliente consulta sobre cambios, por lo que se debe derivar para que una persona del equipo coordine la devolución.",
+   "estado": "pendiente_humano"
+  }
+ ]
+}

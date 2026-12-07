@@ -1,0 +1,106 @@
+{
+ "fecha": "2026-12-07",
+ "workflow": "finalAgenteH4xxx (publicado, POL v3)",
+ "resultados": [
+  {
+   "id": "M01",
+   "entrada": {
+    "request_id": "r1207-merlo-01",
+    "telefono": "5491100000801",
+    "cliente": "Prueba",
+    "mensaje": "¿El local de Merlo ya está abierto?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "codigo": 200,
+   "segundos": 23.0,
+   "salida": {
+    "request_id": "r1207-merlo-01",
+    "accion": "responder",
+    "respuesta": "El local de Merlo está abierto de lunes a sábado de 8 a 13 y de 17 a 21, y los domingos permanece cerrado. 🏬",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§11"
+    ],
+    "motivo": "El local de Merlo abrió el 28 de noviembre de 2026 y atiende de lunes a sábado de 8 a 13 y de 17 a 21, domingos cerrado.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "El local de Merlo está abierto de lunes a sábado de 8 a 13 y de 17 a 21, y los domingos permanece cerrado. 🏬"
+   }
+  },
+  {
+   "id": "M02",
+   "entrada": {
+    "request_id": "r1207-merlo-02",
+    "telefono": "5491100000802",
+    "cliente": "Prueba",
+    "mensaje": "¿Cuántos locales tiene MegaMas?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "codigo": 200,
+   "segundos": 3.3,
+   "salida": {
+    "request_id": "r1207-merlo-02",
+    "accion": "responder",
+    "respuesta": "MegaMas es una cadena de bazares con once locales ubicados en Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza. 🏬",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§1"
+    ],
+    "motivo": "Información sobre los locales de MegaMas según las políticas oficiales.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "MegaMas es una cadena de bazares con once locales ubicados en Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza. 🏬"
+   }
+  },
+  {
+   "id": "M03",
+   "entrada": {
+    "request_id": "r1207-merlo-03",
+    "telefono": "5491100000803",
+    "cliente": "Prueba",
+    "mensaje": "¿Qué horario tiene el local de Merlo el sábado?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "codigo": 200,
+   "segundos": 2.9,
+   "salida": {
+    "request_id": "r1207-merlo-03",
+    "accion": "responder",
+    "respuesta": "El local de Merlo (San Luis), ubicado en Poeta Agüero 575, abre los sábados de 8 a 13 y de 17 a 21. 🏬",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§11"
+    ],
+    "motivo": "El local de Merlo abre los sábados de 8 a 13 y de 17 a 21 según las políticas.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "El local de Merlo (San Luis), ubicado en Poeta Agüero 575, abre los sábados de 8 a 13 y de 17 a 21. 🏬"
+   }
+  },
+  {
+   "id": "M04",
+   "entrada": {
+    "request_id": "r1207-merlo-04",
+    "telefono": "5491100000804",
+    "cliente": "Prueba",
+    "mensaje": "¿Puedo pagar en cuotas sin interés?",
+    "pedido_id": "",
+    "hoy": "2026-12-07"
+   },
+   "codigo": 200,
+   "segundos": 3.7,
+   "salida": {
+    "request_id": "r1207-merlo-04",
+    "accion": "responder",
+    "respuesta": "Sí, podés pagar hasta en tres cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳",
+    "fuentes": [
+     "POL-MEGAMAS-v3:§4"
+    ],
+    "motivo": "Se responde sobre las cuotas sin interés según las políticas de pago de la tienda.",
+    "verificado": true,
+    "correcciones": [],
+    "output": "Sí, podés pagar hasta en tres cuotas sin interés con todas las tarjetas de crédito en compras desde $100.000. 💳"
+   }
+  }
+ ]
+}

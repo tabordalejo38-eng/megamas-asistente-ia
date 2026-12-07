@@ -1,7 +1,7 @@
 # Hito 2 · Prueba de conexión y normalización (sin IA)
 
-Fecha: 28/11/2026 · Workflow `FINAL · 2 · Conectar fuentes y normalizar (sin IA)` (`workflows/conectar.json`), `POST /webhook/final-conectar`.
-Planilla de prueba: «FINAL · MegaMas · Pedidos y stock (prueba, datos ficticios)» (hojas Pedidos, Stock, Registro, Notas), creada con `workflows/crear-planilla.json`.
+Fecha: 28/11/2026 · Workflow `FINAL · 2 · Conectar fuentes y normalizar (sin IA)` (`workflows/2-conectar-y-normalizar.json`), `POST /webhook/final-conectar`.
+Planilla de prueba: «FINAL · MegaMas · Pedidos y stock (prueba, datos ficticios)» (hojas Pedidos, Stock, Registro, Notas), creada con `workflows/auxiliares/crear-planilla.json`.
 Datos ficticios, inspirados en cómo son las ventas reales de la tienda (productos, montos, Andreani a domicilio o punto de retiro, estados de Tiendanube). Fecha de referencia fija `hoy = 2026-11-28` para que los cálculos de días sean reproducibles.
 Respuestas completas: `N01-N11-normalizacion-2026-11-28.json`.
 
